@@ -57,7 +57,7 @@ public class BlockPoisonCloud extends BlockBase {
 
         if (entity instanceof LivingEntity) {
             LivingEntity entityLiving = (LivingEntity) entity;
-            entityLiving.addEffect(new MobEffectInstance(MobEffects.POISON, 3 * 20, 0)); // Poison
+            entityLiving.addEffect(new MobEffectInstance(MobEffects.POISON, 5 * 20, 0)); // Poison
         }
     }
 

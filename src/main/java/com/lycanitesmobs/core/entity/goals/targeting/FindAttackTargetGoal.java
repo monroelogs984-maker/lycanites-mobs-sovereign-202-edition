@@ -17,6 +17,8 @@ public class FindAttackTargetGoal extends TargetingGoal {
     protected boolean targetPlayers;
     private boolean requirePack = false;
     protected boolean tameTargeting = false;
+    private long nextTargetSearchTick = -1;
+    private long nextEntitySearchTick = -1;
 
     public FindAttackTargetGoal(BaseCreatureEntity setHost) {
         super(setHost);
@@ -137,15 +139,16 @@ public class FindAttackTargetGoal extends TargetingGoal {
             return false;
         }
 
-        if (this.targetPlayers) {
-            if (!this.host.isUpdateTickMultiple(10)) {
-                return false;
-            }
-        } else {
-            if (!this.host.isUpdateTickMultiple(40)) {
-                return false;
-            }
+        int searchInterval = this.targetPlayers ? 10 : 40;
+        long updateTick = this.host.getUpdateTick();
+        if (this.nextTargetSearchTick < 0) {
+            this.nextTargetSearchTick = updateTick + Math.floorMod(this.host.getId(), searchInterval);
         }
+        // GoalSelector only checks new goals every other tick. A deadline cannot miss its tick phase.
+        if (updateTick < this.nextTargetSearchTick) {
+            return false;
+        }
+        this.nextTargetSearchTick = updateTick + searchInterval;
 
         this.target = null;
 
@@ -197,10 +200,17 @@ public class FindAttackTargetGoal extends TargetingGoal {
             }
         }
 
-        if (this.host.isUpdateTickMultiple(40)) {
+        if (!this.targetPlayers) {
             return super.getNewTarget(rangeX, rangeY, rangeZ);
         }
-
-        return null;
+        long updateTick = this.host.getUpdateTick();
+        if (this.nextEntitySearchTick < 0) {
+            this.nextEntitySearchTick = updateTick + Math.floorMod(this.host.getId(), 40);
+        }
+        if (updateTick < this.nextEntitySearchTick) {
+            return null;
+        }
+        this.nextEntitySearchTick = updateTick + 40;
+        return super.getNewTarget(rangeX, rangeY, rangeZ);
     }
 }

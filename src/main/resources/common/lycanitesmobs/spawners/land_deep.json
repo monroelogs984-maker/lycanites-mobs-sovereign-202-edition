@@ -1,0 +1,35 @@
+{
+	"name": "land_deep",
+	"type": "spawner",
+	"enabled": true,
+	"loadDefault": true,
+	"mobCountMin": 6,
+	"ignoreBiomes": false,
+	"ignoreLightLevel": false,
+	"conditions": [
+		{
+			"type": "world",
+			"dimensionIds": ["minecraft:overworld"]
+		}
+	],
+	"triggers": [
+		{
+			"type": "world",
+			"chance": 0.525,
+			"tickRate": 600
+		}
+	],
+	"locations": [
+		{
+			"type": "random",
+			"rangeMin": [16, 0, 16],
+			"rangeMax": [32, 64, 32],
+			"yMax": 0,
+			"sorting": "random",
+			"limit": 32,
+			"surface": false,
+			"solidGround": true,
+			"underground": true
+		}
+	]
+}

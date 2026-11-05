@@ -36,12 +36,10 @@ public class PoisonLiquidBlock extends BaseLiquidBlock {
 
     @Override
     protected void entityInside(BlockState blockState, Level world, BlockPos pos, Entity entity) {
-        if (entity.isOnFire())
-            entity.clearFire();
         if (entity instanceof LivingEntity livingEntity) {
             Holder<MobEffect> effect = ObjectManager.getEffectHolder("plague");
             if (effect != null) {
-                livingEntity.addEffect(new MobEffectInstance(effect, 5 * 20, 0));
+                livingEntity.addEffect(new MobEffectInstance(effect, 10 * 20, 1));
             }
         }
         super.entityInside(blockState, world, pos, entity);

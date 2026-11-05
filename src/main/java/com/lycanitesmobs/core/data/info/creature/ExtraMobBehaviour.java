@@ -65,6 +65,19 @@ public class ExtraMobBehaviour {
 		this.host.refreshAttributes();
 	}
 
+	/**
+	 * S202: raises the health multiplier until max health reaches the floor (dungeon bosses). Does nothing if the
+	 * creature is already at or above it. The multiplier is saved, so the floor survives reloads.
+	 */
+	public void applyHealthFloor(double floor) {
+		double maxHealth = this.host.getMaxHealth();
+		if (floor <= 0 || maxHealth <= 0 || maxHealth >= floor) {
+			return;
+		}
+		this.multiplierHealth *= floor / maxHealth;
+		this.host.refreshAttributes();
+	}
+
 	public ExtraMobBehaviour(BaseCreatureEntity host) {
 		this.host = host;
 	}

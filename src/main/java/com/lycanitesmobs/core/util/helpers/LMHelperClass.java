@@ -571,40 +571,46 @@ public class LMHelperClass {
     // ========== Raytrace All ==========
     public static HitResult raytrace(Level world, double x, double y, double z, double tx, double ty, double tz, float borderSize, Entity entity, HashSet<Entity> excluded) {
         Vec3 startVec = new Vec3(x, y, z);
-        Vec3 lookVec = new Vec3(tx - x, ty - y, tz - z);
         Vec3 endVec = new Vec3(tx, ty, tz);
-        float minX = (float) (x < tx ? x : tx);
-        float minY = (float) (y < ty ? y : ty);
-        float minZ = (float) (z < tz ? z : tz);
-        float maxX = (float) (x > tx ? x : tx);
-        float maxY = (float) (y > ty ? y : ty);
-        float maxZ = (float) (z > tz ? z : tz);
 
         // Get Block Collision:
-        HitResult collision = world.clip(new ClipContext(startVec, endVec, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, entity));
-        startVec = new Vec3(x, y, z);
+        HitResult blockCollision = world.clip(new ClipContext(startVec, endVec, ClipContext.Block.COLLIDER, ClipContext.Fluid.NONE, entity));
+        EntityHitResult entityCollision = null;
+        double closestEntityDistance = Double.POSITIVE_INFINITY;
 
         // Get Entity Collision:
         if (excluded != null) {
-            AABB bb = new AABB(minX, minY, minZ, maxX, maxY, maxZ).expandTowards(borderSize, borderSize, borderSize);
-            List<Entity> allHitEntities = world.getEntities(null, bb);
-            Entity closestHitEntity = null;
-            double closestEntDistance = Float.POSITIVE_INFINITY;
+            AABB searchBounds = new AABB(startVec, endVec).inflate(Math.max(0.0F, borderSize));
+            List<Entity> allHitEntities = world.getEntities(entity, searchBounds);
             for (Entity hitEntity : allHitEntities) {
-                if (hitEntity.isPickable() && !excluded.contains(hitEntity)) {
-                    double entDistance = startVec.distanceTo(hitEntity.position());
-                    if (entDistance < closestEntDistance) {
-                        closestEntDistance = entDistance;
-                        closestHitEntity = hitEntity;
-                    }
+                if (hitEntity.isSpectator() || !hitEntity.isPickable() || excluded.contains(hitEntity)) {
+                    continue;
                 }
-            }
-            if (closestHitEntity != null) {
-                collision = new EntityHitResult(closestHitEntity);
+
+                AABB hitBounds = hitEntity.getBoundingBox().inflate(Math.max(0.0F, borderSize) + hitEntity.getPickRadius());
+                Vec3 hitLocation = hitBounds.contains(startVec)
+                        ? startVec
+                        : hitBounds.clip(startVec, endVec).orElse(null);
+                if (hitLocation == null) {
+                    continue;
+                }
+
+                double hitDistance = startVec.distanceToSqr(hitLocation);
+                if (hitDistance < closestEntityDistance) {
+                    closestEntityDistance = hitDistance;
+                    entityCollision = new EntityHitResult(hitEntity, hitLocation);
+                }
             }
         }
 
-        return collision;
+        if (entityCollision == null) {
+            return blockCollision;
+        }
+        if (blockCollision.getType() == HitResult.Type.MISS
+                || closestEntityDistance < startVec.distanceToSqr(blockCollision.getLocation())) {
+            return entityCollision;
+        }
+        return blockCollision;
     }
 
 

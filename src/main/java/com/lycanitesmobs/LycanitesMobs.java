@@ -44,7 +44,7 @@ public class LycanitesMobs {
 
     public static final String MODID = "lycanitesmobs";
     public static final String name = "Lycanites Mobs";
-    public static final String versionNumber = "0.1.0-neoforge-alpha";
+    public static final String versionNumber = "0.2.0-neoforge-alpha";
     public static final com.lycanitesmobs.core.network.PacketManager PACKET_MANAGER = new com.lycanitesmobs.core.network.PacketManager();
     /** The client's own player, or null on a server. Set during client setup (replaces the original's PROXY.getClientPlayer()). **/
     public static java.util.function.Supplier<net.minecraft.world.entity.player.Player> CLIENT_PLAYER = () -> null;

@@ -382,6 +382,10 @@ public abstract class BaseCreatureEntity extends PathfinderMob {
         return this.creatureInfo;
     }
 
+    public boolean hasTrueSight() {
+        return this.creatureInfo != null && this.creatureInfo.hasTrueSight();
+    }
+
     public CreatureStats getCreatureStats() {
         return this.creatureStats;
     }
@@ -1635,7 +1639,7 @@ public abstract class BaseCreatureEntity extends PathfinderMob {
 
     /** Sets the Bond and re-applies stats if it changed (which also heals, like the old level ups). **/
     public void setBond(int bond) {
-        bond = Math.max(1, Math.min(com.lycanitesmobs.core.entity.pets.PetBond.MAX_BOND, bond));
+        bond = com.lycanitesmobs.core.entity.pets.PetBond.ENABLED ? Math.max(1, Math.min(com.lycanitesmobs.core.entity.pets.PetBond.MAX_BOND, bond)) : 1;
         if (this.bond == bond) {
             return;
         }
@@ -1949,7 +1953,13 @@ public abstract class BaseCreatureEntity extends PathfinderMob {
             this.limitBypassed = true;
         }
         damageAmount *= this.getDamageModifier(damageSrc);
+        float healthBeforeDamage = this.getHealth();
+        float absorptionBeforeDamage = this.getAbsorptionAmount();
         if (super.hurt(damageSrc, damageAmount)) {
+            // Upstream 0.1.1: feed real hits to RevengeGoal so a mob switches to someone hitting it 3 times.
+            if (this.getHealth() < healthBeforeDamage || this.getAbsorptionAmount() < absorptionBeforeDamage) {
+                this.recordRetaliationDamage(damageSrc);
+            }
             if (this.dropsRequirePlayerDamage && damageSrc.getEntity() instanceof Player) {
                 this.dropsRequirePlayerDamage = false;
             }
@@ -2011,6 +2021,23 @@ public abstract class BaseCreatureEntity extends PathfinderMob {
             }
         }
         return false;
+    }
+
+    /**
+     * Records accepted damage for revenge goals without changing the existing hurt history or reputation handling.
+     **/
+    private void recordRetaliationDamage(DamageSource damageSrc) {
+        if (this.level().isClientSide || damageSrc instanceof com.lycanitesmobs.core.entity.damagesources.MinionEntityDamageSource) {
+            return;
+        }
+        if (!(damageSrc.getEntity() instanceof LivingEntity attacker)) {
+            return;
+        }
+        for (net.minecraft.world.entity.ai.goal.WrappedGoal wrappedGoal : this.targetSelector.getAvailableGoals()) {
+            if (wrappedGoal.getGoal() instanceof RevengeGoal revengeGoal) {
+                revengeGoal.recordSuccessfulHit(attacker, !damageSrc.is(net.minecraft.tags.DamageTypeTags.NO_ANGER));
+            }
+        }
     }
 
     private void updateAttackerReputation(DamageSource damageSrc) {
@@ -3180,6 +3207,10 @@ public abstract class BaseCreatureEntity extends PathfinderMob {
         return this.summoningPedestal != null;
     }
 
+    public int getBossBarRange() {
+        return this.creatureInfo.getBossBarRange();
+    }
+
     public int getSummonCost() {
         return this.creatureInfo.getSummonCost();
     }
@@ -3345,6 +3376,7 @@ public abstract class BaseCreatureEntity extends PathfinderMob {
 
     @Override
     public void die(DamageSource damageSource) {
+        this.clearBossBarPlayers();
         if (!this.level().isClientSide && this.isBossAlways()) {
             ExtendedWorld extendedWorld = ExtendedWorld.getForWorld(this.level());
             if (extendedWorld != null) {
@@ -3525,15 +3557,54 @@ public abstract class BaseCreatureEntity extends PathfinderMob {
         }
         if (this.bossInfo != null) {
             this.bossInfo.setProgress(this.getHealth() / this.getMaxHealth());
+            if (!isClient && this.isAlive() && this.updateTick % 20 == 0) {
+                this.updateBossBarPlayers();
+            }
+        }
+    }
+
+    private void updateBossBarPlayers() {
+        if (!(this.getCommandSenderWorld() instanceof ServerLevel serverLevel)) {
+            return;
+        }
+
+        for (ServerPlayer player : new ArrayList<>(this.bossInfo.getPlayers())) {
+            if (!this.isBossBarPlayerInRange(player)) {
+                this.bossInfo.removePlayer(player);
+            }
+        }
+        for (ServerPlayer player : serverLevel.players()) {
+            if (this.isBossBarPlayerInRange(player)) {
+                this.bossInfo.addPlayer(player);
+            }
+        }
+    }
+
+    private boolean isBossBarPlayerInRange(ServerPlayer player) {
+        int range = Math.max(0, this.getBossBarRange());
+        return this.isAlive()
+                && player.getCommandSenderWorld() == this.getCommandSenderWorld()
+                && this.distanceToSqr(player) <= (double) range * range;
+    }
+
+    private void clearBossBarPlayers() {
+        if (this.bossInfo != null) {
+            this.bossInfo.removeAllPlayers();
         }
     }
 
     @Override
     public void startSeenByPlayer(ServerPlayer player) {
         super.startSeenByPlayer(player);
-        if (this.getBossInfo() != null) {
+        if (this.getBossInfo() != null && this.isBossBarPlayerInRange(player)) {
             this.bossInfo.addPlayer(player);
         }
+    }
+
+    @Override
+    public void onRemovedFromLevel() {
+        this.clearBossBarPlayers();
+        super.onRemovedFromLevel();
     }
 
     @Override
@@ -3895,6 +3966,11 @@ public abstract class BaseCreatureEntity extends PathfinderMob {
                 damage -= pierceDamage;
             }
             attackSuccess = target.hurt(this.getDamageSource(null), damage);
+        }
+
+        // Upstream 0.1.1: run on-hit enchantment effects (e.g. the target's Thorns). 1.21: doPostAttackEffects.
+        if (attackSuccess && this.level() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
+            EnchantmentHelper.doPostAttackEffects(serverLevel, target, this.getDamageSource(null));
         }
 
         return attackSuccess;
@@ -4493,6 +4569,12 @@ public abstract class BaseCreatureEntity extends PathfinderMob {
         super.setSpeed(speed * this.getAISpeedModifier());
     }
 
+    /** Upstream 0.1.1: eases the current speed toward a target speed without compounding the AI speed modifier. **/
+    public void approachAISpeed(float targetSpeed, float amount) {
+        float modifiedTargetSpeed = targetSpeed * this.getAISpeedModifier();
+        super.setSpeed(this.getSpeed() + amount * (modifiedTargetSpeed - this.getSpeed()));
+    }
+
     public BlockPos getFacingPosition(double distance) {
         return this.getFacingPosition(this, distance, 0D);
     }
@@ -4893,7 +4975,7 @@ public abstract class BaseCreatureEntity extends PathfinderMob {
     @Override
     public void readAdditionalSaveData(CompoundTag nbt) {
         this.naturalSpawn = nbt.getBoolean("NaturalSpawn");
-        if (nbt.contains("Bond")) this.bond = Math.max(1, nbt.getInt("Bond"));
+        if (nbt.contains("Bond") && com.lycanitesmobs.core.entity.pets.PetBond.ENABLED) this.bond = Math.max(1, nbt.getInt("Bond"));
         super.readAdditionalSaveData(nbt);
         if (this.creatureInfo.isDummy()) {
             return;

@@ -45,7 +45,7 @@ public class HiveBlock extends BlockBase {
 
     @Override
     public int tickRate(LevelAccessor world) {
-        return this.tickRate;
+        return this.tickRate + world.getRandom().nextInt(100);
     }
 
     @Override

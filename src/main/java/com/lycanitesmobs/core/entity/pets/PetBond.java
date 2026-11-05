@@ -17,6 +17,9 @@ import net.neoforged.neoforge.event.entity.living.LivingDeathEvent;
  * creature's summoned minions Bond 2.
  */
 public class PetBond {
+    /** S202 2026-11-05: Bond is scrapped for now (it did not work in play). Everything stays at Bond 1 while false. **/
+    public static final boolean ENABLED = false;
+
     public static final int MAX_BOND = 3;
     /** Total bond experience needed for Bond 2 and Bond 3 (same steps as equipment part levels: 500, then 625 more). **/
     public static final int BOND_2 = 500;
@@ -36,10 +39,14 @@ public class PetBond {
     private static final double[] DEFENSE = {1D, 1D, 1.1D};
 
     public static void register() {
+        if (!ENABLED) {
+            return;
+        }
         NeoForge.EVENT_BUS.addListener(PetBond::onLivingDeath);
     }
 
     public static int getBond(int bondExperience) {
+        if (!ENABLED) return 1;
         if (bondExperience >= BOND_3) return 3;
         if (bondExperience >= BOND_2) return 2;
         return 1;
@@ -58,6 +65,7 @@ public class PetBond {
 
     /** Stat multiplier for the given Bond: health, damage and defense grow, everything else stays. **/
     public static double getMultiplier(int bond, String stat) {
+        if (!ENABLED) return 1D;
         int index = Math.max(1, Math.min(MAX_BOND, bond)) - 1;
         return switch (stat) {
             case "health" -> HEALTH[index];

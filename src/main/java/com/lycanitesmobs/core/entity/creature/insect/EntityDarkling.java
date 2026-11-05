@@ -90,7 +90,7 @@ public class EntityDarkling extends TameableCreatureEntity implements Enemy {
                     this.setTarget(this.getLatchTarget());
                     if (this.updateTick % 40 == 0) {
                         float damage = this.getAttackDamage(1);
-                        if (this.attackMelee(this.getLatchTarget(), damage))
+                        if (this.attackMelee(this.getLatchTarget(), 1.0D))
                             this.heal(damage * 2);
                     }
                 } else {

@@ -153,7 +153,9 @@
                 },
                 {
                     "item": "lycanitesmobs:soulstone_plant",
-                    "amountMultiplier": false
+                    "chance": 0.3,
+                    "amountMultiplier": false,
+                    "bonusAmount": false
                 }
             ]
         },
@@ -177,7 +179,9 @@
                 },
                 {
                     "item": "lycanitesmobs:soulstone_avian",
-                    "amountMultiplier": false
+                    "chance": 0.3,
+                    "amountMultiplier": false,
+                    "bonusAmount": false
                 }
             ]
         },
@@ -204,7 +208,9 @@
                 },
                 {
                     "item": "lycanitesmobs:soulstone_aberration",
-                    "amountMultiplier": false
+                    "chance": 0.3,
+                    "amountMultiplier": false,
+                    "bonusAmount": false
                 }
             ]
         }

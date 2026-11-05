@@ -6,7 +6,8 @@
     ],
     "entityClass": "com.lycanitesmobs.core.entity.creature.aberration.EntityGrell",
     "modelClass": "com.lycanitesmobs.client.model.creature.biped.ModelGrell",
-    "loadDefault": true,
+  "loadDefault": true,
+  "trueSight": true,
     "enabled": true,
     "spawning": {
         "enabled": true,

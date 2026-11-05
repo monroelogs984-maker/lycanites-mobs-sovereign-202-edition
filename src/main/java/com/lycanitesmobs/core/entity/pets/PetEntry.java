@@ -348,7 +348,7 @@ public class PetEntry {
 
     /** Adds bond experience (server side), raising the pet's Bond and telling the owner when it reaches a new one. **/
     public void addBondExperience(int amount) {
-        if (amount <= 0 || this.getBond() >= PetBond.MAX_BOND) {
+        if (!PetBond.ENABLED || amount <= 0 || this.getBond() >= PetBond.MAX_BOND) {
             return;
         }
         int oldBond = this.getBond();

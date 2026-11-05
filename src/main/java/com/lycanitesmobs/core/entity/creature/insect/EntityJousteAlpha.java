@@ -12,6 +12,7 @@ import net.minecraft.world.damagesource.DamageTypes;
 import net.minecraft.world.effect.MobEffectInstance;
 import net.minecraft.world.effect.MobEffects;
 import net.minecraft.world.entity.EntityType;
+import net.minecraft.world.entity.Entity;
 import net.minecraft.world.entity.LivingEntity;
 import net.minecraft.world.entity.player.Player;
 import net.minecraft.world.level.Level;
@@ -60,6 +61,14 @@ public class EntityJousteAlpha extends AgeableCreatureEntity {
     @Override
     public boolean canAttackOwnSpecies() {
         return true;
+    }
+
+    @Override
+    public boolean isProtective(Entity entity) {
+        if (entity instanceof EntityJouste) {
+            return true;
+        }
+        return super.isProtective(entity);
     }
 
     @Override

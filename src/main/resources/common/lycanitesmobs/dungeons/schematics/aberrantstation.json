@@ -13,19 +13,15 @@
       "spacing": 32,
       "minY": 66,
       "maxY": 66,
-      "dimensionIds": [],
-      "dimensionListType": "blacklist",
+      "dimensionIds": [
+        "minecraft:the_end"
+      ],
+      "dimensionListType": "whitelist",
       "biomeTags": [
-        "forge:is_spooky",
-        "forge:is_mountain",
-        "forge:is_cold",
-        "minecraft:is_end",
-        "-minecraft:is_ocean"
+        "minecraft:is_end"
       ],
       "biomeTagListType": "whitelist",
-      "biomeIds": [
-        "minecraft:warped_forest"
-      ],
+      "biomeIds": [],
       "biomeIdListType": "whitelist"
     }
   ],
@@ -179,7 +175,9 @@
         },
         {
           "item": "lycanitesmobs:soulstone_beast",
-          "amountMultiplier": false
+          "chance": 0.3,
+          "amountMultiplier": false,
+          "bonusAmount": false
         }
       ]
     },
@@ -206,7 +204,9 @@
         },
         {
           "item": "lycanitesmobs:soulstone_aberration",
-          "amountMultiplier": false
+          "chance": 0.3,
+          "amountMultiplier": false,
+          "bonusAmount": false
         }
       ]
     },
@@ -225,7 +225,9 @@
       "mobDrops": [
         {
           "item": "lycanitesmobs:soulstone_beast",
-          "amountMultiplier": false
+          "chance": 0.3,
+          "amountMultiplier": false,
+          "bonusAmount": false
         },
         {
           "item": "lycanitesmobs:chaosorbcharge",
@@ -258,7 +260,9 @@
         },
         {
           "item": "lycanitesmobs:soulstone_aberration",
-          "amountMultiplier": false
+          "chance": 0.3,
+          "amountMultiplier": false,
+          "bonusAmount": false
         }
       ]
     }

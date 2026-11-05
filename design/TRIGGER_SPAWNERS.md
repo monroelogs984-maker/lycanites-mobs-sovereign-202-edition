@@ -14,7 +14,7 @@ fractional percentages like 0.25% work as-is.
 | mix | liquids mix into a block (e.g. cobble generators) | Xaphan | 1% | **0.25%** |
 | explosion | any explosion / player-caused explosion | Tremor | 5% / 20% | **4% / 6%** |
 | fishing | fish caught | Silex, Abaia, Roa, Skylus (+ Abtu, cut: remove) | 20% | **3%** |
-| darkness | standing at light <= 3 (see below) | Grue, Darkling, Shade | 50% per 5 s check | **50% per 7.5 s check** |
+| darkness | - | Grue, Darkling, Shade | 50% per 5 s check | **REMOVED 2026-11-05** (unreliable on modern MC; spawner deleted) |
 | death | player kills any non-undead entity | Reaper | 2% | **0.5%** |
 | undeath | player kills an undead (not Geist) | Geist | 3% | **2%** |
 | sleep | player sleeps (1 min cooldown) | Reaper | 10% | **2%** |

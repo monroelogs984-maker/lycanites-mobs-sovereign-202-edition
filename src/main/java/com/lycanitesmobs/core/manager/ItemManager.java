@@ -261,6 +261,7 @@ public class ItemManager extends JSONLoader {
 
         ObjectManager.addDamageType("ooze");
         ObjectManager.addDamageType("acid");
+        ObjectManager.addDamageType("cold_fire");
 
         // Not ported (S202 review, PORT_PLAN.md "S202 redesign decisions"): the 8 rare-variant altars + their
         // soulkeys/soulcubes are cut (boss soulkeys return with the new pedestal altar phase), holiday items

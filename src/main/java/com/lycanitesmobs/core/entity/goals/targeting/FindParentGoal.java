@@ -15,6 +15,7 @@ public class FindParentGoal extends TargetingGoal {
     private boolean tameTargeting = true;
     private int targetChance = 0;
     private double targetDistance = -1D;
+    private long nextTargetSearchTick = -1;
     
     // ==================================================
   	//                    Constructor
@@ -105,9 +106,17 @@ public class FindParentGoal extends TargetingGoal {
   	// ==================================================
     @Override
     public boolean canUse() {
-		if (!this.host.isUpdateTickMultiple(20) || !this.host.shouldFindParent()) {
+        if (!this.host.shouldFindParent()) {
 			return false;
 		}
+        long updateTick = this.host.getUpdateTick();
+        if (this.nextTargetSearchTick < 0) {
+            this.nextTargetSearchTick = updateTick + Math.floorMod(this.host.getId(), 20);
+        }
+		if (updateTick < this.nextTargetSearchTick) {
+			return false;
+		}
+        this.nextTargetSearchTick = updateTick + 20;
 
     	this.target = null;
     	if(!this.host.shouldFollowParent()) {
@@ -119,9 +128,6 @@ public class FindParentGoal extends TargetingGoal {
 			return false;
 		}
     	
-        if(!this.host.isUpdateTickMultiple(20) && this.targetChance > 0 && this.host.getRandom().nextInt(this.targetChance) != 0)
-            return false;
-        
         double distance = this.getTargetDistance();
         double heightDistance = 4.0D;
         if(this.host.useDirectNavigator())

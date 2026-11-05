@@ -42,11 +42,12 @@ Companions) keep working.
 
 - **Every non-boss creature is either tameable or summonable** (57 tameable, 48 summonable; officially 37 were
   neither). Grell is summon-only now, so it can't be ridden.
-- **Bond (replaces pet levels):** bound pets and mounts grow from Bond 1 to 3 through time out together (+1 per
-  minute) and kills together (+5 each). Bond 2: health x1.25, damage x1.15. Bond 3: health x1.5, damage x1.3,
-  defense x1.1. Bond survives death and respawn and shows in the Beastiary.
+- **Pet levels are removed** and nothing replaces them: pets and mounts keep their base stats. (A Bond system was
+  tried and is switched off in code.)
 - **Summoning mastery:** a new Beastiary knowledge rank 3 (2000 more knowledge). Staff summons of a mastered
-  creature get Bond 2 stats and 1.5x duration.
+  creature last 1.5x longer. Summoning Focus recharge is 10 (official: 5).
+- **Recipes for every treat and saddle** (the official 1.20.1 data has none for most). The new Angel, Elemental and
+  Slime types get treats from glowstone dust, amethyst shards and magma cream.
 - Patreon familiars (online service) removed.
 - Perched pets no longer block the owner's crosshair.
 
@@ -67,7 +68,8 @@ Companions) keep working.
 ## Spawning
 
 - **Spawn budget:** instead of each world spawner firing batches on its own timer, natural spawning keeps
-  **6-10 wild Lycanites on the surface and 3-5 in caves and water** around each player (configurable). The aim is
+  **4-7 wild Lycanites on the surface and 2-4 in caves and water** around each player, topped up every
+  4.3 s (configurable). Trigger, event and dungeon spawns don't count toward it. The aim is
   "a few of everything" rather than mobs everywhere.
 - **Equal chances:** one weighted pick runs over every creature that can spawn at the spot, using only two global
   weights (common 8 / rare 6, 36 creatures rare). A creature's spawner and batch size no longer decide how common
@@ -84,7 +86,10 @@ Companions) keep working.
 ## Trigger spawners
 
 - Retuned chances: ore 3%, gem 1%, tree 1.5%, crop 2%, mix 0.25%, explosion 4% / 6% (player), fishing 3%,
-  death 0.5%, undeath 2%, sleep 2%. The darkness check runs every 7.5 s.
+  death 0.5%, undeath 2%, sleep 2%.
+- **The darkness trigger is removed** (Grue, Shade and the rest spawned in any dark spot, including water).
+  Grue, Darkling and Shade spawn in caves instead, including a new deep-cave spawner (Overworld, y 0 and below).
+  Shade's spawner name was wrong, so it never spawned naturally before.
 - **Chaos** (Argus after killing elementals) is enabled with warnings and resets each dawn. Its official reset could
   never fire. Disruption and Pumpkin are disabled.
 - Death only counts hostile kills. Mix needs a player nearby (no Xaphans from unattended cobblestone generators).
@@ -107,12 +112,19 @@ Companions) keep working.
   Asmodeus: outer End, Amalgalich: Overworld 500+ blocks from spawn) and brings you back 10 s after the boss dies.
   The red soulkey is now Asmodeus's and is the ingredient of the other two; cyan is Rahovart's.
 - `/kill` and the void now work on bosses (the damage limit used to block them).
+- Boss bars show within 120 blocks and clear when the boss dies or unloads. Bosses check for nearby players
+  within 30 blocks (official: 60).
 
 ## Dungeons and world
 
 - All 7 official dungeons kept, generated as real 1.21 structures. `/lm dungeons locate` uses the vanilla locator.
   Nether towers no longer break through the bedrock roof. Fixed: Cherufe never spawned in the Ashen Mausoleum
   (mod id typo upstream).
+- **Aberrant Station is End-only.** It generated in the Overworld before. Spawn distances in the End count from
+  the main island.
+- **Dungeon bosses:** minimum health by floor (300 on the first floors, 500 in the middle, 800 at the top), and a
+  30% chance to drop their soulstone (officially guaranteed; Looting no longer adds more). Shadow Labyrinth drops fixed (wrong
+  charge id and a soulstone that doesn't exist), Stream Shrine spawns Ningen in place of the cut Dweller.
 - Acid, moglava, ooze and poison lakes and springs generate as before.
 
 ## Removed tools
@@ -126,6 +138,19 @@ Companions) keep working.
 - Projectiles spawned by `/summon` or dispensers had no texture. The projectile render had yaw and partial-tick
   parameters swapped.
 - Plus the Kobold, Wraith, Chaos reset, tree trigger, block trigger, dungeon height and Ashen Mausoleum fixes above.
+
+## Fixes from upstream 0.1.1 (Incursion alpha)
+
+Ported from Liopyu's 1.20.1 0.1.1 update where they apply to this port (details in `design/UPSTREAM_0_1_1.md`):
+- True sight for 16 creatures (they see through Invisibility). Partly invisible players are harder to spot.
+- Mob melee now triggers attack enchantments. Projectiles can be blocked by shields.
+- Creatures retaliate against whoever actually hurt them, including through minions, and no longer stop
+  attacking when they have no path.
+- Target searches are spread out over ticks (less lag with many creatures).
+- Abaia gets its water aura, Aegis defends Iron Golems, Concapede segments defend each other.
+- Frostfire has its own damage type. Acid lasts 10 s, Plague top-ups are capped, Fear no longer walls bosses.
+- Swimming creatures no longer jitter at their target. Block-based spawns work below y 0.
+- Smite fireball projectile and the Aether spawner added. Bright liquid glows less (light 3).
 
 ## Commands (new)
 

@@ -56,8 +56,8 @@ public class BlockPoopCloud extends BlockBase {
 
         if (entity instanceof LivingEntity) {
             LivingEntity entityLiving = (LivingEntity) entity;
-            entityLiving.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 3 * 20, 0)); // Slowness
-            entityLiving.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 3 * 20, 0)); // Nausea
+            entityLiving.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5 * 20, 0)); // Slowness
+            entityLiving.addEffect(new MobEffectInstance(MobEffects.CONFUSION, 2 * 20, 0)); // Nausea
         }
     }
 

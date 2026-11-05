@@ -49,6 +49,6 @@ public class ProjectileBehaviourExplosion extends ProjectileBehaviour {
 			explosionMode = Level.ExplosionInteraction.TNT;
 		}
 
-		world.explode(projectile, projectile.position().x(), projectile.position().y(), projectile.position().z(), explosionRadius, explosionMode);
+		world.explode(projectile, projectile.position().x(), projectile.position().y(), projectile.position().z(), explosionRadius, "destroy".equalsIgnoreCase(this.mode), explosionMode);
 	}
 }

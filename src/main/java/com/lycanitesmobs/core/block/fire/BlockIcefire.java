@@ -17,6 +17,8 @@ public class BlockIcefire extends BlockFrostfire {
     // ==================================================
     public BlockIcefire(Block.Properties properties) {
         super(properties, "icefire");
+        this.agingRate = 8;
+        this.spreadChance = 2;
         ItemManager.getInstance().registerCutoutBlock(this);
     }
 

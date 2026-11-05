@@ -451,24 +451,7 @@ public class BaseProjectileEntity extends ThrowableProjectile {
         if (!(targetEntity instanceof LivingEntity)) {
             return false;
         }
-        LivingEntity targetLiving = (LivingEntity) targetEntity;
-        if (!targetLiving.isBlocking()) {
-            return false;
-        }
-
-        // Check Player Blocking Angle:
-        if (targetLiving instanceof Player) {
-            Vec3 targetViewVector = targetLiving.getViewVector(1.0F).normalize();
-            Vec3 distance = new Vec3(this.getX() - targetLiving.getX(), this.getEyeY() - targetLiving.getEyeY(), this.getZ() - targetLiving.getZ());
-            double distanceStraight = distance.length();
-            distance = distance.normalize();
-            double lookDistance = targetViewVector.dot(distance);
-            double lookRange = 1.5D;
-            double comparison = 1.0D - (lookRange / distanceStraight);
-            return lookDistance > comparison && targetLiving.hasLineOfSight(this);
-        }
-
-        return true;
+        return ((LivingEntity) targetEntity).isBlocking();
     }
 
     //========== Do Damage Check ==========

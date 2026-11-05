@@ -425,17 +425,25 @@ public class DungeonSchematic {
         return this.isFootprintFarEnoughFromSpawn(world, pos, 0);
     }
 
+    /** S202: in the End the shared level data holds the Overworld spawn, so measure from the main island (0, 0) there. **/
+    private static BlockPos getSpawnAnchor(Level world) {
+        if (world.dimension() == Level.END) {
+            return BlockPos.ZERO;
+        }
+        return world.getLevelData().getSpawnPos();
+    }
+
     public boolean isFootprintFarEnoughFromSpawn(Level world, BlockPos pos, int horizontalFootprintRadius) {
         if (this.minDistanceFromSpawn <= 0) {
             return true;
         }
 
         double xDistance = this.getAxisDistanceFromSpawnToFootprint(
-                world.getLevelData().getSpawnPos().getX(),
+                getSpawnAnchor(world).getX(),
                 pos.getX(),
                 horizontalFootprintRadius);
         double zDistance = this.getAxisDistanceFromSpawnToFootprint(
-                world.getLevelData().getSpawnPos().getZ(),
+                getSpawnAnchor(world).getZ(),
                 pos.getZ(),
                 horizontalFootprintRadius);
         double minDistance = this.minDistanceFromSpawn;
@@ -443,18 +451,18 @@ public class DungeonSchematic {
     }
 
     public double getHorizontalDistanceFromSpawn(Level world, BlockPos pos) {
-        double xDistance = pos.getX() - world.getLevelData().getSpawnPos().getX();
-        double zDistance = pos.getZ() - world.getLevelData().getSpawnPos().getZ();
+        double xDistance = pos.getX() - getSpawnAnchor(world).getX();
+        double zDistance = pos.getZ() - getSpawnAnchor(world).getZ();
         return Math.sqrt(xDistance * xDistance + zDistance * zDistance);
     }
 
     public double getHorizontalFootprintDistanceFromSpawn(Level world, BlockPos pos, int horizontalFootprintRadius) {
         double xDistance = this.getAxisDistanceFromSpawnToFootprint(
-                world.getLevelData().getSpawnPos().getX(),
+                getSpawnAnchor(world).getX(),
                 pos.getX(),
                 horizontalFootprintRadius);
         double zDistance = this.getAxisDistanceFromSpawnToFootprint(
-                world.getLevelData().getSpawnPos().getZ(),
+                getSpawnAnchor(world).getZ(),
                 pos.getZ(),
                 horizontalFootprintRadius);
         return Math.sqrt(xDistance * xDistance + zDistance * zDistance);
@@ -475,9 +483,9 @@ public class DungeonSchematic {
 
     public BlockPos getWorldSpawnPosition(Level world) {
         return new BlockPos(
-                world.getLevelData().getSpawnPos().getX(),
+                getSpawnAnchor(world).getX(),
                 world.getLevelData().getSpawnPos().getY(),
-                world.getLevelData().getSpawnPos().getZ());
+                getSpawnAnchor(world).getZ());
     }
 
     /**

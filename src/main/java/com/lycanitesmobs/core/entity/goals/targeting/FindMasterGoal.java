@@ -14,6 +14,7 @@ public class FindMasterGoal extends TargetingGoal {
     // Properties:
     private boolean tameTargeting = false;
     private int targetChance = 0;
+    private long nextTargetSearchTick = -1;
     
     // ==================================================
   	//                    Constructor
@@ -108,9 +109,14 @@ public class FindMasterGoal extends TargetingGoal {
   	// ==================================================
     @Override
     public boolean canUse() {
-		if (!this.host.isUpdateTickMultiple(20)) {
+        long updateTick = this.host.getUpdateTick();
+        if (this.nextTargetSearchTick < 0) {
+            this.nextTargetSearchTick = updateTick + Math.floorMod(this.host.getId(), 20);
+        }
+		if (updateTick < this.nextTargetSearchTick) {
 			return false;
 		}
+        this.nextTargetSearchTick = updateTick + 20;
 		if(this.targetChance > 0 && this.host.getRandom().nextInt(this.targetChance) != 0) {
 			return false;
 		}

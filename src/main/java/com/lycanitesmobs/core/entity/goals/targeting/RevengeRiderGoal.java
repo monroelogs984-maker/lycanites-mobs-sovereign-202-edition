@@ -56,6 +56,11 @@ public class RevengeRiderGoal extends FindAttackTargetGoal {
         return this;
     }
 
+    @Override
+    protected boolean isValidTarget(LivingEntity target) {
+        return true;
+    }
+
 
     // ==================================================
     //                  Should Execute

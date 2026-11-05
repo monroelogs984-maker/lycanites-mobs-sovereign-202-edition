@@ -169,9 +169,9 @@ public class EntityYale extends TameableCreatureEntity implements IShearable {
 		if (i < 5) {
 			return DyeColor.BLACK;
 		} else if (i < 10) {
-			return DyeColor.GREEN;
+			return DyeColor.GRAY;
 		} else if (i < 15) {
-			return DyeColor.RED;
+			return DyeColor.LIGHT_GRAY;
 		} else if (i < 18) {
 			return DyeColor.BROWN;
 		} else {

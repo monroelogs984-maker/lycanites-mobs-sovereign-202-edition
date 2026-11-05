@@ -51,7 +51,8 @@ public abstract class TargetingGoal extends Goal {
             if (this.shouldCheckSight() && !entity.isCurrentlyGlowing() && !this.host.hasLineOfSight(entity)) {
                 return false;
             }
-            if (this.shouldCheckSight() && entity.distanceTo(this.host) > this.getTargetDistance() * this.host.getVisibilityPercent(entity)) {
+            if (this.shouldCheckSight() && !this.host.hasTrueSight()
+                    && entity.distanceTo(this.host) > this.getTargetDistance() * entity.getVisibilityPercent(this.host)) {
                 return false;
             }
             return true;

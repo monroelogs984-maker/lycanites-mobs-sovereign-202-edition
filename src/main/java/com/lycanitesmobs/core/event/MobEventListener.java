@@ -31,6 +31,7 @@ import net.minecraft.world.entity.ai.attributes.AttributeModifier;
 import net.minecraft.world.entity.player.Player;
 import net.neoforged.neoforge.event.entity.player.PlayerEvent;
 import com.lycanitesmobs.core.entity.creature.aberration.EntityFear;
+import com.lycanitesmobs.core.manager.EffectManager;
 import net.minecraft.world.level.Level;
 import net.neoforged.bus.api.EventPriority;
 import net.neoforged.neoforge.common.NeoForge;
@@ -442,13 +443,14 @@ public class MobEventListener {
             return;
         }
 
-        int poisonAmplifier = entity.getEffect(this.plagueEffect).getAmplifier();
-        int poisonDuration = entity.getEffect(this.plagueEffect).getDuration();
-        if (entity.hasEffect(MobEffects.POISON)) {
-            poisonAmplifier = Math.max(poisonAmplifier, entity.getEffect(MobEffects.POISON).getAmplifier());
-            poisonDuration = Math.max(poisonDuration, entity.getEffect(MobEffects.POISON).getDuration());
+        // Upstream 0.1.1: only top up Poison when it is missing, weaker or about to run out (it was re-applied every tick).
+        MobEffectInstance activePlague = entity.getEffect(this.plagueEffect);
+        MobEffectInstance activePoison = entity.getEffect(MobEffects.POISON);
+        if (activePoison == null
+                || activePoison.getAmplifier() < activePlague.getAmplifier()
+                || activePoison.getDuration() < 100) {
+            entity.addEffect(new MobEffectInstance(MobEffects.POISON, 200, activePlague.getAmplifier()));
         }
-        entity.addEffect(new MobEffectInstance(MobEffects.POISON, poisonDuration, poisonAmplifier));
 
         if (entity.level().getGameTime() % 20 != 0) {
             return;
@@ -463,12 +465,12 @@ public class MobEventListener {
                 continue;
             }
 
-            int amplifier = entity.getEffect(this.plagueEffect).getAmplifier();
-            int duration = entity.getEffect(this.plagueEffect).getDuration();
+            int amplifier = activePlague.getAmplifier();
+            int duration = activePlague.getDuration();
             if (amplifier > 0) {
                 target.addEffect(new MobEffectInstance(this.plagueEffect, duration, amplifier - 1));
             } else {
-                target.addEffect(new MobEffectInstance(MobEffects.POISON, duration, amplifier));
+                target.addEffect(new MobEffectInstance(MobEffects.POISON, 100, amplifier));
             }
         }
     }
@@ -607,7 +609,7 @@ public class MobEventListener {
     }
 
     private void handleFearWallCollision(LivingIncomingDamageEvent event, LivingEntity target) {
-        if (has(target, this.fearEffect) && event.getSource().is(DamageTypes.IN_WALL)) {
+        if (has(target, this.fearEffect) && !EffectManager.getInstance().isBoss(target) && event.getSource().is(DamageTypes.IN_WALL)) {
             event.setAmount(0);
             event.setCanceled(true);
         }

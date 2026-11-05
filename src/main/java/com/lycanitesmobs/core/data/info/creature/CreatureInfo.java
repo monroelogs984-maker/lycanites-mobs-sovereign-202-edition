@@ -111,6 +111,9 @@ public class CreatureInfo {
      **/
     protected boolean boss = false;
 
+    /** If true, this creature ignores invisibility and sneaking visibility attenuation when targeting. */
+    protected boolean trueSight = false;
+
     /**
      * The Subspecies that this creature can use.
      **/
@@ -180,7 +183,12 @@ public class CreatureInfo {
     /**
      * The range (in blocks) that players must be to be considered within range of this entity as a boss, used for block place/break boss protection.
      **/
-    protected int bossNearbyRange = 60;
+    protected int bossNearbyRange = 30;
+
+    /**
+     * The range (in blocks) at which players can see this creature's boss health bar.
+     **/
+    protected int bossBarRange = 120;
 
 
     // Items:
@@ -382,6 +390,10 @@ public class CreatureInfo {
         return this.bossNearbyRange;
     }
 
+    public int getBossBarRange() {
+        return this.bossBarRange;
+    }
+
     public double getSizeScale() {
         return this.sizeScale;
     }
@@ -430,6 +442,7 @@ public class CreatureInfo {
         this.bagSize = 5;
         this.packSize = 3;
         this.boss = false;
+        this.trueSight = false;
         this.subspecies.clear();
         this.loadedSubspeciesSkins.clear();
         this.elements.clear();
@@ -443,7 +456,8 @@ public class CreatureInfo {
         this.perchable = false;
         this.summonCost = 1;
         this.dungeonLevel = -1;
-        this.bossNearbyRange = 60;
+        this.bossNearbyRange = 30;
+        this.bossBarRange = 120;
         this.drops.clear();
         this.sizeScale = 1;
         this.hitboxScale = 1;
@@ -858,6 +872,10 @@ public class CreatureInfo {
      */
     public boolean isBoss() {
         return this.boss;
+    }
+
+    public boolean hasTrueSight() {
+        return this.trueSight;
     }
 
 

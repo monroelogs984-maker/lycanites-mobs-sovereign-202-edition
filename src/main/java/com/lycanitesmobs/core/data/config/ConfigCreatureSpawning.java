@@ -61,22 +61,22 @@ public class ConfigCreatureSpawning {
 				.define("spawnBudgetEnabled", true);
 		spawnBudgetMin = builder.comment("S202 spawn budget: natural spawning adds a group whenever fewer than this many naturally spawned creatures are on the surface (open sky, not in water) within the budget range.")
 				.translation(CoreConfig.CONFIG_PREFIX + "spawning.spawnBudgetMin")
-				.defineInRange("spawnBudgetMin", 6, 0, 200);
+				.defineInRange("spawnBudgetMin", 4, 0, 200);
 		spawnBudgetMax = builder.comment("S202 spawn budget: a new surface group is cut down so the surface count never goes above this.")
 				.translation(CoreConfig.CONFIG_PREFIX + "spawning.spawnBudgetMax")
-				.defineInRange("spawnBudgetMax", 10, 1, 200);
+				.defineInRange("spawnBudgetMax", 7, 1, 200);
 		spawnBudgetBelowMin = builder.comment("S202 spawn budget: the same for caves and water (everything that isn't open-air surface), counted separately so it never fills the surface's share.")
 				.translation(CoreConfig.CONFIG_PREFIX + "spawning.spawnBudgetBelowMin")
-				.defineInRange("spawnBudgetBelowMin", 3, 0, 200);
+				.defineInRange("spawnBudgetBelowMin", 2, 0, 200);
 		spawnBudgetBelowMax = builder.comment("S202 spawn budget: a new cave/water group is cut down so that count never goes above this.")
 				.translation(CoreConfig.CONFIG_PREFIX + "spawning.spawnBudgetBelowMax")
-				.defineInRange("spawnBudgetBelowMax", 5, 1, 200);
+				.defineInRange("spawnBudgetBelowMax", 4, 1, 200);
 		spawnBudgetRange = builder.comment("S202 spawn budget: the radius in blocks around players that the budget counts.")
 				.translation(CoreConfig.CONFIG_PREFIX + "spawning.spawnBudgetRange")
 				.defineInRange("spawnBudgetRange", 96D, 16D, 512D);
 		spawnBudgetInterval = builder.comment("S202 spawn budget: ticks between budget checks while an area is under budget (20 = 1 second). Each check adds at most one group.")
 				.translation(CoreConfig.CONFIG_PREFIX + "spawning.spawnBudgetInterval")
-				.defineInRange("spawnBudgetInterval", 60, 20, 72000);
+				.defineInRange("spawnBudgetInterval", 86, 20, 72000);
 		climateTemperatureWidth = builder.comment("S202: every creature with a biome/climate restriction gets a temperature band of this width, centred on its original habitat, so no creature is far more widespread than another.")
 				.translation(CoreConfig.CONFIG_PREFIX + "spawning.climateTemperatureWidth")
 				.defineInRange("climateTemperatureWidth", 1.75D, 0.1D, 10D);

@@ -11,7 +11,7 @@ public class BossEntry {
     protected UUID uuid;
     protected Entity entity;
     protected long lastUpdated = -1;
-    protected int nearbyRange = 60;
+    protected int nearbyRange = 30;
 
     public UUID getUuid() {
         return this.uuid;

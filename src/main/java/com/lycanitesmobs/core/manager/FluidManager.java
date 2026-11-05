@@ -91,7 +91,7 @@ public class FluidManager {
         this.fluidsDefined = true;
 
         BlockBehaviour.Properties waterBlockProperties = BlockBehaviour.Properties.of().mapColor(MapColor.WATER).noCollission().randomTicks().strength(100).noLootTable().replaceable().liquid();
-        BlockBehaviour.Properties waterBrightBlockProperties = BlockBehaviour.Properties.of().mapColor(MapColor.WATER).noCollission().randomTicks().strength(100).noLootTable().lightLevel(s -> 10).replaceable().liquid();
+        BlockBehaviour.Properties waterBrightBlockProperties = BlockBehaviour.Properties.of().mapColor(MapColor.WATER).noCollission().randomTicks().strength(100).noLootTable().lightLevel(s -> 3).replaceable().liquid();
         BlockBehaviour.Properties lavaBlockProperties = BlockBehaviour.Properties.of().mapColor(MapColor.FIRE).noCollission().randomTicks().strength(100).noLootTable().lightLevel(s -> 15).replaceable().liquid();
 
         this.addFluid("ooze", 0x009F9F, 3000, 3000, 0, 10, false, OozeLiquidBlock::new, waterBrightBlockProperties, "frost", false);

@@ -150,8 +150,17 @@ public class CreatureMoveController extends MoveControl {
             double x = this.wantedX - this.entityCreature.getX();
             double y = this.wantedY - this.entityCreature.getY();
             double z = this.wantedZ - this.entityCreature.getZ();
-            double distance = Math.sqrt(x * x + y * y + z * z);
-            y = y / distance;
+            // Upstream 0.1.1: guard zero distance and keep the vertical direction separate from the raw offset.
+            double distanceSq = x * x + y * y + z * z;
+            if (!Double.isFinite(distanceSq) || distanceSq < 2.500000277905201E-7D) {
+                this.operation = MoveControl.Operation.WAIT;
+                this.entityCreature.setSpeed(0.0F);
+                return;
+            }
+            double inverseDistance = 1.0D / Math.sqrt(distanceSq);
+            double normalizedX = x * inverseDistance;
+            double normalizedY = y * inverseDistance;
+            double normalizedZ = z * inverseDistance;
             float f = (float) (Math.atan2(z, x) * (180D / Math.PI)) - 90.0F;
 
             float newYaw = this.rotlerp(this.entityCreature.getYRot(), f, 90.0F);
@@ -160,7 +169,8 @@ public class CreatureMoveController extends MoveControl {
             this.entityCreature.yHeadRot = newYaw;
 
             float f1 = (float) (this.speedModifier * this.entityCreature.getAttributeValue(Attributes.MOVEMENT_SPEED));
-            this.entityCreature.setSpeed(this.entityCreature.getSpeed() + (f1 - this.entityCreature.getSpeed()) * 0.125F);
+            // Upstream 0.1.1: setSpeed() re-applied the AI speed modifier to an already modified speed every tick.
+            this.entityCreature.approachAISpeed(f1, 0.125F);
 
             double d4 = Math.sin((double) (this.entityCreature.tickCount + this.entityCreature.getId()) * 0.5D) * 0.05D;
             double d5 = Math.cos(this.entityCreature.getYRot() * 0.017453292F);
@@ -169,13 +179,13 @@ public class CreatureMoveController extends MoveControl {
             double motionZ = d4 * d6;
             d4 = Math.sin((double) (this.entityCreature.tickCount + this.entityCreature.getId()) * 0.75D) * 0.05D;
             double motionY = d4 * (d6 + d5) * 0.25D;
-            motionY += (double) this.entityCreature.getSpeed() * y * 0.125D;
+            motionY += (double) this.entityCreature.getSpeed() * normalizedY * 0.125D;
             this.entityCreature.setDeltaMovement(this.entityCreature.getDeltaMovement().add(motionX, motionY, motionZ));
 
             LookControl lookController = this.entityCreature.getLookControl();
-            double d7 = this.entityCreature.getX() + x / distance * 2.0D;
-            double d8 = (double) this.entityCreature.getEyeHeight() + this.entityCreature.getY() + y / distance;
-            double d9 = this.entityCreature.getZ() + z / distance * 2.0D;
+            double d7 = this.entityCreature.getX() + normalizedX * 2.0D;
+            double d8 = (double) this.entityCreature.getEyeHeight() + this.entityCreature.getY() + normalizedY;
+            double d9 = this.entityCreature.getZ() + normalizedZ * 2.0D;
             double d10 = lookController.getWantedX();
             double d11 = lookController.getWantedY();
             double d12 = lookController.getWantedZ();

@@ -144,7 +144,9 @@
         },
         {
           "item": "lycanitesmobs:soulstone_worm",
-          "amountMultiplier": false
+          "chance": 0.3,
+          "amountMultiplier": false,
+          "bonusAmount": false
         }
       ]
     },
@@ -168,7 +170,9 @@
         },
         {
           "item": "lycanitesmobs:soulstone_anthronian",
-          "amountMultiplier": false
+          "chance": 0.3,
+          "amountMultiplier": false,
+          "bonusAmount": false
         }
       ]
     },
@@ -192,7 +196,9 @@
         },
         {
           "item": "lycanitesmobs:soulstone_elemental",
-          "amountMultiplier": false
+          "chance": 0.3,
+          "amountMultiplier": false,
+          "bonusAmount": false
         },
         {
           "item": "minecraft:diamond",
@@ -229,7 +235,9 @@
         },
         {
           "item": "lycanitesmobs:soulstone_dragon",
-          "amountMultiplier": false
+          "chance": 0.3,
+          "amountMultiplier": false,
+          "bonusAmount": false
         }
       ]
     }

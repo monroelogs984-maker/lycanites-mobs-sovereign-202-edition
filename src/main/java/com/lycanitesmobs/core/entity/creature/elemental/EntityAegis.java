@@ -52,6 +52,7 @@ public class EntityAegis extends TameableCreatureEntity implements IFusable {
 
         this.targetSelector.addGoal(this.claimSpecialTargetGoalIndex(), new DefendVillageGoal(this));
         this.targetSelector.addGoal(this.claimSpecialTargetGoalIndex(), new DefendEntitiesGoal(this, Villager.class));
+        this.targetSelector.addGoal(this.claimSpecialTargetGoalIndex(), new DefendEntitiesGoal(this, IronGolem.class));
     }
 
     @Override

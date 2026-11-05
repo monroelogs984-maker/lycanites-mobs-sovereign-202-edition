@@ -16,6 +16,7 @@ public class FindFuseTargetGoal extends TargetingGoal {
     // Properties:
     private int targetChance = 0;
     protected boolean tameTargeting = false;
+    private long nextTargetSearchTick = -1;
 
     // ==================================================
     //                    Constructor
@@ -131,9 +132,14 @@ public class FindFuseTargetGoal extends TargetingGoal {
             return false;
         }
 
-        if (!this.host.isUpdateTickMultiple(20)) {
+        long updateTick = this.host.getUpdateTick();
+        if (this.nextTargetSearchTick < 0) {
+            this.nextTargetSearchTick = updateTick + Math.floorMod(this.host.getId(), 20);
+        }
+        if (updateTick < this.nextTargetSearchTick) {
             return false;
         }
+        this.nextTargetSearchTick = updateTick + 20;
         if (this.host.isPetType("familiar")) {
             return false;
         }

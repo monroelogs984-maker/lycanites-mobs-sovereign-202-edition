@@ -45,9 +45,23 @@ public class EntityAbaia extends TameableCreatureEntity implements Enemy {
         this.goalSelector.addGoal(this.claimCombatGoalIndex(), new AttackMeleeGoal(this).setLongMemory(false));
     }
 
+    private int aoeAttackTick = 0;
+
     @Override
     public void aiStep() {
         super.aiStep();
+
+        // Static Aura Attack (upstream 0.1.1 restored it): every 2 s (5 s as a familiar), hits targets in water,
+        // or anything nearby for rare variants.
+        if (!this.getCommandSenderWorld().isClientSide && this.hasAttackTarget() && ++this.aoeAttackTick >= (this.isPetType("familiar") ? 100 : 40)) {
+            this.aoeAttackTick = 0;
+            for (LivingEntity target : this.getNearbyEntities(LivingEntity.class, (e) -> true, 4)) {
+                if (target != this && this.canAttackType(target.getType()) && this.canAttack(target) && this.getSensing().hasLineOfSight(target)
+                        && (target.isInWater() || this.isRareVariant())) {
+                    target.hurt(this.getDamageSource(null), this.getAttackDamage(1));
+                }
+            }
+        }
 
         if (this.getCommandSenderWorld().isClientSide && this.hasAttackTarget()) {
             this.getCommandSenderWorld().addParticle(ParticleTypes.CRIT, this.position().x() + (this.random.nextDouble() - 0.5D) * (double) this.getDimensions(Pose.STANDING).width(), this.position().y() + this.random.nextDouble() * (double) this.getDimensions(Pose.STANDING).height(), this.position().z() + (this.random.nextDouble() - 0.5D) * (double) this.getDimensions(Pose.STANDING).width(), 0.0D, 0.0D, 0.0D);

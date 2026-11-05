@@ -150,7 +150,7 @@ public class CreatureInventory implements Container {
 	/** Returns true if this mob has any items in it's bag slots. **/
 	public boolean hasBagItems() {
 		for(ItemStack itemStack : this.inventoryContents) {
-			if(itemStack != null)
+			if(itemStack != null && !itemStack.isEmpty())
 				return true;
 		}
 		return false;
@@ -316,7 +316,7 @@ public class CreatureInventory implements Container {
 				ItemStack slotStack = this.getItem(slotID);
 				if(slotStack != null && slotStack != ItemStack.EMPTY && !slotStack.isEmpty()) {
 					if(slotStack.getCount() < slotStack.getMaxStackSize())
-						if(slotStack.getItem() == itemStack.getItem() && slotStack.getDamageValue() == itemStack.getDamageValue())
+						if(ItemStack.isSameItemSameComponents(slotStack, itemStack))
 							space += slotStack.getMaxStackSize() - slotStack.getCount();
 				}
 				else
@@ -341,7 +341,7 @@ public class CreatureInventory implements Container {
 			// If there is a stack in the slot:
 			if(slotStack != null && slotStack != ItemStack.EMPTY && !slotStack.isEmpty()) {
 				if(slotStack.getCount() < slotStack.getMaxStackSize())
-					if(slotStack.getItem() == itemStack.getItem() && slotStack.getDamageValue() == itemStack.getDamageValue()) {
+					if(ItemStack.isSameItemSameComponents(slotStack, itemStack)) {
 						int space = Math.max(slotStack.getMaxStackSize() - slotStack.getCount(), 0);
 						
 						// If there is more than or just enough room:

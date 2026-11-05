@@ -156,14 +156,16 @@
       "dungeonBoss": true,
       "mobDrops": [
         {
-          "item": "minecraft:venomshotcharge",
+          "item": "lycanitesmobs:venomshotcharge",
           "minAmount": 10,
           "maxAmount": 20,
           "amountMultiplier": false
         },
         {
           "item": "lycanitesmobs:soulstone_imp",
-          "amountMultiplier": false
+          "chance": 0.3,
+          "amountMultiplier": false,
+          "bonusAmount": false
         }
       ]
     },
@@ -191,7 +193,9 @@
         },
         {
           "item": "lycanitesmobs:soulstone_aberration",
-          "amountMultiplier": false
+          "chance": 0.3,
+          "amountMultiplier": false,
+          "bonusAmount": false
         }
       ]
     },
@@ -218,11 +222,15 @@
         },
         {
           "item": "lycanitesmobs:soulstone_undead",
-          "amountMultiplier": false
+          "chance": 0.15,
+          "amountMultiplier": false,
+          "bonusAmount": false
         },
         {
-          "item": "lycanitesmobs:soulstone_arthropod",
-          "amountMultiplier": false
+          "item": "lycanitesmobs:soulstone_insect",
+          "chance": 0.15,
+          "amountMultiplier": false,
+          "bonusAmount": false
         }
       ]
     }

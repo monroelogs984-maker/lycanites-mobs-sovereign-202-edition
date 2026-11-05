@@ -156,7 +156,7 @@ public class EntityVespid extends TameableCreatureEntity implements Enemy {
     @Override
     public float getDamageModifier(DamageSource damageSrc) {
         if (damageSrc.is(DamageTypeTags.IS_FIRE))
-            return 2.0F;
+            return 4.0F;
         return super.getDamageModifier(damageSrc);
     }
 }

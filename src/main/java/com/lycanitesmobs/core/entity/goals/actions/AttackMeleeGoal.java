@@ -122,17 +122,24 @@ public class AttackMeleeGoal extends Goal {
                 }
                 this.repathTime = 4 + this.host.getRandom().nextInt(7);
                 this.debugPath("canUse-createPath", this.pathToTarget);
-                return this.pathToTarget != null;
+                return this.pathToTarget != null || this.canAttackWithoutPath();
             } else {
                 return this.host.setDirectNavigationTarget(new BlockPos((int) Math.floor(attackTarget.position().x()), (int) Math.floor(attackTarget.position().y() + this.host.getFlightOffset()), (int) Math.floor(attackTarget.position().z())), this.speed);
             }
         }
 
-        if (this.pathToTarget == null && !this.host.useDirectNavigator()) {
+        // Upstream 0.1.1: still attack a visible target in reach when no path can be made (e.g. on a ledge).
+        if (this.pathToTarget == null && !this.host.useDirectNavigator() && !this.canAttackWithoutPath()) {
             this.debug("canUse-delay-no-path repathTime=" + this.repathTime);
             return false;
         }
         return true;
+    }
+
+    private boolean canAttackWithoutPath() {
+        return this.attackTarget != null && this.host.getSensing().hasLineOfSight(this.attackTarget)
+                && this.host.distanceToSqr(this.attackTarget.position().x(), this.attackTarget.getBoundingBox().minY, this.attackTarget.position().z())
+                <= this.host.getMeleeAttackRange(this.attackTarget, this.attackRange);
     }
 
     @Override

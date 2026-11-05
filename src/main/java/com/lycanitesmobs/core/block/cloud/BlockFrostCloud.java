@@ -59,8 +59,8 @@ public class BlockFrostCloud extends BlockBase {
 
         if (entity instanceof LivingEntity) {
             LivingEntity entityLiving = (LivingEntity) entity;
-            entityLiving.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 3 * 20, 0)); // Slowness
-            entityLiving.addEffect(new MobEffectInstance(MobEffects.HUNGER, 3 * 20, 0)); // Hunger
+            entityLiving.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5 * 20, 0)); // Slowness
+            entityLiving.addEffect(new MobEffectInstance(MobEffects.HUNGER, 2 * 20, 0)); // Hunger
         }
     }
 

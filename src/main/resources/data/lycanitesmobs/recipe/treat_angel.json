@@ -1,0 +1,21 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "misc",
+  "pattern": [
+    " MM",
+    "BBM",
+    " MM"
+  ],
+  "key": {
+    "B": {
+      "item": "minecraft:bone"
+    },
+    "M": {
+      "item": "minecraft:glowstone_dust"
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:treat_angel",
+    "count": 4
+  }
+}

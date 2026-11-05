@@ -176,6 +176,8 @@ final class CreatureInfoJsonParser {
     private static void parseFeatures(CreatureInfo creatureInfo, JsonObject json) {
         if (json.has("boss"))
             creatureInfo.boss = json.get("boss").getAsBoolean();
+        if (json.has("trueSight"))
+            creatureInfo.trueSight = json.get("trueSight").getAsBoolean();
         if (json.has("peaceful"))
             creatureInfo.peaceful = json.get("peaceful").getAsBoolean();
         if (json.has("farmable"))
@@ -194,6 +196,8 @@ final class CreatureInfoJsonParser {
             creatureInfo.dungeonLevel = json.get("dungeonLevel").getAsInt();
         if (json.has("bossNearbyRange"))
             creatureInfo.bossNearbyRange = json.get("bossNearbyRange").getAsInt();
+        if (json.has("bossBarRange"))
+            creatureInfo.bossBarRange = json.get("bossBarRange").getAsInt();
     }
 
     private static void parseDrops(CreatureInfo creatureInfo, JsonObject json) {

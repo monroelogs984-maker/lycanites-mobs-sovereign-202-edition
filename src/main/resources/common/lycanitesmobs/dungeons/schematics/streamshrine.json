@@ -121,7 +121,7 @@
             "dungeonLevelMin": 4
         },
         {
-            "mobId": "lycanitesmobs:dweller",
+            "mobId": "lycanitesmobs:ningen",
             "weight": 4,
             "dungeonLevelMin": 5
         },
@@ -140,6 +140,7 @@
             "mobDrops": [
                 {
                     "item": "lycanitesmobs:soulstone_aquatic",
+                    "chance": 0.3,
                     "amountMultiplier": false,
                     "bonusAmount": false
                 }
@@ -165,6 +166,7 @@
                 },
                 {
                     "item": "lycanitesmobs:soulstone_aquatic",
+                    "chance": 0.3,
                     "amountMultiplier": false,
                     "bonusAmount": false
                 }
@@ -189,6 +191,7 @@
                 },
                 {
                     "item": "lycanitesmobs:soulstone_aquatic",
+                    "chance": 0.3,
                     "amountMultiplier": false,
                     "bonusAmount": false
                 }

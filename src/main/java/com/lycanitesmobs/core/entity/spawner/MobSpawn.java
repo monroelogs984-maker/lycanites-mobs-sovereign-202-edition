@@ -309,6 +309,17 @@ public class MobSpawn {
         return this.spawnAsBoss;
     }
 
+    /** S202: minimum max health of a dungeon boss by the lowest dungeon level it appears on. **/
+    public static double getDungeonBossHealthFloor(int dungeonLevelMin) {
+        if (dungeonLevelMin >= 5) {
+            return 800;
+        }
+        if (dungeonLevelMin >= 3) {
+            return 500;
+        }
+        return 300;
+    }
+
     public boolean isDungeonBossEntry() {
         return this.dungeonBoss;
     }
@@ -465,7 +476,8 @@ public class MobSpawn {
         }
 
         // Block Count:
-        if (blockCount < this.getBlockCost()) {
+		if (CreatureManager.getInstance().getSpawnConfig().enforceBlockCost()
+				&& blockCount < this.getBlockCost()) {
             return false;
         }
 
@@ -647,6 +659,10 @@ public class MobSpawn {
             if (this.mobLevel > 1) {
                 // S202: levels are scrapped; a json mobLevel (dungeon bosses) becomes the stat multipliers that level gave.
                 entityCreature.getExtraMobBehaviour().applyLegacyLevel(this.mobLevel);
+            }
+            if (this.dungeonBoss) {
+                // S202: dungeon bosses get a minimum health by tier (first floors / middle floors / top floor).
+                entityCreature.getExtraMobBehaviour().applyHealthFloor(getDungeonBossHealthFloor(this.dungeonLevelMin));
             }
             if (this.temporary > -1) {
                 entityCreature.setTemporary(this.temporary);

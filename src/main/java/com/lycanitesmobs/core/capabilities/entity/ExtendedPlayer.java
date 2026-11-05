@@ -122,7 +122,7 @@ public class ExtendedPlayer {
     protected int selectedSummonSet = 1;
     protected int summonFocusCharge = 600;
     protected int summonFocusMax = (this.summonFocusCharge * 10);
-    protected int summonFocusRecharge = 5;
+    protected int summonFocusRecharge = 10;
     protected int summonFocus = this.summonFocusMax;
     protected Map<Integer, SummonSet> summonSets = new HashMap<>();
     protected int summonSetMax = 5;

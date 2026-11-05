@@ -560,7 +560,7 @@ public abstract class TameableCreatureEntity extends AgeableCreatureEntity imple
         float totalDamage = damage * ((float) this.creatureStats.getDamage() / 2);
         if (target instanceof Mob mobTarget && this.getOwner() instanceof Player
                 && mobTarget.getHealth() > 0 && mobTarget.getHealth() - totalDamage <= 0) {
-            DamageSource creditSource = new MinionEntityDamageSource(this.getDamageSource(null).typeHolder(), this.getOwner());
+            DamageSource creditSource = new MinionEntityDamageSource(this.getDamageSource(null), this.getOwner());
             return target.hurt(creditSource, totalDamage);
         }
         return super.doRangedDamage(target, projectile, damage, noPierce);
@@ -617,7 +617,7 @@ public abstract class TameableCreatureEntity extends AgeableCreatureEntity imple
         float totalDamage = this.getAttackDamage(damageScale);
         if (target instanceof Mob mobTarget && this.getOwner() instanceof Player
                 && mobTarget.getHealth() > 0 && mobTarget.getHealth() - totalDamage <= 0) {
-            DamageSource creditSource = new MinionEntityDamageSource(this.getDamageSource(null).typeHolder(), this.getOwner());
+            DamageSource creditSource = new MinionEntityDamageSource(this.getDamageSource(null), this.getOwner());
             return target.hurt(creditSource, totalDamage);
         }
 

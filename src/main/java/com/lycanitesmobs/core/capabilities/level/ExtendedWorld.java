@@ -148,6 +148,9 @@ public class ExtendedWorld extends SavedData {
         MobEventPlayerServer worldEventPlayer = this.getServerWorldEventPlayer();
         if (worldEventPlayer != null) {
             worldEventPlayer.changeStartedWorldTime(savedLastStartedTime);
+        } else {
+            // Upstream 0.1.1: clear a saved event name that failed to restart so it isn't retried forever.
+            this.setWorldEventName("");
         }
     }
 

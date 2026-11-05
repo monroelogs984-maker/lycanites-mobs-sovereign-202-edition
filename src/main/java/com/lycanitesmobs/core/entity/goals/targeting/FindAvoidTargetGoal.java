@@ -8,6 +8,7 @@ public class FindAvoidTargetGoal extends TargetingGoal {
 
     protected int targetChance = 0;
     protected boolean tameTargeting = false;
+    private long nextTargetSearchTick = -1;
 
     public FindAvoidTargetGoal(BaseCreatureEntity setHost) {
         super(setHost);
@@ -77,9 +78,15 @@ public class FindAvoidTargetGoal extends TargetingGoal {
         if (!this.tameTargeting && this.host.isTamed()) {
             return false;
         }
-        if (!this.host.isUpdateTickMultiple(60)) {
+        // Upstream 0.1.1: stagger target searches per mob so they are not skipped by the AI tick schedule.
+        long updateTick = this.host.getUpdateTick();
+        if (this.nextTargetSearchTick < 0) {
+            this.nextTargetSearchTick = updateTick + Math.floorMod(this.host.getId(), 60);
+        }
+        if (updateTick < this.nextTargetSearchTick) {
             return false;
         }
+        this.nextTargetSearchTick = updateTick + 60;
         if (this.targetChance > 0 && this.host.getRandom().nextInt(this.targetChance) != 0) {
             return false;
         }

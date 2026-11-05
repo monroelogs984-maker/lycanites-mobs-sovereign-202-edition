@@ -2,13 +2,10 @@ package com.lycanitesmobs.core.entity.goals.actions;
 
 import com.lycanitesmobs.core.entity.base.BaseCreatureEntity;
 import net.minecraft.core.BlockPos;
-import net.minecraft.core.Vec3i;
 import net.minecraft.server.level.ServerLevel;
-import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.ai.goal.Goal;
-import net.minecraft.world.entity.ai.navigation.PathNavigation;
 import net.minecraft.world.entity.ai.util.LandRandomPos;
-import net.minecraft.world.level.levelgen.Heightmap;
+import net.minecraft.world.level.pathfinder.Path;
 import net.minecraft.world.phys.Vec3;
 
 import java.util.EnumSet;
@@ -22,6 +19,7 @@ public class MoveVillageGoal extends Goal {
     private int frequency = 200;
     private boolean isNocturnal = true;
     private BlockPos blockPos;
+	private Path path;
 	
 	// ==================================================
  	//                    Constructor
@@ -67,7 +65,8 @@ public class MoveVillageGoal extends Goal {
                 });
                 if (lvt_3_1_ == null) return false;
                 this.blockPos = BlockPos.containing(lvt_3_1_.x, lvt_3_1_.y, lvt_3_1_.z);
-                return true;
+                this.path = this.host.getNavigation().createPath(this.blockPos, 0);
+                return this.path != null;
             }
         }
     }
@@ -76,36 +75,20 @@ public class MoveVillageGoal extends Goal {
 	// ==================================================
  	//                Continue Executing
  	// ==================================================
-	@Override
+    @Override
     public boolean canContinueToUse() {
-        return this.blockPos != null && !this.host.getNavigation().isDone() && this.host.getNavigation().getTargetPos().equals(this.blockPos);
+        if (this.blockPos == null || this.host.getNavigation().isDone()) {
+            return false;
+        }
+        double stopDistance = this.host.getBbWidth() + 4.0D;
+        return this.host.distanceToSqr(Vec3.atCenterOf(this.blockPos)) > stopDistance * stopDistance;
     }
 
-    
     // ==================================================
-    //                     Update
+    //                       Start
     // ==================================================
     @Override
-    public void tick() {
-        if (this.blockPos != null) {
-            PathNavigation navigation = this.host.getNavigation();
-            Vec3i hostVec = new Vec3i((int) this.host.position().x(), (int) this.host.position().y(), (int) this.host.position().z());
-            if (navigation.isDone() && !this.blockPos.closerThan(hostVec, 10.0D)) {
-                Vec3 targetVec = new Vec3(this.blockPos.getX(), this.blockPos.getY(), this.blockPos.getZ());
-                Vec3 hostPos = this.host.position();
-                Vec3 direction = targetVec.subtract(hostPos).normalize();
-                Vec3 moveTarget = hostPos.add(direction.scale(10.0D));
-                BlockPos moveBlockPos = this.host.level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, BlockPos.containing(moveTarget.x, moveTarget.y, moveTarget.z));
-                if (!navigation.moveTo(moveBlockPos.getX(), moveBlockPos.getY(), moveBlockPos.getZ(), 1.0D)) {
-                    this.moveRandomly();
-                }
-            }
-        }
-    }
-
-    private void moveRandomly() {
-        RandomSource lvt_1_1_ = this.host.getRandom();
-        BlockPos lvt_2_1_ = this.host.level().getHeightmapPos(Heightmap.Types.MOTION_BLOCKING_NO_LEAVES, this.host.blockPosition().offset(-8 + lvt_1_1_.nextInt(16), 0, -8 + lvt_1_1_.nextInt(16)));
-        this.host.getNavigation().moveTo((double)lvt_2_1_.getX(), (double)lvt_2_1_.getY(), (double)lvt_2_1_.getZ(), 1.0D);
+    public void start() {
+        this.host.getNavigation().moveTo(this.path, 1.0D);
     }
 }

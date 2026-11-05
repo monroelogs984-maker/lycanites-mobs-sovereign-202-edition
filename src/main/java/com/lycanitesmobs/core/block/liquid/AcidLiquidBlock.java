@@ -44,7 +44,7 @@ public class AcidLiquidBlock extends BaseLiquidBlock {
         if (entity instanceof LivingEntity livingEntity) {
             Holder<MobEffect> effect = ObjectManager.getEffectHolder("penetration");
             if (effect != null) {
-                livingEntity.addEffect(new MobEffectInstance(effect, 5 * 20, 0));
+                livingEntity.addEffect(new MobEffectInstance(effect, 10 * 20, 0));
             }
         }
         super.entityInside(blockState, world, pos, entity);

@@ -2,7 +2,9 @@ package com.lycanitesmobs.core.block.fire;
 
 import com.lycanitesmobs.core.data.tag.LycanitesBlockTags;
 import com.lycanitesmobs.core.block.base.BlockFireBase;
+import com.lycanitesmobs.core.entity.base.BaseCreatureEntity;
 import com.lycanitesmobs.core.manager.ItemManager;
+import com.lycanitesmobs.core.manager.ObjectManager;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.core.particles.ParticleTypes;
@@ -88,18 +90,19 @@ public class BlockFrostfire extends BlockFireBase {
     public void entityInside(BlockState blockState, Level world, BlockPos pos, Entity entity) {
         super.entityInside(blockState, world, pos, entity);
 
-        if (entity instanceof LivingEntity) {
-            MobEffectInstance effect = new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 3 * 20, 0);
-            LivingEntity entityLiving = (LivingEntity) entity;
-            if (entityLiving.canBeAffected(effect))
-                entityLiving.addEffect(effect);
-            else
-                return; // Entities immune to slow are immune to frostfire damage.
-        }
-
         if (entity instanceof ItemEntity)
             return;
-        entity.hurt(world.damageSources().magic(), 2);
+
+        if (entity.isOnFire())
+            entity.clearFire();
+
+        if (entity instanceof BaseCreatureEntity entityCreature && !entityCreature.canFreeze())
+            return;
+
+        if (entity instanceof LivingEntity entityLiving)
+            entityLiving.addEffect(new MobEffectInstance(MobEffects.MOVEMENT_SLOWDOWN, 5 * 20, 0));
+
+        entity.hurt(ObjectManager.getDamageSource(world, "cold_fire"), 2);
     }
 
     @Override

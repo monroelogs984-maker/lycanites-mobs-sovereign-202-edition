@@ -14,8 +14,9 @@ public class MinionEntityDamageSource extends DamageSource {
     protected DamageSource minionDamageSource;
     protected final Entity minionOwner;
 
-    public MinionEntityDamageSource(Holder<DamageType> damageTypeHolder, @Nullable Entity owner) {
-        super(damageTypeHolder, owner);
+    // Upstream 0.1.1: keep the minion's own damage source (it was never stored, so death messages hit a null).
+    public MinionEntityDamageSource(DamageSource minionDamageSource, @Nullable Entity owner) {
+        super(minionDamageSource.typeHolder(), owner);
         this.minionDamageSource = minionDamageSource;
         this.minionOwner = owner;
     }

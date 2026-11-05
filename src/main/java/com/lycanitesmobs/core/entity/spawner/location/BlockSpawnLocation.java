@@ -96,7 +96,8 @@ public class BlockSpawnLocation extends SpawnLocation {
         Map<Block, Integer> validBlocksFound = new HashMap<>();
         BlockPos.MutableBlockPos mutablePos = new BlockPos.MutableBlockPos();
 
-        int yMin = 0;
+        // Upstream 0.1.1: search below y0 too (1.18+ worlds go down to the world's min build height).
+        int yMin = world.getMinBuildHeight();
         if (this.yMin >= 0) {
             yMin = this.yMin;
         }
