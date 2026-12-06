@@ -40,6 +40,9 @@ public class ModelManager {
     public Map<Subspecies, CreatureModel> creatureSubspeciesModels = new HashMap<>();
     public Map<ItemEquipmentPart, ItemObjModel> equipmentPartModels = new HashMap<>();
 
+    /** Bumped on every resource reload, so cached per-pack decisions (ModelEquipmentPart texture variants) refresh. **/
+    public static int reloadGeneration = 0;
+
     public void reloadModels(ResourceManager resourceManager) {
         LMHelperClass.logDebug("Resources", "ModelManager.reloadModels: begin");
         LMHelperClass.logDebug(
@@ -66,6 +69,7 @@ public class ModelManager {
             }
         }
 
+        reloadGeneration++;
         for (ItemObjModel model : this.equipmentPartModels.values()) {
             model.reloadModel(resourceManager);
         }

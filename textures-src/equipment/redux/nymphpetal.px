@@ -1,0 +1,6 @@
+size 64 64
+// nymphpetal: zephyrcloud UV layout, remapped onto nymph's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #361400 #9f0e7b #ff3a27 #ff69c1 #fecf69
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/zephyrcloud.png
+remap skin

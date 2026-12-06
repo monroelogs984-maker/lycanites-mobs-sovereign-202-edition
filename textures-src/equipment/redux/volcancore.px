@@ -1,0 +1,6 @@
+size 512 512
+// volcancore: cherufecore UV layout, remapped onto volcan's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #211919 #a1220c #bf5d17 #df952e #ffca81
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/cherufecore.png
+remap skin

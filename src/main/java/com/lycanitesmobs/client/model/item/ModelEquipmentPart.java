@@ -36,10 +36,36 @@ public class ModelEquipmentPart extends ItemObjModel {
             suffix = "_" + layer.textureSuffix;
         }
 
-        String textureName = itemEquipmentPart.itemName.toLowerCase().replace("equipmentpart_", "") + suffix;
+        String folder = this.useAlternateTextures(itemEquipmentPart) ? "redux/" : "";
+        String textureName = folder + itemEquipmentPart.itemName.toLowerCase().replace("equipmentpart_", "") + suffix;
         if (TextureManager.getTexture(textureName) == null)
             TextureManager.addTexture(textureName, "textures/equipment/" + textureName + ".png");
         return TextureManager.getTexture(textureName);
+    }
+
+    private int checkedGeneration = -1;
+    private boolean alternateTextures = false;
+
+    /**
+     * S202: a part that borrows another part's model (modelName) has its texture painted for that model's UV layout. When
+     * a resource pack (Lycanite Redux) replaces the donor's texture, it replaces the donor's model too, so the part
+     * switches to its textures/equipment/redux/ variant, painted for that pack's layout. Rechecked after every reload.
+     */
+    private boolean useAlternateTextures(ItemEquipmentPart part) {
+        String own = part.itemName.replace("equipmentpart_", "");
+        if (own.equals(part.getModelName())) {
+            return false;
+        }
+        if (this.checkedGeneration != com.lycanitesmobs.client.manager.ModelManager.reloadGeneration) {
+            this.checkedGeneration = com.lycanitesmobs.client.manager.ModelManager.reloadGeneration;
+            var resources = net.minecraft.client.Minecraft.getInstance().getResourceManager();
+            var donor = resources.getResource(ResourceLocation.fromNamespaceAndPath(com.lycanitesmobs.LycanitesMobs.MODID, "textures/equipment/" + part.getModelName() + ".png"));
+            var mine = resources.getResource(ResourceLocation.fromNamespaceAndPath(com.lycanitesmobs.LycanitesMobs.MODID, "textures/equipment/" + own + ".png"));
+            var alternate = resources.getResource(ResourceLocation.fromNamespaceAndPath(com.lycanitesmobs.LycanitesMobs.MODID, "textures/equipment/redux/" + own + ".png"));
+            this.alternateTextures = donor.isPresent() && mine.isPresent() && alternate.isPresent()
+                    && !donor.get().sourcePackId().equals(mine.get().sourcePackId());
+        }
+        return this.alternateTextures;
     }
 
     /**

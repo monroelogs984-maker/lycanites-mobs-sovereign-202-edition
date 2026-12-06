@@ -1,0 +1,6 @@
+size 32 32
+// roctalon: grueclaw UV layout, remapped onto roc's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #381202 #5c3e34 #946b44 #c09d59 #fbce75
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/grueclaw.png
+remap skin

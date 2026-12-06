@@ -1,0 +1,6 @@
+size 64 32
+// amalgalichcrown: darklingskull UV layout, remapped onto amalgalich's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #2a1018 #6e1c2c #a83a3a #d2b898 #f6efdc
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/darklingskull.png
+remap skin

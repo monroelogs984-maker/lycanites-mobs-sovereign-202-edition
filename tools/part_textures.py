@@ -5,6 +5,18 @@ import os, subprocess, struct, zlib, colorsys, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 TEX = os.path.join(HERE, '..', 'src', 'main', 'resources', 'assets', 'lycanitesmobs', 'textures')
 SRC = os.path.join(HERE, '..', 'textures-src', 'equipment')
+OUT = os.path.join(TEX, 'equipment')
+# --redux <extracted pack textures dir>: read donor + creature textures from the Lycanite Redux pack (its own UV layouts
+# for its own part models) and write textures/equipment/redux/<name>.png, which ModelEquipmentPart uses whenever a
+# resource pack replaces the donor's texture.
+if '--redux' in sys.argv:
+    i = sys.argv.index('--redux')
+    TEX = sys.argv[i + 1]
+    del sys.argv[i:i + 2]
+    SRC = os.path.join(SRC, 'redux')
+    OUT = os.path.join(HERE, '..', 'src', 'main', 'resources', 'assets', 'lycanitesmobs', 'textures', 'equipment', 'redux')
+os.makedirs(SRC, exist_ok=True)
+os.makedirs(OUT, exist_ok=True)
 PX = os.path.expanduser('~/.claude/skills/pixelart/scripts/px.py')
 sys.path.insert(0, os.path.dirname(PX))
 
@@ -67,7 +79,7 @@ import {os.path.abspath(os.path.join(TEX, 'equipment', donor + '.png'))}
 remap skin
 """
     pxf = os.path.join(SRC, name + '.px'); open(pxf, 'w').write(script)
-    subprocess.run(['python3', PX, 'build', pxf, os.path.join(TEX, 'equipment', name + '.png')], check=True,
+    subprocess.run(['python3', PX, 'build', pxf, os.path.join(OUT, name + '.png')], check=True,
                    stdout=subprocess.DEVNULL)
     # Animated overlay layers (e.g. reiverhorns_pulse01..03) are looked up by the part's own name, so recolour those too.
     import glob
@@ -76,5 +88,5 @@ remap skin
         (lw, lh), _ = read_png(layer)
         lscript = script.replace(f'size {w} {h}', f'size {lw} {lh}', 1).replace(os.path.abspath(os.path.join(TEX, 'equipment', donor + '.png')), os.path.abspath(layer))
         lpx = os.path.join(SRC, name + suffix + '.px'); open(lpx, 'w').write(lscript)
-        subprocess.run(['python3', PX, 'build', lpx, os.path.join(TEX, 'equipment', name + suffix + '.png')], check=True, stdout=subprocess.DEVNULL)
+        subprocess.run(['python3', PX, 'build', lpx, os.path.join(OUT, name + suffix + '.png')], check=True, stdout=subprocess.DEVNULL)
     print(name, s)
