@@ -170,8 +170,16 @@ public class MobArmor {
         }
     }
 
+    /** Set by the client (CreatureArmorRenderer): the worn texture for a set + slot, or null for the placeholder layer. **/
+    public static java.util.function.BiFunction<MobArmorSets.Entry, EquipmentSlot, ResourceLocation> TEXTURE_HOOK = (entry, slot) -> null;
+
     public static class MobArmorItem extends ArmorItem {
         public final MobArmorSets.Entry entry;
+
+        @Override
+        public ResourceLocation getArmorTexture(ItemStack stack, net.minecraft.world.entity.Entity entity, EquipmentSlot slot, ArmorMaterial.Layer layer, boolean innerModel) {
+            return TEXTURE_HOOK.apply(this.entry, slot);
+        }
 
         public MobArmorItem(MobArmorSets.Entry entry, Type type, Properties properties) {
             super(MATERIAL_HOLDERS.get(entry.material()), type, properties);

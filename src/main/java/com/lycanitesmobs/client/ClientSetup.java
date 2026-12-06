@@ -87,6 +87,7 @@ public class ClientSetup {
      * for the underwater fog, with the official's short fog range.
      */
     public static void registerClientExtensions(RegisterClientExtensionsEvent event) {
+        com.lycanitesmobs.client.mobarmor.CreatureArmorRenderer.registerClientExtensions(event); // mob armour as creature parts
         // Equipment parts: builtin/entity item models drawn by the OBJ part renderer (one shared instance).
         EquipmentPartRenderer equipmentPartRenderer = new EquipmentPartRenderer();
         IClientItemExtensions equipmentPartExtensions = new IClientItemExtensions() {
