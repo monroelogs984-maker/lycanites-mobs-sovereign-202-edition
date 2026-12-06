@@ -1,5 +1,5 @@
 size 64 32
 gradramp body 10 #1c1f06 #3b5511 #608c1e #97b836 #c7f247
 layer main
-import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/ioray_membrane_layer_1.png
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/spriggan_bark_layer_1.png
 remap body

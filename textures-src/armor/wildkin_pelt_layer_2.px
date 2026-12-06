@@ -1,5 +1,5 @@
 size 64 32
 gradramp body 10 #231b0d #53442a #807156 #ac9f83 #e1d1ae
 layer main
-import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/warg_pelt_layer_2.png
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/roc_feather_layer_2.png
 remap body

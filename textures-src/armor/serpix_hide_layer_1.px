@@ -1,5 +1,5 @@
 size 64 32
 gradramp body 10 #012049 #274a7e #5d75a0 #8ba2c8 #b3dbf4
 layer main
-import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/warg_pelt_layer_1.png
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/vespid_chitin_layer_1.png
 remap body

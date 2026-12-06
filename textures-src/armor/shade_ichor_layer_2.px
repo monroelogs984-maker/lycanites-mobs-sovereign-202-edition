@@ -1,5 +1,5 @@
 size 64 32
 gradramp body 10 #1a1b1e #922620 #f03f35 #ff7871 #ffbfbc
 layer main
-import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/ioray_membrane_layer_2.png
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/salamander_scale_layer_2.png
 remap body

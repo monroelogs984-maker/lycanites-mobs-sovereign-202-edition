@@ -9,7 +9,12 @@ English names. Re-runnable."""
 import collections, glob, json, os, subprocess, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)
-import armor_icons, creature_palette
+import armor_icons, creature_palette, mob_armor_names
+import importlib.util as _ilu
+_spec = _ilu.spec_from_file_location('armor_preview', os.path.join(HERE, 'armor_preview.py'))
+_saved_argv = sys.argv; sys.argv = ['armor_preview', '/dev/null']
+armor_preview = _ilu.module_from_spec(_spec); _spec.loader.exec_module(armor_preview)
+sys.argv = _saved_argv
 ROOT = os.path.join(HERE, '..', 'src', 'main', 'resources')
 JAVA = os.path.join(HERE, '..', 'src', 'main', 'java', 'com', 'lycanitesmobs', 'core', 'mobarmor', 'MobArmorSets.java')
 ASSETS = os.path.join(ROOT, 'assets', 'lycanitesmobs')
@@ -74,8 +79,22 @@ if __name__ == '__main__':
                 cj.setdefault('drops', []).append({'item': 'lycanitesmobs:' + material, 'minAmount': 1, 'maxAmount': 2, 'chance': 0.35})
                 open(cf, 'w').write(json.dumps(cj, indent=2, ensure_ascii=False) + '\n')
 
-        # Recipes, models, names:
-        lang['item.lycanitesmobs.' + material] = f'{name} {noun}'
+        # Names: the material from the creature's description, each piece after what it actually shows when worn
+        # (same grouping as CreatureArmorRenderer, via armor_preview.group).
+        material_name, template = mob_armor_names.MATERIAL[mob]
+        kind = template
+        groups = armor_preview.group(armor_preview.load_obj(os.path.join(ASSETS, 'modelparts', 'entity', mob + '.obj'))[2])
+        shows = {t for _b, _n, t in groups}
+        body_hat = any(t == 'HEAD' for _b, _n, t in groups) and any(t == 'TORSO' and n == hn for _b, n, t in groups for _b2, hn, t2 in groups if t2 == 'HEAD')
+        feet_word = mob_armor_names.FEET_OVERRIDE.get(mob, mob_armor_names.FEET_BY_TYPE.get(c['creatureType'], 'Foot'))
+        piece_names = {
+            'helmet': f'{name} Head Helm' if 'HEAD' in shows and not body_hat else f'{material_name} Helm',
+            'chestplate': f'{material_name} Cuirass',
+            'leggings': f'{name} Leg Greaves' if 'LEG' in shows else f'{name} Tail Tasset' if 'TASSET' in shows else f'{material_name} Leggings',
+            'boots': ({'Foot': f'{name} Footguards', 'Barb': f'{name} Barbed Boots'}.get(feet_word, f'{name} {feet_word} Boots'))
+                     if 'BOOT' in shows else f'{material_name} Boots',
+        }
+        lang['item.lycanitesmobs.' + material] = material_name
         for item in [material] + [f'{material}_{p}' for p in PIECES]:
             json.dump({'parent': 'item/generated', 'textures': {'layer0': f'lycanitesmobs:item/mob_armor/{item}'}},
                       open(os.path.join(ASSETS, 'models', 'item', item + '.json'), 'w'), indent=2)
@@ -85,7 +104,7 @@ if __name__ == '__main__':
                               'P': {'type': 'lycanitesmobs:part_level', 'item': 'lycanitesmobs:equipmentpart_' + parts[mob], 'level': 2}},
                       'result': {'id': f'lycanitesmobs:{material}_{piece}', 'count': 1}}
             json.dump(recipe, open(os.path.join(ROOT, 'data', 'lycanitesmobs', 'recipe', f'{material}_{piece}.json'), 'w'), indent=2)
-            lang[f'item.lycanitesmobs.{material}_{piece}'] = f'{name} {noun} {piece.title()}'
+            lang[f'item.lycanitesmobs.{material}_{piece}'] = piece_names[piece]
 
         # Textures:
         armor_icons.icons(material, mob, armor_icons.ELEMENT_ACCENT[element], kind, os.path.join(ASSETS, 'textures', 'item', 'mob_armor'))
