@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "lycanitesmobs:whirlwindcharge"
+    },
+    {
+      "item": "lycanitesmobs:whirlwindcharge"
+    },
+    {
+      "item": "lycanitesmobs:whirlwindcharge"
+    },
+    {
+      "item": "lycanitesmobs:whirlwindcharge"
+    },
+    {
+      "item": "lycanitesmobs:crystalshardcharge"
+    },
+    {
+      "item": "lycanitesmobs:crystalshardcharge"
+    },
+    {
+      "item": "lycanitesmobs:crystalshardcharge"
+    },
+    {
+      "item": "lycanitesmobs:crystalshardcharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_tome_stormcaller"
+  }
+}

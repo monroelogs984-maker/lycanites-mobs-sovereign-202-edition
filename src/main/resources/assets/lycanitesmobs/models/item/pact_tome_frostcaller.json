@@ -1,0 +1,6 @@
+{
+  "parent": "minecraft:item/generated",
+  "textures": {
+    "layer0": "lycanitesmobs:item/pacts/pact_tome_frostcaller"
+  }
+}

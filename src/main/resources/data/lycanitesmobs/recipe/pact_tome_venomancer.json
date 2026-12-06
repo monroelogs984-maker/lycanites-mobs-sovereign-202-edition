@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "lycanitesmobs:poisonraycharge"
+    },
+    {
+      "item": "lycanitesmobs:poisonraycharge"
+    },
+    {
+      "item": "lycanitesmobs:poisonraycharge"
+    },
+    {
+      "item": "lycanitesmobs:poisonraycharge"
+    },
+    {
+      "item": "lycanitesmobs:acidglobcharge"
+    },
+    {
+      "item": "lycanitesmobs:acidglobcharge"
+    },
+    {
+      "item": "lycanitesmobs:acidglobcharge"
+    },
+    {
+      "item": "lycanitesmobs:acidglobcharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_tome_venomancer"
+  }
+}

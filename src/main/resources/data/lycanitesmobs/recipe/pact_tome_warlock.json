@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "lycanitesmobs:hellfireballcharge"
+    },
+    {
+      "item": "lycanitesmobs:hellfireballcharge"
+    },
+    {
+      "item": "lycanitesmobs:hellfireballcharge"
+    },
+    {
+      "item": "lycanitesmobs:hellfireballcharge"
+    },
+    {
+      "item": "lycanitesmobs:devilstarcharge"
+    },
+    {
+      "item": "lycanitesmobs:devilstarcharge"
+    },
+    {
+      "item": "lycanitesmobs:devilstarcharge"
+    },
+    {
+      "item": "lycanitesmobs:devilstarcharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_tome_warlock"
+  }
+}

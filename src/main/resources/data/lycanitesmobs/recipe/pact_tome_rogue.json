@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "lycanitesmobs:chaosorbcharge"
+    },
+    {
+      "item": "lycanitesmobs:chaosorbcharge"
+    },
+    {
+      "item": "lycanitesmobs:chaosorbcharge"
+    },
+    {
+      "item": "lycanitesmobs:chaosorbcharge"
+    },
+    {
+      "item": "lycanitesmobs:spectralboltcharge"
+    },
+    {
+      "item": "lycanitesmobs:spectralboltcharge"
+    },
+    {
+      "item": "lycanitesmobs:spectralboltcharge"
+    },
+    {
+      "item": "lycanitesmobs:spectralboltcharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_tome_rogue"
+  }
+}

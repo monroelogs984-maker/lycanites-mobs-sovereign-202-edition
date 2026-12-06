@@ -729,6 +729,10 @@ public class ItemEquipmentPart extends BaseItem {
      *
      * @return The Elements used by this Part.
      */
+    public List<ElementInfo> getElements() {
+        return this.elements;
+    }
+
     public Component getElementNames() {
         MutableComponent elementNames = Component.literal("");
         boolean firstElement = true;

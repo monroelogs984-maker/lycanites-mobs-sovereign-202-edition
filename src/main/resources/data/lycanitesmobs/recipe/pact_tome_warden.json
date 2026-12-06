@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "lycanitesmobs:mudshotcharge"
+    },
+    {
+      "item": "lycanitesmobs:mudshotcharge"
+    },
+    {
+      "item": "lycanitesmobs:mudshotcharge"
+    },
+    {
+      "item": "lycanitesmobs:mudshotcharge"
+    },
+    {
+      "item": "lycanitesmobs:boulderblastcharge"
+    },
+    {
+      "item": "lycanitesmobs:boulderblastcharge"
+    },
+    {
+      "item": "lycanitesmobs:boulderblastcharge"
+    },
+    {
+      "item": "lycanitesmobs:boulderblastcharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_tome_warden"
+  }
+}

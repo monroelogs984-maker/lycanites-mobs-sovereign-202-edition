@@ -188,6 +188,11 @@ public class ItemManager extends JSONLoader {
         ObjectManager.addItem("soulkeydiamond", () -> new com.lycanitesmobs.core.item.consumable.utility.ItemSoulkey(itemProperties, "soulkeydiamond", 1));
         ObjectManager.addItem("soulkeyemerald", () -> new com.lycanitesmobs.core.item.consumable.utility.ItemSoulkey(itemProperties, "soulkeyemerald", 2));
 
+        // S202 Pacts: one tome per element class.
+        for (com.lycanitesmobs.core.pact.PactClass pactClass : com.lycanitesmobs.core.pact.PactClass.values()) {
+            ObjectManager.addItem("pact_tome_" + pactClass.id(), () -> new com.lycanitesmobs.core.pact.PactTomeItem(new Item.Properties().stacksTo(1), pactClass));
+        }
+
         // Seasonal Items:
         ObjectManager.addItem("halloweentreat", () -> new com.lycanitesmobs.core.item.consumable.holiday.ItemHalloweenTreat(itemProperties));
         ObjectManager.addItem("wintergift", () -> new com.lycanitesmobs.core.item.consumable.holiday.ItemWinterGift(itemProperties));

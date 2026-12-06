@@ -280,6 +280,10 @@ public class Imprints {
         // S202 balance: each effect has a chance to trigger (config, 50% default), and a self buff isn't refreshed
         // while more than a second of it is left, so passives can't be kept up permanently.
         double effectChance = ItemConfig.getImprintEffectChance();
+        // Pacts: parts that share an element with the player's class trigger more often.
+        if (com.lycanitesmobs.core.pact.Pacts.sharesElement(player, partItem.getElements())) {
+            effectChance = Math.min(1, effectChance + com.lycanitesmobs.core.pact.Pacts.IMPRINT_ELEMENT_BONUS);
+        }
         for (EquipmentFeature feature : partItem.getActiveFeaturesByType(part, "effect")) {
             EffectEquipmentFeature effectFeature = (EffectEquipmentFeature) feature;
             if (effectFeature.isSelfEffectActive(player) || player.getRandom().nextDouble() >= effectChance) {

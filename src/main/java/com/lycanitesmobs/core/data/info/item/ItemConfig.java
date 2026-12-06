@@ -19,6 +19,9 @@ public class ItemConfig {
     protected static int imprintAbilityManaCost = 20;
     protected static double imprintEffectChance = 0.5D;
     protected static int imprintLevelUpExperience = 1250;
+    protected static int pactLevel2Experience = 50;
+    protected static int pactLevel3Experience = 150;
+    protected static int pactBossExperience = 25;
 
     protected static List<? extends String> lowEquipmentSharpnessItems;
     protected static List<? extends String> mediumEquipmentSharpnessItems;
@@ -64,6 +67,18 @@ public class ItemConfig {
 
     public static double getImprintEffectChance() {
         return imprintEffectChance;
+    }
+
+    public static int getPactLevel2Experience() {
+        return pactLevel2Experience;
+    }
+
+    public static int getPactLevel3Experience() {
+        return pactLevel3Experience;
+    }
+
+    public static int getPactBossExperience() {
+        return pactBossExperience;
     }
 
     public static int getImprintLevelUpExperience() {
@@ -121,6 +136,9 @@ public class ItemConfig {
         imprintAbilityManaCost = ConfigItem.INSTANCE.imprintAbilityManaCost.get();
         imprintEffectChance = ConfigItem.INSTANCE.imprintEffectChance.get();
         imprintLevelUpExperience = ConfigItem.INSTANCE.imprintLevelUpExperience.get();
+        pactLevel2Experience = ConfigItem.INSTANCE.pactLevel2Experience.get();
+        pactLevel3Experience = ConfigItem.INSTANCE.pactLevel3Experience.get();
+        pactBossExperience = ConfigItem.INSTANCE.pactBossExperience.get();
 
         lowEquipmentSharpnessItems = ConfigItem.INSTANCE.lowEquipmentSharpnessItems.get();
         mediumEquipmentSharpnessItems = ConfigItem.INSTANCE.mediumEquipmentSharpnessItems.get();

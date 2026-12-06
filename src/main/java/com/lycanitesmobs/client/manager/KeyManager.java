@@ -1,5 +1,7 @@
 package com.lycanitesmobs.client.manager;
 
+import com.lycanitesmobs.LycanitesMobs;
+
 import com.lycanitesmobs.core.capabilities.entity.ExtendedPlayer;
 import com.lycanitesmobs.core.network.PlayerControlPayload;
 import net.minecraft.client.KeyMapping;
@@ -32,6 +34,12 @@ public class KeyManager {
     public static final KeyMapping pets = new KeyMapping("key.pets", GLFW.GLFW_KEY_UNKNOWN, CATEGORY);
     public static final KeyMapping summoning = new KeyMapping("key.summoning", GLFW.GLFW_KEY_UNKNOWN, CATEGORY);
     public static final KeyMapping minionSelection = new KeyMapping("key.minions", GLFW.GLFW_KEY_R, CATEGORY);
+    // S202 Pacts: H and J were the only free letters in S202 (2026-12-06), so the third ability is Shift+J.
+    public static final KeyMapping pactAbility1 = new KeyMapping("key.pact.ability1", GLFW.GLFW_KEY_H, CATEGORY);
+    public static final KeyMapping pactAbility2 = new KeyMapping("key.pact.ability2", net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME,
+            net.neoforged.neoforge.client.settings.KeyModifier.NONE, com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, CATEGORY);
+    public static final KeyMapping pactAbility3 = new KeyMapping("key.pact.ability3", net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME,
+            net.neoforged.neoforge.client.settings.KeyModifier.SHIFT, com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, CATEGORY);
 
     /**
      * Closes the minion selection screen when its key is released.
@@ -70,6 +78,9 @@ public class KeyManager {
         event.register(pets);
         event.register(summoning);
         event.register(minionSelection);
+        event.register(pactAbility1);
+        event.register(pactAbility2);
+        event.register(pactAbility3);
     }
 
     /**
@@ -108,6 +119,20 @@ public class KeyManager {
             // Minion Selection (held open while the key is down, see onKeyInput):
             if (minionSelection.consumeClick()) {
                 mc.setScreen(new MinionSelectionScreen(mc.player));
+            }
+
+            // Pact abilities (Shift+J is checked first so it doesn't also count as J):
+            // NeoForge treats the no-modifier J as pressed while Shift is held too, so drain J when Shift+J fired.
+            if (pactAbility3.consumeClick()) {
+                LycanitesMobs.PACKET_MANAGER.sendToServer(new com.lycanitesmobs.core.pact.PactCastPayload((byte) 2));
+                while (pactAbility3.consumeClick()) {}
+                while (pactAbility2.consumeClick()) {}
+            }
+            if (pactAbility1.consumeClick()) {
+                LycanitesMobs.PACKET_MANAGER.sendToServer(new com.lycanitesmobs.core.pact.PactCastPayload((byte) 0));
+            }
+            if (pactAbility2.consumeClick()) {
+                LycanitesMobs.PACKET_MANAGER.sendToServer(new com.lycanitesmobs.core.pact.PactCastPayload((byte) 1));
             }
 
             if (mc.options.keyJump.isDown())

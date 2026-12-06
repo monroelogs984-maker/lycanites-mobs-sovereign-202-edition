@@ -32,6 +32,9 @@ public class ConfigItem {
     public final ModConfigSpec.ConfigValue<Integer> imprintAbilityManaCost;
     public final ModConfigSpec.ConfigValue<Double> imprintEffectChance;
     public final ModConfigSpec.ConfigValue<Integer> imprintLevelUpExperience;
+    public final ModConfigSpec.ConfigValue<Integer> pactLevel2Experience;
+    public final ModConfigSpec.ConfigValue<Integer> pactLevel3Experience;
+    public final ModConfigSpec.ConfigValue<Integer> pactBossExperience;
 
     public ConfigItem(ModConfigSpec.Builder builder) {
         builder.push("Items");
@@ -165,6 +168,22 @@ public class ConfigItem {
                 .comment("Experience an equipment part needs per level at the Equipment Infuser: level N to N+1 needs this times N. Each matching element of a charge gives 50.")
                 .translation(CoreConfig.CONFIG_PREFIX + "item.equipment.imprintLevelUpExperience")
                 .defineInRange("imprintLevelUpExperience", 1250, 1, 1000000);
+
+        // Pacts (S202 element classes)
+        this.pactLevel2Experience = builder
+                .comment("Pact class experience needed for class level 2. Each kill of a Lycanites creature that shares an element with your class gives 1.")
+                .translation(CoreConfig.CONFIG_PREFIX + "item.pact.level2Experience")
+                .defineInRange("pactLevel2Experience", 50, 1, 100000);
+
+        this.pactLevel3Experience = builder
+                .comment("Pact class experience needed for class level 3.")
+                .translation(CoreConfig.CONFIG_PREFIX + "item.pact.level3Experience")
+                .defineInRange("pactLevel3Experience", 150, 1, 100000);
+
+        this.pactBossExperience = builder
+                .comment("Pact class experience for killing a boss that shares an element with your class.")
+                .translation(CoreConfig.CONFIG_PREFIX + "item.pact.bossExperience")
+                .defineInRange("pactBossExperience", 25, 0, 100000);
 
         builder.pop();
     }

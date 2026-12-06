@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "lycanitesmobs:lightballcharge"
+    },
+    {
+      "item": "lycanitesmobs:lightballcharge"
+    },
+    {
+      "item": "lycanitesmobs:lightballcharge"
+    },
+    {
+      "item": "lycanitesmobs:lightballcharge"
+    },
+    {
+      "item": "lycanitesmobs:smitefireballcharge"
+    },
+    {
+      "item": "lycanitesmobs:smitefireballcharge"
+    },
+    {
+      "item": "lycanitesmobs:smitefireballcharge"
+    },
+    {
+      "item": "lycanitesmobs:smitefireballcharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_tome_paladin"
+  }
+}

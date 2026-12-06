@@ -381,6 +381,24 @@ public class ExtendedPlayer {
         return ((float) this.spirit / this.spiritCharge) - this.getSpiritAvailableUnits();
     }
 
+    /**
+     * S202 Pacts: spends spirit on an ability if enough is available (spirit reserved by summons can't be spent).
+     * Spirit refills on its own as usual.
+     */
+    public boolean useSpirit(int amount) {
+        if (amount <= 0) {
+            return true;
+        }
+        if (this.spirit < amount) {
+            return false;
+        }
+        this.spirit -= amount;
+        if (this.player instanceof ServerPlayer serverPlayer) {
+            LycanitesMobs.PACKET_MANAGER.sendToPlayer(new MessagePlayerStats(this), serverPlayer);
+        }
+        return true;
+    }
+
     public boolean canReserveSpirit(int newSpiritReserved) {
         return this.spirit + this.spiritReserved >= newSpiritReserved && newSpiritReserved <= this.spiritMax;
     }

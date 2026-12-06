@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "lycanitesmobs:waterjetcharge"
+    },
+    {
+      "item": "lycanitesmobs:waterjetcharge"
+    },
+    {
+      "item": "lycanitesmobs:waterjetcharge"
+    },
+    {
+      "item": "lycanitesmobs:waterjetcharge"
+    },
+    {
+      "item": "lycanitesmobs:frostboltcharge"
+    },
+    {
+      "item": "lycanitesmobs:frostboltcharge"
+    },
+    {
+      "item": "lycanitesmobs:frostboltcharge"
+    },
+    {
+      "item": "lycanitesmobs:frostboltcharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_tome_frostcaller"
+  }
+}

@@ -1,0 +1,35 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    {
+      "item": "minecraft:book"
+    },
+    {
+      "item": "lycanitesmobs:scorchfireballcharge"
+    },
+    {
+      "item": "lycanitesmobs:scorchfireballcharge"
+    },
+    {
+      "item": "lycanitesmobs:scorchfireballcharge"
+    },
+    {
+      "item": "lycanitesmobs:scorchfireballcharge"
+    },
+    {
+      "item": "lycanitesmobs:magmacharge"
+    },
+    {
+      "item": "lycanitesmobs:magmacharge"
+    },
+    {
+      "item": "lycanitesmobs:magmacharge"
+    },
+    {
+      "item": "lycanitesmobs:magmacharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_tome_pyromancer"
+  }
+}
