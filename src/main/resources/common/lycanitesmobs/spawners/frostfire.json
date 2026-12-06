@@ -4,7 +4,7 @@
 	"enabled": true,
 	"loadDefault": true,
 	"mobCountMin": 8,
-	"ignoreDimensions": true,
+	"ignoreDimensions": false,
 	"ignoreBiomes": true,
 	"ignoreLightLevel": true,
 	"dropsRequirePlayerDamage": true,
@@ -19,8 +19,16 @@
 	"locations": [
 		{
 			"type": "block",
-			"rangeMin": [16, 0, 16],
-			"rangeMax": [32, 32, 32],
+			"rangeMin": [
+				16,
+				0,
+				16
+			],
+			"rangeMax": [
+				32,
+				32,
+				32
+			],
 			"sorting": "random",
 			"blocks": [
 				"lycanitesmobs:frostfire"

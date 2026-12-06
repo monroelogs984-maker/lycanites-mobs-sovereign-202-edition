@@ -4,14 +4,16 @@
 	"enabled": true,
 	"loadDefault": true,
 	"mobCountMin": 8,
-	"ignoreDimensions": true,
+	"ignoreDimensions": false,
 	"ignoreBiomes": true,
 	"ignoreLightLevel": true,
 	"dropsRequirePlayerDamage": true,
 	"conditions": [
 		{
 			"type": "world",
-			"dimensionIds": ["minecraft:the_nether"],
+			"dimensionIds": [
+				"minecraft:the_nether"
+			],
 			"dimensionListType": "blacklist"
 		}
 	],
@@ -25,8 +27,16 @@
 	"locations": [
 		{
 			"type": "block",
-			"rangeMin": [16, 0, 16],
-			"rangeMax": [32, 32, 32],
+			"rangeMin": [
+				16,
+				0,
+				16
+			],
+			"rangeMax": [
+				32,
+				32,
+				32
+			],
 			"sorting": "random",
 			"blocks": [
 				"minecraft:fire"

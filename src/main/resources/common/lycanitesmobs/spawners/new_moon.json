@@ -11,7 +11,7 @@
 			"type": "world",
 			"dimensionIds": [
 				"minecraft:overworld",
-				"twilightforest:twilightforest"
+				"twilightforest:twilight_forest"
 			],
 			"dayTimeMin": 14000,
 			"moonPhase": 4
@@ -27,8 +27,16 @@
 	"locations": [
 		{
 			"type": "random",
-			"rangeMin": [32, 0, 32],
-			"rangeMax": [48, 48, 48],
+			"rangeMin": [
+				32,
+				0,
+				32
+			],
+			"rangeMax": [
+				48,
+				48,
+				48
+			],
 			"sorting": "random",
 			"limit": 32,
 			"solidGround": true

@@ -4,13 +4,16 @@
 	"enabled": true,
 	"loadDefault": true,
 	"mobCountMin": 1,
-	"ignoreDimensions": true,
+	"ignoreDimensions": false,
 	"ignoreBiomes": true,
 	"ignoreLightLevel": false,
 	"conditions": [
 		{
 			"type": "world",
-			"dimensionIds": ["minecraft:overworld", "twilightforest:twilightforest"],
+			"dimensionIds": [
+				"minecraft:overworld",
+				"twilightforest:twilight_forest"
+			],
 			"dayTimeMin": 14000
 		}
 	],
@@ -24,8 +27,16 @@
 	"locations": [
 		{
 			"type": "block",
-			"rangeMin": [16, 0, 16],
-			"rangeMax": [32, 32, 32],
+			"rangeMin": [
+				16,
+				0,
+				16
+			],
+			"rangeMax": [
+				32,
+				32,
+				32
+			],
 			"surface": true,
 			"underground": true,
 			"sorting": "random",
