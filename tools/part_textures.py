@@ -69,4 +69,12 @@ remap skin
     pxf = os.path.join(SRC, name + '.px'); open(pxf, 'w').write(script)
     subprocess.run(['python3', PX, 'build', pxf, os.path.join(TEX, 'equipment', name + '.png')], check=True,
                    stdout=subprocess.DEVNULL)
+    # Animated overlay layers (e.g. reiverhorns_pulse01..03) are looked up by the part's own name, so recolour those too.
+    import glob
+    for layer in sorted(glob.glob(os.path.join(TEX, 'equipment', donor + '_*.png'))):
+        suffix = os.path.basename(layer)[len(donor):-4]
+        (lw, lh), _ = read_png(layer)
+        lscript = script.replace(f'size {w} {h}', f'size {lw} {lh}', 1).replace(os.path.abspath(os.path.join(TEX, 'equipment', donor + '.png')), os.path.abspath(layer))
+        lpx = os.path.join(SRC, name + suffix + '.px'); open(lpx, 'w').write(lscript)
+        subprocess.run(['python3', PX, 'build', lpx, os.path.join(TEX, 'equipment', name + suffix + '.png')], check=True, stdout=subprocess.DEVNULL)
     print(name, s)
