@@ -1,0 +1,6 @@
+size 50 132
+// vespidqueenmandible: serpixmandible UV layout, remapped onto vespidqueen's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #2f1700 #534a09 #95750b #cfa30f #fed643
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/serpixmandible.png
+remap skin

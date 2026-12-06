@@ -1,0 +1,6 @@
+size 512 512
+// umibastooth: erepededrill UV layout, remapped onto umibas's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #341111 #733232 #76716f #e48f40 #ffc792
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/erepededrill.png
+remap skin

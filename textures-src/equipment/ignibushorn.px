@@ -1,0 +1,6 @@
+size 80 80
+// ignibushorn: wendigoantler UV layout, remapped onto ignibus's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #590101 #bc1508 #df4d17 #ff8047 #ffc3a7
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/wendigoantler.png
+remap skin

@@ -1,0 +1,6 @@
+size 64 64
+// roafin: sylphwing UV layout, remapped onto roa's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #191d1b #3c4851 #607b79 #93a69e #ced5cb
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/sylphwing.png
+remap skin

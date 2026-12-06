@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:eechetik_essence"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_eechetikarm",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:eechetik_essence_boots",
+    "count": 1
+  }
+}

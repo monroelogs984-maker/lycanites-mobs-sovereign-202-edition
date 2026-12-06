@@ -1,0 +1,43 @@
+{
+  "itemName": "ghoulskull",
+  "loadDefault": true,
+  "generatedBy": "mob_parts",
+  "modelName": "darklingskull",
+  "slotType": "head",
+  "dropMobId": "lycanitesmobs:ghoul",
+  "dropChance": 0.12,
+  "levelMin": 1,
+  "levelMax": 3,
+  "elements": [
+    "poison"
+  ],
+  "features": [
+    {
+      "featureType": "effect",
+      "levelMin": 1,
+      "effectType": "minecraft:poison",
+      "effectTarget": "target",
+      "effectDuration": 40,
+      "effectStrength": 1,
+      "levelMax": 1
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 2,
+      "effectType": "minecraft:poison",
+      "effectTarget": "target",
+      "effectDuration": 60,
+      "effectStrength": 1,
+      "levelMax": 2
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "minecraft:poison",
+      "effectTarget": "target",
+      "effectDuration": 80,
+      "effectStrength": 2,
+      "levelMax": 3
+    }
+  ]
+}

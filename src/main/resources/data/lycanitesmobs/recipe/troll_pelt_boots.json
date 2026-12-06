@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:troll_pelt"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_trollknuckle",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:troll_pelt_boots",
+    "count": 1
+  }
+}

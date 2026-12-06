@@ -1,0 +1,6 @@
+size 128 82
+// khalkclaw: apollyonclaw UV layout, remapped onto khalk's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #221a15 #663b26 #bf5d18 #f2901a #ffd54a
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/apollyonclaw.png
+remap skin

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:cephignis_scale"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_cephignisfin",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:cephignis_scale_boots",
+    "count": 1
+  }
+}

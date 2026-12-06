@@ -1,0 +1,6 @@
+size 50 132
+// gorgomitemandible: serpixmandible UV layout, remapped onto gorgomite's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #2b160f #633d26 #906b4c #bb9a73 #f6ca97
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/serpixmandible.png
+remap skin

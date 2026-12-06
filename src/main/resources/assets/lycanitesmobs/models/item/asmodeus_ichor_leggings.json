@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "lycanitesmobs:item/mob_armor/asmodeus_ichor_leggings"
+  }
+}

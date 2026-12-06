@@ -1,0 +1,5 @@
+size 64 32
+gradramp body 10 #172012 #424b34 #77774e #a7a66a #dcda8c
+layer main
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/warg_pelt_layer_2.png
+remap body

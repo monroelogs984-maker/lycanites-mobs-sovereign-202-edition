@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:conba_pelt"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_conbabutt",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:conba_pelt_helmet",
+    "count": 1
+  }
+}

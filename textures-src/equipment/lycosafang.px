@@ -1,0 +1,6 @@
+size 256 256
+// lycosafang: vespidstinger UV layout, remapped onto lycosa's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #0f250a #2a5b20 #4f8e43 #77bf68 #a0f78f
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/vespidstinger.png
+remap skin

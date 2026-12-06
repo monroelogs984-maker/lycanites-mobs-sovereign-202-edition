@@ -1,0 +1,6 @@
+size 128 128
+// abaiacore: gammasphere UV layout, remapped onto abaia's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #132115 #345330 #8b6e47 #b49f6e #e3d0ac
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/gammasphere.png
+remap skin

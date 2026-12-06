@@ -1,0 +1,6 @@
+size 50 132
+// joustemandible: serpixmandible UV layout, remapped onto jouste's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #211b0f #624019 #a96623 #e19430 #f8d84c
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/serpixmandible.png
+remap skin

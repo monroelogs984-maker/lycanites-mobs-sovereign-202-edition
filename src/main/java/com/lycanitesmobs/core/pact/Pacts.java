@@ -153,6 +153,7 @@ public class Pacts {
         NeoForge.EVENT_BUS.addListener((PlayerEvent.PlayerChangedDimensionEvent event) -> sync(event.getEntity()));
         PactTrials.register();
         PactArmor.register(modEventBus);
+        com.lycanitesmobs.core.mobarmor.MobArmor.register(modEventBus);
     }
 
     /** Sends the player's Pact to their client (HUD cooldowns, Beastiary Pact page). Call after any change. **/

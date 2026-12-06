@@ -1,0 +1,6 @@
+size 128 128
+// koboldfang: vespidstinger UV layout, remapped onto kobold's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #1e1a1a #4a4442 #bb5741 #e3886b #ffc3a5
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/vespidstinger.png
+remap skin

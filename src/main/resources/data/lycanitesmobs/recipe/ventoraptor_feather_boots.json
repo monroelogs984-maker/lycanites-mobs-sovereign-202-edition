@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:ventoraptor_feather"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_ventoraptorskull",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:ventoraptor_feather_boots",
+    "count": 1
+  }
+}

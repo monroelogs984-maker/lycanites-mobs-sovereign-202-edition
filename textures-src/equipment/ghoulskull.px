@@ -1,0 +1,6 @@
+size 128 128
+// ghoulskull: darklingskull UV layout, remapped onto ghoul's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #301217 #394a50 #ae595b #e98081 #ffbebf
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/darklingskull.png
+remap skin

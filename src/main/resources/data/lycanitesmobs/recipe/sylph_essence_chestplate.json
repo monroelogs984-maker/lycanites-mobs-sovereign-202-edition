@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XPX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:sylph_essence"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_sylphwing",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:sylph_essence_chestplate",
+    "count": 1
+  }
+}

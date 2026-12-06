@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XPX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:geist_bone"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_geistwisp",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:geist_bone_chestplate",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+size 128 128
+// aglebemugland: gammasphere UV layout, remapped onto aglebemu's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #0c2709 #206213 #76774f #a5a381 #d2d7b6
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/gammasphere.png
+remap skin

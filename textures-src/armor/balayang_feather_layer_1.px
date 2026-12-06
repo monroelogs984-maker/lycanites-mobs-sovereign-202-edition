@@ -1,0 +1,5 @@
+size 64 32
+gradramp body 10 #1e1b18 #474544 #727373 #9ea0a1 #d2d4c4
+layer main
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/roc_feather_layer_1.png
+remap body

@@ -1,0 +1,6 @@
+size 256 256
+// bobekofang: vespidstinger UV layout, remapped onto bobeko's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #1b1b1c #454546 #727273 #9f9fa0 #d2d1d2
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/vespidstinger.png
+remap skin

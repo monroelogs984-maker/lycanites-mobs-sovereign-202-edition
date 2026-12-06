@@ -1,0 +1,6 @@
+size 66 66
+// yaleeye: naxiriseye UV layout, remapped onto yale's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #261717 #842b2b #7f6f61 #a09f9f #d2d1d1
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/naxiriseye.png
+remap skin

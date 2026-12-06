@@ -1,0 +1,43 @@
+{
+  "itemName": "raikotalon",
+  "loadDefault": true,
+  "generatedBy": "mob_parts",
+  "modelName": "grueclaw",
+  "slotType": "blade",
+  "dropMobId": "lycanitesmobs:raiko",
+  "dropChance": 0.12,
+  "levelMin": 1,
+  "levelMax": 3,
+  "elements": [
+    "earth"
+  ],
+  "features": [
+    {
+      "featureType": "damage",
+      "levelMin": 1,
+      "damageAmount": 6,
+      "damageKnockback": 0,
+      "damageCooldown": 1,
+      "damageRange": 1,
+      "damageSweep": 45,
+      "levelMax": 2
+    },
+    {
+      "featureType": "damage",
+      "levelMin": 3,
+      "damageAmount": 8,
+      "damageKnockback": 0,
+      "damageCooldown": 1,
+      "damageRange": 1,
+      "damageSweep": 45
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 2,
+      "effectType": "lycanitesmobs:weight",
+      "effectTarget": "target",
+      "effectDuration": 40,
+      "effectStrength": 1
+    }
+  ]
+}

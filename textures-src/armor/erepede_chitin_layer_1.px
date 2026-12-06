@@ -1,0 +1,5 @@
+size 64 32
+gradramp body 10 #331500 #7a3800 #aa6912 #cf9942 #f3cf88
+layer main
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/vespid_chitin_layer_1.png
+remap body

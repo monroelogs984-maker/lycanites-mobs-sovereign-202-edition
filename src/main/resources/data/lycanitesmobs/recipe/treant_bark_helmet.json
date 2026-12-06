@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:treant_bark"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_treantroot",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:treant_bark_helmet",
+    "count": 1
+  }
+}

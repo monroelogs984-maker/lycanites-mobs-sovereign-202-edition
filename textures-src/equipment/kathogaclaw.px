@@ -1,0 +1,6 @@
+size 96 96
+// kathogaclaw: astarothclaw UV layout, remapped onto kathoga's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #38100f #802d2b #b9535a #d49065 #ffc49f
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/astarothclaw.png
+remap skin

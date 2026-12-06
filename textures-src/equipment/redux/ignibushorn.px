@@ -1,0 +1,6 @@
+size 256 128
+// ignibushorn: wendigoantler UV layout, remapped onto ignibus's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #5d0000 #863107 #b0641c #f29110 #ffcb7b
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/wendigoantler.png
+remap skin

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XPX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:zephyr_essence"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_zephyrcloud",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:zephyr_essence_chestplate",
+    "count": 1
+  }
+}

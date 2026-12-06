@@ -1,0 +1,6 @@
+size 66 66
+// krakeeye: naxiriseye UV layout, remapped onto krake's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #301219 #90271d #da4a34 #fe7a6a #ffc0b8
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/naxiriseye.png
+remap skin

@@ -180,6 +180,12 @@
       "minAmount": 1,
       "maxAmount": 1,
       "chance": 1
+    },
+    {
+      "item": "lycanitesmobs:amalgalich_bone",
+      "minAmount": 1,
+      "maxAmount": 2,
+      "chance": 0.35
     }
   ],
   "sizeScale": 1,

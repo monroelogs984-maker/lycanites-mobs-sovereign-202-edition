@@ -1,0 +1,6 @@
+size 64 64
+// treantroot: sprigganroot UV layout, remapped onto treant's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #1d1e0a #4a4928 #80734b #afa45e #e6d87c
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/sprigganroot.png
+remap skin

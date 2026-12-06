@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XPX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:warg_pelt"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_wargskull",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:warg_pelt_chestplate",
+    "count": 1
+  }
+}

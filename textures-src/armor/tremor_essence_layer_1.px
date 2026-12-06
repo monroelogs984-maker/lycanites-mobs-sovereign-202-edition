@@ -1,0 +1,5 @@
+size 64 32
+gradramp body 10 #151e1f #344d4e #577e81 #85a9b2 #b6dce7
+layer main
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/ioray_membrane_layer_1.png
+remap body

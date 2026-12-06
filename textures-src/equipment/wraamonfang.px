@@ -1,0 +1,6 @@
+size 256 256
+// wraamonfang: vespidstinger UV layout, remapped onto wraamon's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #132115 #1f611c #6d737c #99a0ad #c9d2e3
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/vespidstinger.png
+remap skin

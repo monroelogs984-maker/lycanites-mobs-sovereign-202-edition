@@ -1,0 +1,5 @@
+size 64 32
+gradramp body 10 #1c1b1b #464545 #76726d #a79f8e #dcd1ba
+layer main
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/argus_scale_layer_1.png
+remap body

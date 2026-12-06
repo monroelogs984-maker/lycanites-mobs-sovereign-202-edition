@@ -1,0 +1,6 @@
+size 256 128
+// zoataurhorn: wendigoantler UV layout, remapped onto zoataur's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #331501 #6c3d0b #9b6d25 #bfa144 #efd769
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/wendigoantler.png
+remap skin

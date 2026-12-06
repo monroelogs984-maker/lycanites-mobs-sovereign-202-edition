@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "XPX",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:raiko_feather"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_raikotalon",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:raiko_feather_leggings",
+    "count": 1
+  }
+}

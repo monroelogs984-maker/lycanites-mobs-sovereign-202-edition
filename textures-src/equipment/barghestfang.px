@@ -1,0 +1,6 @@
+size 256 256
+// barghestfang: vespidstinger UV layout, remapped onto barghest's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #30150a #79360f #b1631e #db9247 #ffc988
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/vespidstinger.png
+remap skin

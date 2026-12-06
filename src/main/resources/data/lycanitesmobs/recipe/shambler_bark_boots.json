@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:shambler_bark"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_shamblerroot",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:shambler_bark_boots",
+    "count": 1
+  }
+}

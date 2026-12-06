@@ -1,0 +1,6 @@
+size 128 128
+// thresherclaw: apollyonclaw UV layout, remapped onto thresher's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #121b33 #2d4a6d #3e859c #5eb9c6 #95eedf
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/apollyonclaw.png
+remap skin

@@ -1,0 +1,53 @@
+{
+  "itemName": "koboldfang",
+  "loadDefault": true,
+  "generatedBy": "mob_parts",
+  "modelName": "vespidstinger",
+  "slotType": "pommel",
+  "dropMobId": "lycanitesmobs:kobold",
+  "dropChance": 0.12,
+  "levelMin": 1,
+  "levelMax": 3,
+  "elements": [
+    "order",
+    "quake"
+  ],
+  "features": [
+    {
+      "featureType": "damage",
+      "levelMin": 1,
+      "damageAmount": 4,
+      "damageKnockback": 0,
+      "damageCooldown": 1,
+      "damageRange": 1,
+      "damageSweep": 45
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 1,
+      "effectType": "lycanitesmobs:smited",
+      "effectTarget": "target",
+      "effectDuration": 40,
+      "effectStrength": 1,
+      "levelMax": 1
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 2,
+      "effectType": "lycanitesmobs:smited",
+      "effectTarget": "target",
+      "effectDuration": 60,
+      "effectStrength": 1,
+      "levelMax": 2
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "lycanitesmobs:smited",
+      "effectTarget": "target",
+      "effectDuration": 60,
+      "effectStrength": 2,
+      "levelMax": 3
+    }
+  ]
+}

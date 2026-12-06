@@ -1,0 +1,6 @@
+size 64 64
+// gnekkhorn: reiverhorns UV layout, remapped onto gnekk's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #1e1b18 #4b4441 #7a706a #cb8d8f #ffc88e
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/reiverhorns_pulse03.png
+remap skin

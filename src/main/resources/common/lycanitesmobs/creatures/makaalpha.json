@@ -69,7 +69,9 @@
       ]
     }
   ],
-  "elements": ["order"],
+  "elements": [
+    "order"
+  ],
   "diets": [
     "herbivore"
   ],
@@ -92,6 +94,12 @@
       "minAmount": 2,
       "maxAmount": 5,
       "chance": 1
+    },
+    {
+      "item": "lycanitesmobs:maka_pelt",
+      "minAmount": 1,
+      "maxAmount": 2,
+      "chance": 0.35
     }
   ],
   "sizeScale": 1,

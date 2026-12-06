@@ -1,0 +1,6 @@
+size 96 96
+// vorachclaw: astarothclaw UV layout, remapped onto vorach's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #281711 #4e4435 #79716a #a69e98 #d9cfc9
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/astarothclaw.png
+remap skin

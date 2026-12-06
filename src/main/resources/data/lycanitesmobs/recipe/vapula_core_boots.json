@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:vapula_core"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_vapulacrystal",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:vapula_core_boots",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+size 256 256
+// yaleeye: naxiriseye UV layout, remapped onto yale's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #2d1511 #862b26 #8b6a5f #a0a0a0 #d2d2d2
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/naxiriseye.png
+remap skin

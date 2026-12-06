@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "XPX",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:ningen_hide"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_ningengland",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:ningen_hide_leggings",
+    "count": 1
+  }
+}

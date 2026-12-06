@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XPX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:banshee_feather"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_bansheeeye",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:banshee_feather_chestplate",
+    "count": 1
+  }
+}

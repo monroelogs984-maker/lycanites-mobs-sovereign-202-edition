@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:ignibus_scale"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_ignibushorn",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:ignibus_scale_helmet",
+    "count": 1
+  }
+}

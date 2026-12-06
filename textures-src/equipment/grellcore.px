@@ -1,0 +1,6 @@
+size 128 128
+// grellcore: gammasphere UV layout, remapped onto grell's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #351208 #633c28 #98674a #cb936c #fec59c
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/gammasphere.png
+remap skin

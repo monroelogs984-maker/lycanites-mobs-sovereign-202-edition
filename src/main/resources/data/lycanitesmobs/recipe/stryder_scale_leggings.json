@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "XPX",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:stryder_scale"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_stryderheart",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:stryder_scale_leggings",
+    "count": 1
+  }
+}

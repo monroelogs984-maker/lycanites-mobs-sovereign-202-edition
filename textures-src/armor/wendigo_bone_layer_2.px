@@ -1,0 +1,5 @@
+size 64 32
+gradramp body 10 #2e0d37 #36495b #4d7e9c #7baaca #adddf5
+layer main
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/reaper_bone_layer_2.png
+remap body

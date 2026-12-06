@@ -1,0 +1,6 @@
+size 256 256
+// makafang: vespidstinger UV layout, remapped onto maka's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #2d1706 #6b3c15 #a26731 #c3976f #ffc793
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/vespidstinger.png
+remap skin

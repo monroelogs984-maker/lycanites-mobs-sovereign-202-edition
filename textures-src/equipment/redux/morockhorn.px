@@ -1,0 +1,6 @@
+size 256 128
+// morockhorn: wendigoantler UV layout, remapped onto morock's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #191c20 #424554 #67767d #90a2b9 #9fe3fd
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/wendigoantler.png
+remap skin

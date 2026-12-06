@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:silex_scale"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_silexfin",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:silex_scale_boots",
+    "count": 1
+  }
+}

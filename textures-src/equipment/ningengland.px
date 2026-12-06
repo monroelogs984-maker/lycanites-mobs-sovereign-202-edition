@@ -1,0 +1,6 @@
+size 128 128
+// ningengland: gammasphere UV layout, remapped onto ningen's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #171f14 #424a37 #767753 #a6a572 #dad896
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/gammasphere.png
+remap skin

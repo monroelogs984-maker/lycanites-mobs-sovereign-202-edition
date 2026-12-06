@@ -1,0 +1,6 @@
+size 50 132
+// ostimienmandible: serpixmandible UV layout, remapped onto ostimien's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #1f1b17 #524623 #86733d #b8a157 #eed37e
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/serpixmandible.png
+remap skin

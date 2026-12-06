@@ -1,0 +1,6 @@
+size 128 64
+// skylusfin: sylphwing UV layout, remapped onto skylus's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #350e1d #4f4141 #7d6e6c #eb7b97 #ffbec0
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/sylphwing.png
+remap skin

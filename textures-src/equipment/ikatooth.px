@@ -1,0 +1,6 @@
+size 64 64
+// ikatooth: erepededrill UV layout, remapped onto ika's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #0b2322 #205945 #3e8f6a #46ce99 #90f1db
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/erepededrill.png
+remap skin

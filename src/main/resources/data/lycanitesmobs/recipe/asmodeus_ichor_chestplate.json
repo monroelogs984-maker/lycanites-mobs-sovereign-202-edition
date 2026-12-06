@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XPX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:asmodeus_ichor"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_asmodeuseye",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:asmodeus_ichor_chestplate",
+    "count": 1
+  }
+}

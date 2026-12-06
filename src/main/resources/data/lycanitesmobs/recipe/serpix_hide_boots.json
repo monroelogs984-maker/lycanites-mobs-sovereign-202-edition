@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:serpix_hide"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_serpixmandible",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:serpix_hide_boots",
+    "count": 1
+  }
+}

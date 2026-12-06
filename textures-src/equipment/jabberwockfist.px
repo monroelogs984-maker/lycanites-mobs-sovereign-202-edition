@@ -1,0 +1,6 @@
+size 128 128
+// jabberwockfist: geonachfist UV layout, remapped onto jabberwock's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #380f10 #822d27 #b85846 #fd7c63 #ffc0b5
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/geonachfist.png
+remap skin

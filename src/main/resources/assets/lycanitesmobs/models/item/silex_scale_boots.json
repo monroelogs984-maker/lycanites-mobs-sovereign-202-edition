@@ -1,0 +1,6 @@
+{
+  "parent": "item/generated",
+  "textures": {
+    "layer0": "lycanitesmobs:item/mob_armor/silex_scale_boots"
+  }
+}

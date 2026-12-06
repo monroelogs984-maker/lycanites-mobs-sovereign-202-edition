@@ -20,9 +20,19 @@ os.makedirs(OUT, exist_ok=True)
 PX = os.path.expanduser('~/.claude/skills/pixelart/scripts/px.py')
 sys.path.insert(0, os.path.dirname(PX))
 
+
+def _read_any(path):
+    """pngio.read, converting interlaced PNGs through ImageMagick into a temp copy first (originals untouched)."""
+    import pngio, subprocess, tempfile
+    try:
+        return pngio.read(path)
+    except ValueError:
+        tmp = tempfile.NamedTemporaryFile(suffix='.png', delete=False).name
+        subprocess.run(['magick', path, '-interlace', 'none', 'PNG32:' + tmp], check=True)
+        return pngio.read(tmp)
+
 def read_png(path):  # minimal RGBA/RGB/palette reader via the skill's helper if present
-    import pngio
-    w, h, rows = pngio.read(path); return (w, h), [p for row in rows for p in row]
+    w, h, rows = _read_any(path); return (w, h), [p for row in rows for p in row]
 
 # name -> (creature texture, donor, stop percentiles override, extra tweak)
 PARTS = {
@@ -65,6 +75,12 @@ OVERRIDES = {
  'aegisshard': ['#0d2430', '#1d5f78', '#2fa3c4', '#9fd9de', '#f3eccc'],     # deep cyan -> pale cream
  'geistwisp': ['#22252a', '#4e525a', '#868a8e', '#b8b8b0', '#ececdf'],      # cold grave grey
 }
+
+# Generated parts for every other mob (tools/mob_parts.py).
+_mob_parts = os.path.join(os.path.dirname(os.path.abspath(__file__)), 'mob_parts.json')
+if os.path.exists(_mob_parts):
+    import json as _json
+    PARTS.update({k: tuple(v) for k, v in _json.load(open(_mob_parts)).items()})
 
 only = sys.argv[1:]
 for name, (creature, donor) in PARTS.items():

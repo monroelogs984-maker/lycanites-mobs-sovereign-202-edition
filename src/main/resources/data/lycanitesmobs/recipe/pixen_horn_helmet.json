@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:pixen_horn"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_pixendust",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:pixen_horn_helmet",
+    "count": 1
+  }
+}

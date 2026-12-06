@@ -1,0 +1,6 @@
+size 64 64
+// gnekkhorn: reiverhorns UV layout, remapped onto gnekk's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #201a18 #4e433e #7b7068 #a79d98 #dbcec9
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/reiverhorns.png
+remap skin

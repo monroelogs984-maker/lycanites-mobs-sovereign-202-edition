@@ -1,0 +1,6 @@
+size 64 32
+// jengucore: cherufecore UV layout, remapped onto jengu's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #001b69 #0049e7 #118af8 #58b1fe #9ae5ff
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/cherufecore.png
+remap skin

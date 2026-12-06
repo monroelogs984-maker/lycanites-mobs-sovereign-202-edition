@@ -1,0 +1,6 @@
+size 256 256
+// calpodmandible: serpixmandible UV layout, remapped onto calpod's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #440c00 #783610 #9b6a36 #da9444 #fec88b
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/serpixmandible.png
+remap skin

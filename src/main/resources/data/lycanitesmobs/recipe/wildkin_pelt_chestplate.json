@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XPX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:wildkin_pelt"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_wildkinarm",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:wildkin_pelt_chestplate",
+    "count": 1
+  }
+}

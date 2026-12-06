@@ -1,0 +1,6 @@
+size 66 66
+// grigorieye: naxiriseye UV layout, remapped onto grigori's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #341113 #892732 #bd5061 #ff738a #ffbdc7
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/naxiriseye.png
+remap skin

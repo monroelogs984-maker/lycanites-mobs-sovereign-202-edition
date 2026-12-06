@@ -1,0 +1,6 @@
+size 66 66
+// triteeye: naxiriseye UV layout, remapped onto trite's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #1f1b15 #514331 #86704d #b29d79 #e4d0aa
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/naxiriseye.png
+remap skin

@@ -1,0 +1,42 @@
+{
+  "itemName": "vorachclaw",
+  "loadDefault": true,
+  "generatedBy": "mob_parts",
+  "modelName": "astarothclaw",
+  "slotType": "head",
+  "dropMobId": "lycanitesmobs:vorach",
+  "dropChance": 0.12,
+  "levelMin": 1,
+  "levelMax": 3,
+  "elements": [
+    "shadow"
+  ],
+  "features": [
+    {
+      "featureType": "effect",
+      "levelMin": 1,
+      "effectType": "minecraft:blindness",
+      "effectTarget": "target",
+      "effectDuration": 30,
+      "effectStrength": 1
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 2,
+      "effectType": "lycanitesmobs:decay",
+      "effectTarget": "target",
+      "effectDuration": 40,
+      "effectStrength": 1,
+      "levelMax": 2
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "lycanitesmobs:decay",
+      "effectTarget": "target",
+      "effectDuration": 40,
+      "effectStrength": 2,
+      "levelMax": 3
+    }
+  ]
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:belphegor_horn"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_belphegorarm",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:belphegor_horn_boots",
+    "count": 1
+  }
+}

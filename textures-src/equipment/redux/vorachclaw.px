@@ -1,0 +1,6 @@
+size 256 256
+// vorachclaw: astarothclaw UV layout, remapped onto vorach's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #06290c #613c32 #757176 #a49da3 #d7ced6
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/astarothclaw.png
+remap skin

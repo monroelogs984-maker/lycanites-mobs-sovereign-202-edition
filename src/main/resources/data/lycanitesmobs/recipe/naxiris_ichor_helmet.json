@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:naxiris_ichor"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_naxiriseye",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:naxiris_ichor_helmet",
+    "count": 1
+  }
+}

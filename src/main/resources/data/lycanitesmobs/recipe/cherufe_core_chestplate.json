@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XPX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:cherufe_core"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_cherufecore",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:cherufe_core_chestplate",
+    "count": 1
+  }
+}

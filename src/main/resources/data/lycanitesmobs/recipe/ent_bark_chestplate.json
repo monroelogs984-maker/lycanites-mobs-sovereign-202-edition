@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XPX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:ent_bark"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_entarm",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:ent_bark_chestplate",
+    "count": 1
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:chupacabra_pelt"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_chupacabrafang",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:chupacabra_pelt_helmet",
+    "count": 1
+  }
+}

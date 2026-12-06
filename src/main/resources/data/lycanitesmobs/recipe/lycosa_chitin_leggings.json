@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "XPX",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:lycosa_chitin"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_lycosafang",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:lycosa_chitin_leggings",
+    "count": 1
+  }
+}

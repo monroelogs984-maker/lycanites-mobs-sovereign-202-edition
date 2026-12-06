@@ -1,0 +1,5 @@
+size 64 32
+gradramp body 10 #142308 #46500f #698626 #91c01d #bffc26
+layer main
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/spriggan_bark_layer_2.png
+remap body

@@ -1,0 +1,6 @@
+size 64 64
+// balayangtalon: grueclaw UV layout, remapped onto balayang's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #1e1b18 #474544 #727373 #9ea0a0 #d2d3c6
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/grueclaw.png
+remap skin

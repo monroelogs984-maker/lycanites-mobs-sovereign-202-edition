@@ -71,7 +71,9 @@
       ]
     }
   ],
-  "elements": ["nether"],
+  "elements": [
+    "nether"
+  ],
   "diets": [
     "carnivore",
     "piscivore",
@@ -95,6 +97,12 @@
       "minAmount": 1,
       "maxAmount": 6,
       "chance": 1
+    },
+    {
+      "item": "lycanitesmobs:behemophet_horn",
+      "minAmount": 1,
+      "maxAmount": 2,
+      "chance": 0.35
     }
   ],
   "sizeScale": 1,

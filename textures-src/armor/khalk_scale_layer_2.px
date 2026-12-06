@@ -1,0 +1,5 @@
+size 64 32
+gradramp body 10 #231914 #6d391f #cd5907 #f98e0e #ffd54a
+layer main
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/textures-src/armor/bases/salamander_scale_layer_2.png
+remap body

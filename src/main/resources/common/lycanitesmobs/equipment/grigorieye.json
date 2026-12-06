@@ -1,0 +1,43 @@
+{
+  "itemName": "grigorieye",
+  "loadDefault": true,
+  "generatedBy": "mob_parts",
+  "modelName": "naxiriseye",
+  "slotType": "jewel",
+  "dropMobId": "lycanitesmobs:grigori",
+  "dropChance": 0.12,
+  "levelMin": 1,
+  "levelMax": 3,
+  "elements": [
+    "chaos"
+  ],
+  "features": [
+    {
+      "featureType": "effect",
+      "levelMin": 1,
+      "effectType": "lycanitesmobs:bleed",
+      "effectTarget": "target",
+      "effectDuration": 20,
+      "effectStrength": 1,
+      "levelMax": 1
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 2,
+      "effectType": "lycanitesmobs:bleed",
+      "effectTarget": "target",
+      "effectDuration": 30,
+      "effectStrength": 1,
+      "levelMax": 2
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "lycanitesmobs:bleed",
+      "effectTarget": "target",
+      "effectDuration": 40,
+      "effectStrength": 2,
+      "levelMax": 3
+    }
+  ]
+}

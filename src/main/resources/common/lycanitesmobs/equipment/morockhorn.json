@@ -1,0 +1,58 @@
+{
+  "itemName": "morockhorn",
+  "loadDefault": true,
+  "generatedBy": "mob_parts",
+  "modelName": "wendigoantler",
+  "slotType": "base",
+  "dropMobId": "lycanitesmobs:morock",
+  "dropChance": 0.12,
+  "levelMin": 1,
+  "levelMax": 3,
+  "elements": [
+    "quake",
+    "earth"
+  ],
+  "features": [
+    {
+      "featureType": "effect",
+      "levelMin": 1,
+      "effectType": "lycanitesmobs:weight",
+      "effectTarget": "target",
+      "effectDuration": 30,
+      "effectStrength": 1
+    },
+    {
+      "featureType": "projectile",
+      "levelMin": 1,
+      "projectileName": "boulderblast",
+      "projectileTrigger": "hit",
+      "projectilePattern": "simple",
+      "hitChance": 0.15,
+      "count": 1,
+      "bonusDamage": 0,
+      "levelMax": 1
+    },
+    {
+      "featureType": "projectile",
+      "levelMin": 2,
+      "projectileName": "boulderblast",
+      "projectileTrigger": "hit",
+      "projectilePattern": "simple",
+      "hitChance": 0.2,
+      "count": 1,
+      "bonusDamage": 1,
+      "levelMax": 2
+    },
+    {
+      "featureType": "projectile",
+      "levelMin": 3,
+      "projectileName": "boulderblast",
+      "projectileTrigger": "hit",
+      "projectilePattern": "simple",
+      "hitChance": 0.25,
+      "count": 1,
+      "bonusDamage": 2,
+      "levelMax": 3
+    }
+  ]
+}

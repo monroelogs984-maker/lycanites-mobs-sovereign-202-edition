@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XPX",
+    "XXX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:darkling_chitin"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_darklingskull",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:darkling_chitin_chestplate",
+    "count": 1
+  }
+}

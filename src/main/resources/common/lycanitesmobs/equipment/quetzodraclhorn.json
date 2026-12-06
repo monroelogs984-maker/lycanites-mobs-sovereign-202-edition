@@ -1,0 +1,52 @@
+{
+  "itemName": "quetzodraclhorn",
+  "loadDefault": true,
+  "generatedBy": "mob_parts",
+  "modelName": "wendigoantler",
+  "slotType": "base",
+  "dropMobId": "lycanitesmobs:quetzodracl",
+  "dropChance": 0.12,
+  "levelMin": 1,
+  "levelMax": 3,
+  "elements": [
+    "air"
+  ],
+  "features": [
+    {
+      "featureType": "damage",
+      "levelMin": 1,
+      "damageAmount": 4,
+      "damageKnockback": 0,
+      "damageCooldown": 1,
+      "damageRange": 1,
+      "damageSweep": 45
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 1,
+      "effectType": "minecraft:levitation",
+      "effectTarget": "target",
+      "effectDuration": 10,
+      "effectStrength": 1,
+      "levelMax": 1
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 2,
+      "effectType": "minecraft:levitation",
+      "effectTarget": "target",
+      "effectDuration": 14,
+      "effectStrength": 1,
+      "levelMax": 2
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "minecraft:levitation",
+      "effectTarget": "target",
+      "effectDuration": 20,
+      "effectStrength": 1,
+      "levelMax": 3
+    }
+  ]
+}

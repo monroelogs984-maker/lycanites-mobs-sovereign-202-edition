@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:zoataur_scale"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_zoataurhorn",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:zoataur_scale_boots",
+    "count": 1
+  }
+}

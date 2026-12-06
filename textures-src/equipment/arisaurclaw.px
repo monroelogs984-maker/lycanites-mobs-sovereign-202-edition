@@ -1,0 +1,6 @@
+size 128 82
+// arisaurclaw: apollyonclaw UV layout, remapped onto arisaur's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #052c03 #1a660e #578b3b #79c253 #9fff6d
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/apollyonclaw.png
+remap skin

@@ -1,0 +1,23 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "XPX",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:bobeko_pelt"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_bobekofang",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:bobeko_pelt_leggings",
+    "count": 1
+  }
+}

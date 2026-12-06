@@ -1,0 +1,6 @@
+size 64 64
+// shamblerroot: sprigganroot UV layout, remapped onto shambler's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #15220b #464f16 #6b8330 #93bc2d #c1f73b
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/sprigganroot.png
+remap skin

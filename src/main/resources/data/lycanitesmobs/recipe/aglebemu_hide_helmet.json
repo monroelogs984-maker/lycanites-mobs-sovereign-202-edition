@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "XXX",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:aglebemu_hide"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_aglebemugland",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:aglebemu_hide_helmet",
+    "count": 1
+  }
+}

@@ -1,0 +1,6 @@
+size 128 82
+// aspidclaw: apollyonclaw UV layout, remapped onto aspid's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #09280c #33532e #61834d #88b56e #b3ee90
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/apollyonclaw.png
+remap skin

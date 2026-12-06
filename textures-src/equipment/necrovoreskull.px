@@ -1,0 +1,6 @@
+size 128 128
+// necrovoreskull: darklingskull UV layout, remapped onto necrovore's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #430c04 #723620 #7d7452 #a8a376 #d9d6a7
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/darklingskull.png
+remap skin

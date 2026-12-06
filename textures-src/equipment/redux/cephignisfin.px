@@ -1,0 +1,6 @@
+size 128 64
+// cephignisfin: sylphwing UV layout, remapped onto cephignis's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #490033 #e70003 #f04900 #fa9000 #fed351
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/sylphwing.png
+remap skin

@@ -1,0 +1,6 @@
+size 64 64
+// hermafin: sylphwing UV layout, remapped onto herma's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #510503 #bf130a #df4830 #f1835f #fec2aa
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/sylphwing.png
+remap skin

@@ -1,0 +1,6 @@
+size 512 512
+// crusktooth: erepededrill UV layout, remapped onto crusk's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #231a12 #54432c #88713e #b8a34f #e7da6d
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/erepededrill.png
+remap skin

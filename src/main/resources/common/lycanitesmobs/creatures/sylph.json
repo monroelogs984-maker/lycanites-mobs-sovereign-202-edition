@@ -67,7 +67,9 @@
       ]
     }
   ],
-  "elements": ["aether"],
+  "elements": [
+    "aether"
+  ],
   "peaceful": false,
   "summonable": true,
   "tameable": false,
@@ -98,6 +100,12 @@
       "minAmount": 1,
       "maxAmount": 4,
       "chance": 1
+    },
+    {
+      "item": "lycanitesmobs:sylph_essence",
+      "minAmount": 1,
+      "maxAmount": 2,
+      "chance": 0.35
     }
   ],
   "sizeScale": 1,

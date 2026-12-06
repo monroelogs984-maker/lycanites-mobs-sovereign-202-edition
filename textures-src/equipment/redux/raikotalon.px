@@ -1,0 +1,6 @@
+size 32 32
+// raikotalon: grueclaw UV layout, remapped onto raiko's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #231a0e #4f4531 #ab603c #df8f4e #d3d3c9
+layer base
+import /tmp/claude-1000/s/944969176108/scratchpad/redux/assets/lycanitesmobs/textures/equipment/grueclaw.png
+remap skin

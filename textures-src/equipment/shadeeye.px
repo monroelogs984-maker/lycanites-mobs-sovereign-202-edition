@@ -1,0 +1,6 @@
+size 66 66
+// shadeeye: naxiriseye UV layout, remapped onto shade's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #1b1b1e #822c28 #d64942 #ff7871 #ffbfbc
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/naxiriseye.png
+remap skin

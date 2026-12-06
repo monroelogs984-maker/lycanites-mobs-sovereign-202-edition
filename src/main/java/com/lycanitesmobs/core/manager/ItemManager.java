@@ -196,6 +196,7 @@ public class ItemManager extends JSONLoader {
             ObjectManager.addItem(sigil.itemName(), () -> new com.lycanitesmobs.core.pact.PactSigilItem(new Item.Properties(), sigil));
         }
         com.lycanitesmobs.core.pact.PactArmor.registerItems();
+        com.lycanitesmobs.core.mobarmor.MobArmor.registerItems();
 
         // Seasonal Items:
         ObjectManager.addItem("halloweentreat", () -> new com.lycanitesmobs.core.item.consumable.holiday.ItemHalloweenTreat(itemProperties));

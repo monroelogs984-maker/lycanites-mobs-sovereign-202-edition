@@ -1,0 +1,22 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "category": "equipment",
+  "pattern": [
+    "X X",
+    "XPX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:grell_gel"
+    },
+    "P": {
+      "type": "lycanitesmobs:part_level",
+      "item": "lycanitesmobs:equipmentpart_grellcore",
+      "level": 2
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:grell_gel_boots",
+    "count": 1
+  }
+}
