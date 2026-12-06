@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "lycanitesmobs:summoningstaff"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "lycanitesmobs:frostboltcharge"
+    },
+    {
+      "item": "lycanitesmobs:frostboltcharge"
+    },
+    {
+      "item": "lycanitesmobs:waterjetcharge"
+    },
+    {
+      "item": "lycanitesmobs:waterjetcharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_staff_frostcaller",
+    "count": 1
+  }
+}

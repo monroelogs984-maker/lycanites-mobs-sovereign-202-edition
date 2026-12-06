@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "lycanitesmobs:summoningstaff"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "lycanitesmobs:chaosorbcharge"
+    },
+    {
+      "item": "lycanitesmobs:chaosorbcharge"
+    },
+    {
+      "item": "lycanitesmobs:spectralboltcharge"
+    },
+    {
+      "item": "lycanitesmobs:spectralboltcharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_staff_rogue",
+    "count": 1
+  }
+}

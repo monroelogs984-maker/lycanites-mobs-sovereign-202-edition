@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "lycanitesmobs:summoningstaff"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "lycanitesmobs:crystalshardcharge"
+    },
+    {
+      "item": "lycanitesmobs:crystalshardcharge"
+    },
+    {
+      "item": "lycanitesmobs:whirlwindcharge"
+    },
+    {
+      "item": "lycanitesmobs:whirlwindcharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_staff_stormcaller",
+    "count": 1
+  }
+}

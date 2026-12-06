@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "lycanitesmobs:summoningstaff"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "lycanitesmobs:devilstarcharge"
+    },
+    {
+      "item": "lycanitesmobs:devilstarcharge"
+    },
+    {
+      "item": "lycanitesmobs:hellfireballcharge"
+    },
+    {
+      "item": "lycanitesmobs:hellfireballcharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_staff_warlock",
+    "count": 1
+  }
+}

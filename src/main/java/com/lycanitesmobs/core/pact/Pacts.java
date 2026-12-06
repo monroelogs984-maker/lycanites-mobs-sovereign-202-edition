@@ -236,8 +236,9 @@ public class Pacts {
             return;
         }
         ItemStack offhand = player.getOffhandItem();
-        boolean empowered = offhand.getItem() instanceof ChargeItem charge && sharesElement(pactClass, charge.getElements());
-        if (empowered && !player.isCreative()) {
+        boolean staff = PactStaffItem.isHoldingOwn(player, pactClass); // the class staff empowers for free
+        boolean empowered = staff || offhand.getItem() instanceof ChargeItem charge && sharesElement(pactClass, charge.getElements());
+        if (empowered && !staff && !player.isCreative()) {
             offhand.shrink(1);
         }
         float power = (empowered ? EMPOWER_POWER : 1) * PactSigils.damageFactor(data);

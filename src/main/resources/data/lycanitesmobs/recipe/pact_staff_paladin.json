@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "lycanitesmobs:summoningstaff"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "lycanitesmobs:lightballcharge"
+    },
+    {
+      "item": "lycanitesmobs:lightballcharge"
+    },
+    {
+      "item": "lycanitesmobs:smitefireballcharge"
+    },
+    {
+      "item": "lycanitesmobs:smitefireballcharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_staff_paladin",
+    "count": 1
+  }
+}

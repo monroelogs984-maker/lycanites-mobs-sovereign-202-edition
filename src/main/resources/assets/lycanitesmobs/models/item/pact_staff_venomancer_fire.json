@@ -1,0 +1,6 @@
+{
+  "parent": "lycanitesmobs:item/pact_staff_venomancer",
+  "textures": {
+    "layer0": "lycanitesmobs:item/staffs/pact_staff_venomancer_fire"
+  }
+}

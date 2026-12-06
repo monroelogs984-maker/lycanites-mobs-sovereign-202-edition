@@ -247,7 +247,8 @@ public class PortalEntity extends BaseProjectileEntity {
         }
         float summonMultiplier = (float) (creatureSummonCost + this.portalItem.getSummonCostBoost()) * this.portalItem.getSummonCostMod();
         int summonCost = Math.round((float) playerExt.getSummonFocusCharge() * summonMultiplier
-                * com.lycanitesmobs.core.pact.Pacts.summonCostFactor(playerExt.getPlayer(), this.creatureInfo)); // S202 Pacts
+                * com.lycanitesmobs.core.pact.Pacts.summonCostFactor(playerExt.getPlayer(), this.creatureInfo)
+                * com.lycanitesmobs.core.pact.PactStaffItem.costFactor(this.portalItem, playerExt.getPlayer(), this.creatureInfo)); // S202 Pacts
         if (playerExt.hasSummonFocus(summonCost)
                 && this.portalItem.getAdditionalCosts(this.shootingEntity)) {
             playerExt.consumeSummonFocus(summonCost);

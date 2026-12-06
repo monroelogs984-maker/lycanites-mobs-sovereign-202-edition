@@ -1,0 +1,6 @@
+{
+  "parent": "lycanitesmobs:item/pact_staff_warden",
+  "textures": {
+    "layer0": "lycanitesmobs:item/staffs/pact_staff_warden_fire"
+  }
+}

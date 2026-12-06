@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "lycanitesmobs:summoningstaff"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "lycanitesmobs:boulderblastcharge"
+    },
+    {
+      "item": "lycanitesmobs:boulderblastcharge"
+    },
+    {
+      "item": "lycanitesmobs:mudshotcharge"
+    },
+    {
+      "item": "lycanitesmobs:mudshotcharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_staff_warden",
+    "count": 1
+  }
+}

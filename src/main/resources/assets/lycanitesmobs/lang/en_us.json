@@ -1937,5 +1937,15 @@
   "pact.lycanitesmobs.ability.tempest": "Tempest",
   "pact.lycanitesmobs.ability.tempest.description": "Ultimate: a ring of whirlwinds and a burst of crystal shards as you ride the wind upward.",
   "pact.lycanitesmobs.ability.pandemic": "Pandemic",
-  "pact.lycanitesmobs.ability.pandemic.description": "Ultimate: strong poison, wither and decay on enemies within 9 blocks, plus a ring of acid."
+  "pact.lycanitesmobs.ability.pandemic.description": "Ultimate: strong poison, wither and decay on enemies within 9 blocks, plus a ring of acid.",
+  "pact.lycanitesmobs.staff.class": "%s staff",
+  "pact.lycanitesmobs.staff.effect": "For its class: summons of your elements cost half the focus and gain Strength and Resistance, and holding it empowers your Pact casts without using charges.",
+  "item.lycanitesmobs.pact_staff_paladin": "Paladin Summoning Staff",
+  "item.lycanitesmobs.pact_staff_rogue": "Rogue Summoning Staff",
+  "item.lycanitesmobs.pact_staff_warlock": "Warlock Summoning Staff",
+  "item.lycanitesmobs.pact_staff_pyromancer": "Pyromancer Summoning Staff",
+  "item.lycanitesmobs.pact_staff_frostcaller": "Frostcaller Summoning Staff",
+  "item.lycanitesmobs.pact_staff_warden": "Warden Summoning Staff",
+  "item.lycanitesmobs.pact_staff_stormcaller": "Stormcaller Summoning Staff",
+  "item.lycanitesmobs.pact_staff_venomancer": "Venomancer Summoning Staff"
 }

@@ -209,6 +209,10 @@ public class ItemManager extends JSONLoader {
         ObjectManager.addItem("bloodsummoningstaff", () -> new ItemStaffBlood(summoningStaffProperties, "bloodsummoningstaff", "staffblood"));
         ObjectManager.addItem("sturdysummoningstaff", () -> new ItemStaffSturdy(summoningStaffProperties, "sturdysummoningstaff", "staffsturdy"));
         ObjectManager.addItem("savagesummoningstaff", () -> new ItemStaffSavage(summoningStaffProperties, "savagesummoningstaff", "staffsavage"));
+        // S202 Pacts: one class staff per Pact.
+        for (com.lycanitesmobs.core.pact.PactClass pactClass : com.lycanitesmobs.core.pact.PactClass.values()) {
+            ObjectManager.addItem("pact_staff_" + pactClass.id(), () -> new com.lycanitesmobs.core.pact.PactStaffItem(summoningStaffProperties, pactClass));
+        }
 
         // Special (place their effect block on use):
         ObjectManager.addItem("frostyfur", () -> new ItemBlockPlacer(itemProperties, "frostyfur", "frostcloud"));

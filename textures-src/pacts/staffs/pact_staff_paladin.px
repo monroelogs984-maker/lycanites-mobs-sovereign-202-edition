@@ -1,0 +1,11 @@
+size 32 32
+gradramp frame 10 #5a4a2a #a8946a #e4d8b8 #fffef4
+gradramp gem 8 #a05a00 #ffa818 #ffe070 #fffbe0
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/item/staffs/summoningstaff.png
+layer frame
+take base #7B5E00 #816400 #876A00 #8C6D00 #927200 #977500 #9C7B00 #A18100 #A68400 #AA8900 #AF8C00 #B39200 #B79700 #BB9900 #BF9F00 #C2A100 #C6A600 #C9AA00 #CCAD00 #CFB100 #D1B300 #D4B700
+remap frame
+layer gem
+take base #007950 #007B52 #007C52 #007D53 #007E54 #007F54 #00BD7E #00BE7E #00BF7F #00E699 #00EA9B #018055 #01C281 #01EB9C #028156 #02EC9D #038257 #03C483 #048358 #04C584 #058459 #05C685 #06855A #06C786 #07C887
+remap gem

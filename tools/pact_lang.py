@@ -159,6 +159,10 @@ ARMOR = {
  "item.lycanitesmobs.vespid_chitin_leggings": "Vespid Chitin Leggings",
  "item.lycanitesmobs.vespid_chitin_boots": "Vespid Chitin Greaves"
 }
+STAVES = {
+ 'pact.lycanitesmobs.staff.class': '%s staff',
+ 'pact.lycanitesmobs.staff.effect': 'For its class: summons of your elements cost half the focus and gain Strength and Resistance, and holding it empowers your Pact casts without using charges.',
+}
 lang = json.load(open(LANG), object_pairs_hook=collections.OrderedDict)
 for cid, (name, passive, abilities) in C.items():
     lang['pact.lycanitesmobs.class.' + cid] = name
@@ -169,6 +173,9 @@ for cid, (name, passive, abilities) in C.items():
         lang['pact.lycanitesmobs.ability.' + aid + '.description'] = adesc
 lang.update(EXTRA)
 lang.update(EXTRA2)
+lang.update(STAVES)
+for cid, (name, _p, _a) in C.items():
+    lang['item.lycanitesmobs.pact_staff_' + cid] = name + ' Summoning Staff'
 lang.update(ARMOR)
 for aid, (aname, adesc) in ULTIMATES.items():
     lang['pact.lycanitesmobs.ability.' + aid] = aname

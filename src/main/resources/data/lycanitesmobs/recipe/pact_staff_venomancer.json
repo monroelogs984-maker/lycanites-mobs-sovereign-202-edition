@@ -1,0 +1,28 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "category": "equipment",
+  "ingredients": [
+    {
+      "item": "lycanitesmobs:summoningstaff"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "lycanitesmobs:acidglobcharge"
+    },
+    {
+      "item": "lycanitesmobs:acidglobcharge"
+    },
+    {
+      "item": "lycanitesmobs:poisonraycharge"
+    },
+    {
+      "item": "lycanitesmobs:poisonraycharge"
+    }
+  ],
+  "result": {
+    "id": "lycanitesmobs:pact_staff_venomancer",
+    "count": 1
+  }
+}
