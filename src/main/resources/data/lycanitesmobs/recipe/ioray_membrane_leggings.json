@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "VCV",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:ioray_membrane"
+    },
+    "C": {
+      "item": "lycanitesmobs:crystalshardcharge"
+    },
+    "V": {
+      "item": "minecraft:lapis_block"
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:ioray_membrane_leggings",
+    "count": 1
+  },
+  "category": "equipment"
+}

@@ -68,7 +68,9 @@
       ]
     }
   ],
-  "elements": ["nether"],
+  "elements": [
+    "nether"
+  ],
   "diets": [
     "carnivore",
     "piscivore",
@@ -157,6 +159,12 @@
       "item": "lycanitesmobs:soulstone_demon",
       "minAmount": 2,
       "maxAmount": 6,
+      "chance": 1
+    },
+    {
+      "item": "lycanitesmobs:pact_sigil_rahovart",
+      "minAmount": 1,
+      "maxAmount": 1,
       "chance": 1
     }
   ],

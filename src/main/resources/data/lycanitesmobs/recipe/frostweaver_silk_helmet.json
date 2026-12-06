@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "VXV",
+    "XCX",
+    "   "
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:frostweaver_silk"
+    },
+    "C": {
+      "item": "lycanitesmobs:frostwebcharge"
+    },
+    "V": {
+      "item": "minecraft:lapis_block"
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:frostweaver_silk_helmet",
+    "count": 1
+  },
+  "category": "equipment"
+}

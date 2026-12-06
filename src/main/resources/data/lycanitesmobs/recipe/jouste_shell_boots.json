@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "   ",
+    "XCX",
+    "V V"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:jouste_shell"
+    },
+    "C": {
+      "item": "lycanitesmobs:boulderblastcharge"
+    },
+    "V": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:jouste_shell_boots",
+    "count": 1
+  },
+  "category": "equipment"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XXX",
+    "VCV",
+    "X X"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:salamander_scale"
+    },
+    "C": {
+      "item": "lycanitesmobs:magmacharge"
+    },
+    "V": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:salamander_scale_leggings",
+    "count": 1
+  },
+  "category": "equipment"
+}

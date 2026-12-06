@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XVX",
+    "XCX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:frostweaver_silk"
+    },
+    "C": {
+      "item": "lycanitesmobs:frostwebcharge"
+    },
+    "V": {
+      "item": "minecraft:lapis_block"
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:frostweaver_silk_chestplate",
+    "count": 1
+  },
+  "category": "equipment"
+}

@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "VXV",
+    "XCX",
+    "   "
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:vespid_chitin"
+    },
+    "C": {
+      "item": "lycanitesmobs:poisonraycharge"
+    },
+    "V": {
+      "item": "minecraft:lapis_block"
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:vespid_chitin_helmet",
+    "count": 1
+  },
+  "category": "equipment"
+}

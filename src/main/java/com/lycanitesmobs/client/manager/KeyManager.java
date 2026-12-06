@@ -34,8 +34,11 @@ public class KeyManager {
     public static final KeyMapping pets = new KeyMapping("key.pets", GLFW.GLFW_KEY_UNKNOWN, CATEGORY);
     public static final KeyMapping summoning = new KeyMapping("key.summoning", GLFW.GLFW_KEY_UNKNOWN, CATEGORY);
     public static final KeyMapping minionSelection = new KeyMapping("key.minions", GLFW.GLFW_KEY_R, CATEGORY);
-    // S202 Pacts: H and J were the only free letters in S202 (2026-12-06), so the third ability is Shift+J.
-    public static final KeyMapping pactAbility1 = new KeyMapping("key.pact.ability1", GLFW.GLFW_KEY_H, CATEGORY);
+    // S202 Pacts: H and J were the only free letters in S202 (2026-12-06), so the third ability is Shift+J and the ultimate Shift+H.
+    public static final KeyMapping pactAbility1 = new KeyMapping("key.pact.ability1", net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME,
+            net.neoforged.neoforge.client.settings.KeyModifier.NONE, com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, CATEGORY);
+    public static final KeyMapping pactAbility4 = new KeyMapping("key.pact.ability4", net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME,
+            net.neoforged.neoforge.client.settings.KeyModifier.SHIFT, com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_H, CATEGORY);
     public static final KeyMapping pactAbility2 = new KeyMapping("key.pact.ability2", net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME,
             net.neoforged.neoforge.client.settings.KeyModifier.NONE, com.mojang.blaze3d.platform.InputConstants.Type.KEYSYM, GLFW.GLFW_KEY_J, CATEGORY);
     public static final KeyMapping pactAbility3 = new KeyMapping("key.pact.ability3", net.neoforged.neoforge.client.settings.KeyConflictContext.IN_GAME,
@@ -81,6 +84,7 @@ public class KeyManager {
         event.register(pactAbility1);
         event.register(pactAbility2);
         event.register(pactAbility3);
+        event.register(pactAbility4);
     }
 
     /**
@@ -121,12 +125,17 @@ public class KeyManager {
                 mc.setScreen(new MinionSelectionScreen(mc.player));
             }
 
-            // Pact abilities (Shift+J is checked first so it doesn't also count as J):
-            // NeoForge treats the no-modifier J as pressed while Shift is held too, so drain J when Shift+J fired.
+            // Pact abilities (Shift+J / Shift+H are checked first so they don't also count as J / H):
+            // NeoForge treats the no-modifier key as pressed while Shift is held too, so drain it when the Shift combo fired.
             if (pactAbility3.consumeClick()) {
                 LycanitesMobs.PACKET_MANAGER.sendToServer(new com.lycanitesmobs.core.pact.PactCastPayload((byte) 2));
                 while (pactAbility3.consumeClick()) {}
                 while (pactAbility2.consumeClick()) {}
+            }
+            if (pactAbility4.consumeClick()) {
+                LycanitesMobs.PACKET_MANAGER.sendToServer(new com.lycanitesmobs.core.pact.PactCastPayload((byte) 3));
+                while (pactAbility4.consumeClick()) {}
+                while (pactAbility1.consumeClick()) {}
             }
             if (pactAbility1.consumeClick()) {
                 LycanitesMobs.PACKET_MANAGER.sendToServer(new com.lycanitesmobs.core.pact.PactCastPayload((byte) 0));

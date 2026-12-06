@@ -317,7 +317,7 @@ public abstract class TameableCreatureEntity extends AgeableCreatureEntity imple
             return;
         }
 
-        if (!this.isTamed() && this.isTamingItem(itemStack) && CreatureManager.getInstance().getConfig().tamingEnabled()) {
+        if (!this.isTamed() && this.isTamingItem(itemStack, player) && CreatureManager.getInstance().getConfig().tamingEnabled()) {
             commands.put(BaseCreatureEntity.COMMAND_PIORITIES.IMPORTANT.id, "Tame");
         }
 
@@ -793,12 +793,17 @@ public abstract class TameableCreatureEntity extends AgeableCreatureEntity imple
     }
 
     public boolean isTamingItem(ItemStack itemstack) {
+        return this.isTamingItem(itemstack, null);
+    }
+
+    /** As isTamingItem, but S202 Pacts also let a class tame summon-only elementals of its elements (Pacts.canPactTame). **/
+    public boolean isTamingItem(ItemStack itemstack, @Nullable Player player) {
         CreatureType creatureType = this.creatureInfo.getCreatureType();
         if (itemstack.isEmpty() || creatureType == null || this.isBoss()) {
             return false;
         }
         if (itemstack.getItem() instanceof CreatureTreatItem itemTreat && itemTreat.getCreatureType() == creatureType) {
-            return this.creatureInfo.isTameable();
+            return this.creatureInfo.isTameable() || com.lycanitesmobs.core.pact.Pacts.canPactTame(player, this.creatureInfo);
         }
         return false;
     }
@@ -833,9 +838,13 @@ public abstract class TameableCreatureEntity extends AgeableCreatureEntity imple
 
         CreatureRelationshipEntry relationshipEntry = this.relationships.getOrCreateEntry(player);
         int reputationAmount = 50 + this.getRandom().nextInt(50);
+        if (com.lycanitesmobs.core.pact.Pacts.sharesElement(player, this.getElements())) {
+            reputationAmount = Math.round(reputationAmount * com.lycanitesmobs.core.pact.Pacts.TAMING_BONUS); // S202 Pacts: easier for the class
+        }
         relationshipEntry.increaseReputation(reputationAmount);
 
-        if (this.creatureInfo.isTameable() && relationshipEntry.getReputation() >= this.creatureInfo.getTamingReputation()) {
+        boolean tameable = this.creatureInfo.isTameable() || com.lycanitesmobs.core.pact.Pacts.canPactTame(player, this.creatureInfo);
+        if (tameable && relationshipEntry.getReputation() >= this.creatureInfo.getTamingReputation()) {
             this.setPlayerOwner(player);
             this.onTamedByPlayer();
             this.unsetTemporary();

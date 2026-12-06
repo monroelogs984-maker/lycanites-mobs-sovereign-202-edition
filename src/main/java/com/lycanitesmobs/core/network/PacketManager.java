@@ -28,6 +28,7 @@ public class PacketManager {
         // Client -> Server:
         registrar.playToServer(PlayerControlPayload.TYPE, PlayerControlPayload.STREAM_CODEC, PlayerControlPayload::handle);
         registrar.playToServer(com.lycanitesmobs.core.pact.PactCastPayload.TYPE, com.lycanitesmobs.core.pact.PactCastPayload.STREAM_CODEC, com.lycanitesmobs.core.pact.PactCastPayload::handle);
+        registrar.playToClient(com.lycanitesmobs.core.pact.PactSyncPayload.TYPE, com.lycanitesmobs.core.pact.PactSyncPayload.STREAM_CODEC, com.lycanitesmobs.core.pact.PactSyncPayload::handle);
         registrar.playToServer(MessageEntityGUICommand.TYPE, MessageEntityGUICommand.STREAM_CODEC, MessageEntityGUICommand::handle);
         registrar.playToServer(MessageSummoningPedestalSummonSet.TYPE, MessageSummoningPedestalSummonSet.STREAM_CODEC, MessageSummoningPedestalSummonSet::handle);
 

@@ -34,6 +34,12 @@ public sealed interface PactAction {
     /** For ticks, the caster's melee hits apply these effects (see Pacts.onDamagePost). **/
     record Empower(int ticks, List<Effect> effects) implements PactAction {}
 
+    /** Set enemies within radius of the caster on fire. **/
+    record Ignite(double radius, int seconds) implements PactAction {}
+
+    /** Effects on the caster's tamed Lycanites creatures within radius (Warlock pacts empower pets too). **/
+    record PetEffect(double radius, List<Effect> effects) implements PactAction {}
+
     /** A mob effect by id ("minecraft:slowness", "lycanitesmobs:bleed"), duration in ticks, amplifier from 0. **/
     record Effect(String id, int ticks, int amplifier) {}
 

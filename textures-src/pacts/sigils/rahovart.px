@@ -1,0 +1,54 @@
+size 16 16
+gradramp rim 9 #1e0c0a #4a1c16 #8a3a24 #c87a4a
+gradramp face 6 #0a0302 #260806
+gradramp glow 5 #e0601a #ffc050 #fff6c8
+layer rim
+key X rim.4
+grid 1 1
+.....XXXX.....
+...XXXXXXXX...
+..XXXXXXXXXX..
+.XXXXXXXXXXXX.
+.XXXXXXXXXXXX.
+XXXXXXXXXXXXXX
+XXXXXXXXXXXXXX
+XXXXXXXXXXXXXX
+XXXXXXXXXXXXXX
+.XXXXXXXXXXXX.
+.XXXXXXXXXXXX.
+..XXXXXXXXXX..
+...XXXXXXXX...
+.....XXXX.....
+end
+shade rim light=-1,-1 depth=2 contrast=1.3
+outline #1e0c0a outer
+layer face
+key X face.3
+grid 3 3
+...XXXX...
+.XXXXXXXX.
+.XXXXXXXX.
+XXXXXXXXXX
+XXXXXXXXXX
+XXXXXXXXXX
+XXXXXXXXXX
+.XXXXXXXX.
+.XXXXXXXX.
+...XXXX...
+end
+shade face light=1,1 depth=3 contrast=1.0
+layer emblem
+key X glow.3
+grid 4 4
+X......X
+X......X
+XX....XX
+.XX..XX.
+..XXXX..
+..XXXX..
+...XX...
+........
+end
+shade glow light=-1,-1 depth=1 contrast=0.8 grad=4,11,11,4,0.4
+px 3 3 rim.8
+px 4 2 rim.8

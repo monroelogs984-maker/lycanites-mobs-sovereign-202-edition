@@ -192,6 +192,10 @@ public class ItemManager extends JSONLoader {
         for (com.lycanitesmobs.core.pact.PactClass pactClass : com.lycanitesmobs.core.pact.PactClass.values()) {
             ObjectManager.addItem("pact_tome_" + pactClass.id(), () -> new com.lycanitesmobs.core.pact.PactTomeItem(new Item.Properties().stacksTo(1), pactClass));
         }
+        for (com.lycanitesmobs.core.pact.PactSigils sigil : com.lycanitesmobs.core.pact.PactSigils.values()) {
+            ObjectManager.addItem(sigil.itemName(), () -> new com.lycanitesmobs.core.pact.PactSigilItem(new Item.Properties(), sigil));
+        }
+        com.lycanitesmobs.core.pact.PactArmor.registerItems();
 
         // Seasonal Items:
         ObjectManager.addItem("halloweentreat", () -> new com.lycanitesmobs.core.item.consumable.holiday.ItemHalloweenTreat(itemProperties));

@@ -23,7 +23,7 @@ import net.minecraft.world.entity.player.Player;
 
 public abstract class BeastiaryScreen extends BaseScreen {
     public enum Page {
-        INDEX((byte) 0), CREATURES((byte) 1), PETS((byte) 2), SUMMONING((byte) 3), ELEMENTS((byte) 4);
+        INDEX((byte) 0), CREATURES((byte) 1), PETS((byte) 2), SUMMONING((byte) 3), ELEMENTS((byte) 4), PACT((byte) 5);
         public byte id;
 
         Page(byte i) {
@@ -177,7 +177,7 @@ public abstract class BeastiaryScreen extends BaseScreen {
         int menuY = this.windowY + menuPadding;
         int menuWidth = this.windowWidth - (menuPadding * 2);
 
-        int buttonCount = 5;
+        int buttonCount = 6;
         int buttonPadding = 2;
         int buttonX = menuX + buttonPadding;
         int buttonWidth = Math.round((float) (menuWidth / buttonCount)) - (buttonPadding * 2);
@@ -195,6 +195,8 @@ public abstract class BeastiaryScreen extends BaseScreen {
         button = new ButtonBase(Page.SUMMONING.id, buttonX + (buttonWidthPadded * this.renderables.size()), menuY, buttonWidth, buttonHeight, Component.translatable("gui.beastiary.summoning"), this);
         this.addRenderableWidget(button);
         button = new ButtonBase(Page.ELEMENTS.id, buttonX + (buttonWidthPadded * this.renderables.size()), menuY, buttonWidth, buttonHeight, Component.translatable("gui.beastiary.elements"), this);
+        this.addRenderableWidget(button);
+        button = new ButtonBase(Page.PACT.id, buttonX + (buttonWidthPadded * this.renderables.size()), menuY, buttonWidth, buttonHeight, Component.translatable("gui.beastiary.pact"), this);
         this.addRenderableWidget(button);
     }
 
@@ -231,6 +233,9 @@ public abstract class BeastiaryScreen extends BaseScreen {
         }
         if (buttonId == Page.ELEMENTS.id) {
             this.mc.setScreen(new ElementsBeastiaryScreen(Minecraft.getInstance().player));
+        }
+        if (buttonId == Page.PACT.id) {
+            this.mc.setScreen(new com.lycanitesmobs.client.pact.PactBeastiaryScreen(Minecraft.getInstance().player));
         }
     }
 

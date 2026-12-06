@@ -47,6 +47,10 @@ public class PactTomeItem extends Item {
         PactData data = PactData.get(serverPlayer);
         PactClass current = data.getPactClass();
         if (current == this.pactClass) {
+            // Your own class's tome on a pedestal starts the Pact Trial (level 3) that unlocks the ultimate.
+            if (data.getLevel() >= 3 && !data.hasUltimate()) {
+                return PactTrials.start(serverPlayer, this.pactClass, context.getClickedPos().above()) ? InteractionResult.CONSUME : InteractionResult.FAIL;
+            }
             serverPlayer.displayClientMessage(Component.translatable("pact.lycanitesmobs.message.already", Component.translatable(this.pactClass.nameKey())).withStyle(ChatFormatting.GRAY), true);
             return InteractionResult.FAIL;
         }
@@ -59,6 +63,7 @@ public class PactTomeItem extends Item {
             serverPlayer.getInventory().getItem(soulstoneSlot).shrink(1);
         }
         data.setPactClass(this.pactClass);
+        Pacts.sync(serverPlayer);
         if (!player.isCreative()) {
             context.getItemInHand().shrink(1);
         }
@@ -90,9 +95,12 @@ public class PactTomeItem extends Item {
                 .map(e -> Character.toUpperCase(e.charAt(0)) + e.substring(1)).toList())).withStyle(ChatFormatting.LIGHT_PURPLE));
         tooltip.add(Component.translatable("pact.lycanitesmobs.tome.passive").append(" ").append(Component.translatable(this.pactClass.passiveKey())).withStyle(ChatFormatting.GOLD));
         for (PactAbility ability : this.pactClass.abilities()) {
-            tooltip.add(Component.literal(ability.level() + ". ").append(Component.translatable(ability.nameKey())).append(": ")
-                    .append(Component.translatable(ability.descriptionKey())).withStyle(ChatFormatting.DARK_AQUA));
+            Component prefix = ability.isUltimate() ? Component.translatable("pact.lycanitesmobs.tome.ultimate") : Component.literal(ability.level() + ".");
+            tooltip.add(Component.empty().append(prefix).append(" ").append(Component.translatable(ability.nameKey())).append(": ")
+                    .append(Component.translatable(ability.descriptionKey())).withStyle(ability.isUltimate() ? ChatFormatting.GOLD : ChatFormatting.DARK_AQUA));
         }
+        tooltip.add(Component.translatable("pact.lycanitesmobs.tome.trial").withStyle(ChatFormatting.DARK_GRAY));
+        tooltip.add(Component.translatable("pact.lycanitesmobs.tome.empower").withStyle(ChatFormatting.DARK_GRAY));
         tooltip.add(Component.translatable("pact.lycanitesmobs.tome.switch").withStyle(ChatFormatting.DARK_GRAY));
     }
 }

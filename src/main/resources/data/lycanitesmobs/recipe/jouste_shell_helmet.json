@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "VXV",
+    "XCX",
+    "   "
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:jouste_shell"
+    },
+    "C": {
+      "item": "lycanitesmobs:boulderblastcharge"
+    },
+    "V": {
+      "item": "minecraft:iron_block"
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:jouste_shell_helmet",
+    "count": 1
+  },
+  "category": "equipment"
+}

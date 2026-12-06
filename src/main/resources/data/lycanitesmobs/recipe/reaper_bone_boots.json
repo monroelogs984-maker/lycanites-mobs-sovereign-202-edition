@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "   ",
+    "XCX",
+    "V V"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:reaper_bone"
+    },
+    "C": {
+      "item": "lycanitesmobs:hellfireballcharge"
+    },
+    "V": {
+      "item": "minecraft:diamond"
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:reaper_bone_boots",
+    "count": 1
+  },
+  "category": "equipment"
+}

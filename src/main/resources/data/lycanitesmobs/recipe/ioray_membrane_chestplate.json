@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XVX",
+    "XCX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:ioray_membrane"
+    },
+    "C": {
+      "item": "lycanitesmobs:crystalshardcharge"
+    },
+    "V": {
+      "item": "minecraft:lapis_block"
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:ioray_membrane_chestplate",
+    "count": 1
+  },
+  "category": "equipment"
+}

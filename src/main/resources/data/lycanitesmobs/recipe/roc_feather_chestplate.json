@@ -1,0 +1,24 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "XVX",
+    "XCX",
+    "XXX"
+  ],
+  "key": {
+    "X": {
+      "item": "lycanitesmobs:roc_feather"
+    },
+    "C": {
+      "item": "lycanitesmobs:lightballcharge"
+    },
+    "V": {
+      "item": "minecraft:gold_block"
+    }
+  },
+  "result": {
+    "id": "lycanitesmobs:roc_feather_chestplate",
+    "count": 1
+  },
+  "category": "equipment"
+}

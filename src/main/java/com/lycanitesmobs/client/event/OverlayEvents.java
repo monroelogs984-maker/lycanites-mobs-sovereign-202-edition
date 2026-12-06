@@ -157,6 +157,9 @@ public class OverlayEvents {
             }
         }
 
+        // ========== S202 Pact ability slots ==========
+        com.lycanitesmobs.client.pact.PactHud.render(guiGraphics, player, sWidth, sHeight);
+
         RenderSystem.disableBlend();
         guiGraphics.pose().popPose();
     }

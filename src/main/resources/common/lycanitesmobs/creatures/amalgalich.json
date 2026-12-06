@@ -66,7 +66,9 @@
       ]
     }
   ],
-  "elements": ["nether"],
+  "elements": [
+    "nether"
+  ],
   "diets": [
     "carnivore",
     "piscivore",
@@ -171,6 +173,12 @@
       "item": "lycanitesmobs:soulstone_beast",
       "minAmount": 1,
       "maxAmount": 3,
+      "chance": 1
+    },
+    {
+      "item": "lycanitesmobs:pact_sigil_amalgalich",
+      "minAmount": 1,
+      "maxAmount": 1,
       "chance": 1
     }
   ],

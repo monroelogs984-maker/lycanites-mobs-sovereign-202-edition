@@ -868,7 +868,9 @@ public class PetEntry {
     public int getSpiritCost() {
         if (this.summonSet.getPlayerExt() == null)
             return 0;
-        return this.summonSet.getPlayerExt().getSpiritCharge() * this.getCreatureInfo().getSummonCost();
+        int cost = this.summonSet.getPlayerExt().getSpiritCharge() * this.getCreatureInfo().getSummonCost();
+        // S202 Pacts: creatures sharing an element with the owner's class cost 25% less spirit.
+        return Math.round(cost * com.lycanitesmobs.core.pact.Pacts.summonCostFactor(this.summonSet.getPlayerExt().getPlayer(), this.getCreatureInfo()));
     }
 
 
