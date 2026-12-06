@@ -1,0 +1,6 @@
+size 128 128
+// geistwisp: spectretendril UV layout, remapped onto geist's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #22252a #4e525a #868a8e #b8b8b0 #ececdf
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/spectretendril.png
+remap skin

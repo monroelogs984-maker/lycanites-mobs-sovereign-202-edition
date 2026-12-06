@@ -1,0 +1,6 @@
+size 66 66
+// asmodeuseye: naxiriseye UV layout, remapped onto asmodeus's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #1b1c19 #54422f #8e6c4d #cf916e #ffc4a2
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/naxiriseye.png
+remap skin

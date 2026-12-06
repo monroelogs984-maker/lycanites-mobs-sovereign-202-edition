@@ -289,7 +289,11 @@ public class Imprints {
             used = true;
         }
         for (EquipmentFeature feature : partItem.getActiveFeaturesByType(part, "summon")) {
-            used = ((SummonEquipmentFeature) feature).onHitEntity(part, target, player) || used;
+            SummonEquipmentFeature summon = (SummonEquipmentFeature) feature;
+            if (summon.isKillTrigger() && !target.isDeadOrDying()) {
+                continue;
+            }
+            used = summon.onHitEntity(part, target, player) || used;
         }
         if (!partItem.isImprintAbility()) {
             for (EquipmentFeature feature : partItem.getActiveFeaturesByType(part, "projectile")) {

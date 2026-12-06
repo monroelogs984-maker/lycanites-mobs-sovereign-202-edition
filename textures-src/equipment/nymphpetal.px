@@ -1,0 +1,6 @@
+size 128 128
+// nymphpetal: zephyrcloud UV layout, remapped onto nymph's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #2d0f2d #722672 #bb3fbb #ff5dff #ffb2ff
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/zephyrcloud.png
+remap skin

@@ -1,0 +1,51 @@
+{
+  "itemName": "cockatricefeather",
+  "loadDefault": true,
+  "modelName": "epionwing",
+  "slotType": "axe",
+  "dropMobId": "lycanitesmobs:cockatrice",
+  "dropChance": 0.15,
+  "levelMin": 1,
+  "levelMax": 3,
+  "elements": [
+    "arcane",
+    "air"
+  ],
+  "features": [
+    {
+      "featureType": "effect",
+      "levelMin": 1,
+      "effectType": "lycanitesmobs:paralysis",
+      "effectTarget": "target",
+      "effectDuration": 10,
+      "effectStrength": 1,
+      "levelMax": 1
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 2,
+      "effectType": "lycanitesmobs:paralysis",
+      "effectTarget": "target",
+      "effectDuration": 20,
+      "effectStrength": 1,
+      "levelMax": 2
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "lycanitesmobs:paralysis",
+      "effectTarget": "target",
+      "effectDuration": 20,
+      "effectStrength": 1,
+      "levelMax": 3
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "minecraft:weakness",
+      "effectTarget": "target",
+      "effectDuration": 40,
+      "effectStrength": 1
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+size 256 256
+// aegisshard: vapulacrystal UV layout, remapped onto aegis's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #0d2430 #1d5f78 #2fa3c4 #9fd9de #f3eccc
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/vapulacrystal.png
+remap skin

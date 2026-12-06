@@ -1728,5 +1728,22 @@
   "spawner.darkness.level1": "It is pitch black, you are likely to be eaten by something...",
   "spawner.darkness.level2": "You can hear sounds from the darkness itself... Quick, return to the light!",
   "spawner.darkness.level3": "A shadowy creature has spawned from the darkness!",
-  "spawner.darkness.level1.back": "The sounds seem to have stopped... For now at least..."
+  "spawner.darkness.level1.back": "The sounds seem to have stopped... For now at least...",
+  "item.lycanitesmobs.aegisshard": "Aegis Shard",
+  "item.lycanitesmobs.roctalon": "Roc Talon",
+  "item.lycanitesmobs.salamanderscale": "Salamander Scale",
+  "item.lycanitesmobs.volcancore": "Volcan Core",
+  "item.lycanitesmobs.chupacabrafang": "Chupacabra Fang",
+  "item.lycanitesmobs.pixendust": "Pixen Dust",
+  "item.lycanitesmobs.nymphpetal": "Nymph Petal",
+  "item.lycanitesmobs.tremorshard": "Tremor Shard",
+  "item.lycanitesmobs.trollknuckle": "Troll Knuckle",
+  "item.lycanitesmobs.maugfang": "Maug Fang",
+  "item.lycanitesmobs.geistwisp": "Geist Wisp",
+  "item.lycanitesmobs.cockatricefeather": "Cockatrice Feather",
+  "item.lycanitesmobs.rahovarthorn": "Rahovart Horn",
+  "item.lycanitesmobs.asmodeuseye": "Asmodeus Eye",
+  "item.lycanitesmobs.amalgalichcrown": "Amalgalich Crown",
+  "equipment.feature.effect.random": "Random debuff",
+  "equipment.feature.summon.onkill": "(on kill)"
 }

@@ -1,0 +1,6 @@
+size 256 256
+// chupacabrafang: vespidstinger UV layout, remapped onto chupacabra's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #291711 #6c3922 #946c40 #c09b62 #fccb81
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/vespidstinger.png
+remap skin

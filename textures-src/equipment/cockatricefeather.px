@@ -1,0 +1,6 @@
+size 128 128
+// cockatricefeather: epionwing UV layout, remapped onto cockatrice's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #470a03 #733a0d #d95111 #fc843c #ffc794
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/epionwing.png
+remap skin

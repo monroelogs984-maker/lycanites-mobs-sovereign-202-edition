@@ -82,6 +82,9 @@ public class ItemEquipmentPart extends BaseItem {
      **/
     protected float dropChance = 1;
 
+    /** See getModelName(). **/
+    protected String modelName;
+
     /**
      * The minimum random level that this part can be.
      **/
@@ -274,6 +277,11 @@ public class ItemEquipmentPart extends BaseItem {
         return cap > 0 && this.getPartLevel(itemStack) >= cap;
     }
 
+    /** The part whose OBJ model and display transforms this part uses (itself unless "modelName" is set). **/
+    public String getModelName() {
+        return this.modelName;
+    }
+
     public boolean isAtMaxLevel(ItemStack itemStack) {
         return this.getPartLevel(itemStack) >= this.levelMax;
     }
@@ -283,6 +291,8 @@ public class ItemEquipmentPart extends BaseItem {
      **/
     public void loadFromJSON(JsonObject json) {
         this.itemName = "equipmentpart_" + json.get("itemName").getAsString();
+        // S202: a part can borrow another part's OBJ shape (and its display transforms); its texture stays its own.
+        this.modelName = json.has("modelName") ? json.get("modelName").getAsString() : json.get("itemName").getAsString();
 
         this.slotType = json.get("slotType").getAsString();
 
@@ -477,7 +487,8 @@ public class ItemEquipmentPart extends BaseItem {
      **/
     public int getPartLevel(ItemStack itemStack) {
         CompoundTag nbt = this.getTagCompound(itemStack);
-        int level = 1;
+        // S202: a fresh part (mob drop, creative) is at its lowest level, e.g. 3 for the level-3-only boss parts.
+        int level = Math.max(1, this.levelMin);
         if (nbt.contains("equipmentLevel")) {
             level = nbt.getInt("equipmentLevel");
         }

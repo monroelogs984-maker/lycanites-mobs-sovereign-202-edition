@@ -14,7 +14,7 @@ public class ModelEquipmentPart extends ItemObjModel {
      * @param equipmentPart The equipment part item to render.
      */
     public ModelEquipmentPart(ItemEquipmentPart equipmentPart) {
-        this.initModel(equipmentPart.itemName, "equipment/" + equipmentPart.itemName.replace("equipmentpart_", ""));
+        this.initModel("equipmentpart_" + equipmentPart.getModelName(), "equipment/" + equipmentPart.getModelName());
     }
 
     /**

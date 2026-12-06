@@ -1,0 +1,50 @@
+{
+  "itemName": "salamanderscale",
+  "loadDefault": true,
+  "modelName": "sylphwing",
+  "slotType": "base",
+  "dropMobId": "lycanitesmobs:salamander",
+  "dropChance": 0.15,
+  "levelMin": 1,
+  "levelMax": 3,
+  "elements": [
+    "lava"
+  ],
+  "features": [
+    {
+      "featureType": "effect",
+      "levelMin": 1,
+      "effectType": "burning",
+      "effectTarget": "target",
+      "effectDuration": 40,
+      "effectStrength": 1,
+      "levelMax": 1
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 2,
+      "effectType": "burning",
+      "effectTarget": "target",
+      "effectDuration": 60,
+      "effectStrength": 1,
+      "levelMax": 2
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "burning",
+      "effectTarget": "target",
+      "effectDuration": 80,
+      "effectStrength": 1,
+      "levelMax": 3
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "minecraft:fire_resistance",
+      "effectTarget": "self",
+      "effectDuration": 80,
+      "effectStrength": 1
+    }
+  ]
+}

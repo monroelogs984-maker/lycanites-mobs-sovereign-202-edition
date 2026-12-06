@@ -84,7 +84,7 @@ public class EquipmentPartRenderer extends BlockEntityWithoutLevelRenderer imple
         }
 
         matrixStack.pushPose();
-        String itemName = Arrays.stream(itemEquipmentPart.itemName.split("_")).toList().get(1);
+        String itemName = itemEquipmentPart.getModelName();
 
         if (displayContext == ItemDisplayContext.GUI) {
             applyGuiTransform(itemName, matrixStack);

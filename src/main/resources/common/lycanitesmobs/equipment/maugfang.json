@@ -1,0 +1,75 @@
+{
+  "itemName": "maugfang",
+  "loadDefault": true,
+  "modelName": "wendigoantler",
+  "slotType": "base",
+  "dropMobId": "lycanitesmobs:maug",
+  "dropChance": 0.15,
+  "levelMin": 1,
+  "levelMax": 3,
+  "elements": [
+    "frost"
+  ],
+  "features": [
+    {
+      "featureType": "effect",
+      "levelMin": 1,
+      "effectType": "minecraft:slowness",
+      "effectTarget": "target",
+      "effectDuration": 40,
+      "effectStrength": 1,
+      "levelMax": 1
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 2,
+      "effectType": "minecraft:slowness",
+      "effectTarget": "target",
+      "effectDuration": 50,
+      "effectStrength": 1,
+      "levelMax": 2
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "minecraft:slowness",
+      "effectTarget": "target",
+      "effectDuration": 60,
+      "effectStrength": 2,
+      "levelMax": 3
+    },
+    {
+      "featureType": "projectile",
+      "levelMin": 1,
+      "projectileName": "frostbolt",
+      "projectileTrigger": "hit",
+      "projectilePattern": "simple",
+      "hitChance": 0.15,
+      "count": 1,
+      "bonusDamage": 0,
+      "levelMax": 1
+    },
+    {
+      "featureType": "projectile",
+      "levelMin": 2,
+      "projectileName": "frostbolt",
+      "projectileTrigger": "hit",
+      "projectilePattern": "simple",
+      "hitChance": 0.2,
+      "count": 1,
+      "bonusDamage": 1,
+      "levelMax": 2
+    },
+    {
+      "featureType": "projectile",
+      "levelMin": 3,
+      "projectileName": "frostbolt",
+      "projectileTrigger": "hit",
+      "projectilePattern": "simple",
+      "hitChance": 0.25,
+      "count": 1,
+      "bonusDamage": 2,
+      "levelMax": 3
+    }
+  ]
+}

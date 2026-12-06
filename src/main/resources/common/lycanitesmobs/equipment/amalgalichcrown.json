@@ -1,0 +1,43 @@
+{
+  "itemName": "amalgalichcrown",
+  "loadDefault": true,
+  "modelName": "darklingskull",
+  "slotType": "head",
+  "dropMobId": "lycanitesmobs:amalgalich",
+  "dropChance": 1,
+  "levelMin": 3,
+  "levelMax": 3,
+  "elements": [
+    "nether",
+    "shadow"
+  ],
+  "features": [
+    {
+      "featureType": "damage",
+      "levelMin": 3,
+      "damageAmount": 8,
+      "damageKnockback": 0,
+      "damageCooldown": 1,
+      "damageRange": 1,
+      "damageSweep": 45
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "minecraft:wither",
+      "effectTarget": "target",
+      "effectDuration": 60,
+      "effectStrength": 2
+    },
+    {
+      "featureType": "summon",
+      "levelMin": 3,
+      "summonMobId": "lycanitesmobs.ghoul",
+      "summonTrigger": "kill",
+      "summonChance": 0.35,
+      "summonDuration": 30,
+      "summonCountMin": 1,
+      "summonCountMax": 1
+    }
+  ]
+}

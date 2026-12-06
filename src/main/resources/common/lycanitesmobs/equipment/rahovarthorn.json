@@ -1,0 +1,51 @@
+{
+  "itemName": "rahovarthorn",
+  "loadDefault": true,
+  "modelName": "reiverhorns",
+  "slotType": "pike",
+  "dropMobId": "lycanitesmobs:rahovart",
+  "dropChance": 1,
+  "levelMin": 3,
+  "levelMax": 3,
+  "elements": [
+    "nether",
+    "fire"
+  ],
+  "features": [
+    {
+      "featureType": "damage",
+      "levelMin": 3,
+      "damageAmount": 8,
+      "damageKnockback": 0,
+      "damageCooldown": 1,
+      "damageRange": 1,
+      "damageSweep": 45
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "burning",
+      "effectTarget": "target",
+      "effectDuration": 80,
+      "effectStrength": 1
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "minecraft:strength",
+      "effectTarget": "self",
+      "effectDuration": 60,
+      "effectStrength": 1
+    },
+    {
+      "featureType": "projectile",
+      "levelMin": 3,
+      "projectileName": "hellfireball",
+      "projectileTrigger": "hit",
+      "projectilePattern": "simple",
+      "hitChance": 0.3,
+      "count": 1,
+      "bonusDamage": 4
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+size 64 64
+// rahovarthorn: reiverhorns UV layout, remapped onto rahovart's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #1a0d0c #4a1410 #8a2a1a #c47a52 #eedcb8
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/reiverhorns.png
+remap skin

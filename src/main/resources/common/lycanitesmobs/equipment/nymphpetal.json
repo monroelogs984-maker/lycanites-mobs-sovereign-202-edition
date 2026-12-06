@@ -1,0 +1,42 @@
+{
+  "itemName": "nymphpetal",
+  "loadDefault": true,
+  "modelName": "zephyrcloud",
+  "slotType": "pommel",
+  "dropMobId": "lycanitesmobs:nymph",
+  "dropChance": 0.15,
+  "levelMin": 1,
+  "levelMax": 3,
+  "elements": [
+    "aether"
+  ],
+  "features": [
+    {
+      "featureType": "effect",
+      "levelMin": 1,
+      "effectType": "minecraft:regeneration",
+      "effectTarget": "self",
+      "effectDuration": 40,
+      "effectStrength": 1,
+      "levelMax": 1
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 2,
+      "effectType": "minecraft:regeneration",
+      "effectTarget": "self",
+      "effectDuration": 60,
+      "effectStrength": 1,
+      "levelMax": 2
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "minecraft:regeneration",
+      "effectTarget": "self",
+      "effectDuration": 60,
+      "effectStrength": 2,
+      "levelMax": 3
+    }
+  ]
+}

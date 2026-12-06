@@ -1,0 +1,6 @@
+size 64 64
+// trollknuckle: ettinclub UV layout, remapped onto troll's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #13201c #23593a #508957 #71be7b #94faa0
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/ettinclub.png
+remap skin

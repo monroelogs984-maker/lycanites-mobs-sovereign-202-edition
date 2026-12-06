@@ -23,6 +23,9 @@ public class EffectEquipmentFeature extends EquipmentFeature {
 	/** The strength of the effect, 1 = amplifier 0, 2 = amplifier 1, etc. **/
 	protected int effectStrength = 0;
 
+	/** S202: if set, each trigger applies one effect picked at random from this list instead of effectType. **/
+	protected java.util.List<String> effectPool = new java.util.ArrayList<>();
+
 
 	@Override
 	public void loadFromJSON(JsonObject json) {
@@ -37,6 +40,9 @@ public class EffectEquipmentFeature extends EquipmentFeature {
 
 		if(json.has("effectStrength"))
 			this.effectStrength = json.get("effectStrength").getAsInt();
+
+		if(json.has("effectPool"))
+			json.getAsJsonArray("effectPool").forEach(element -> this.effectPool.add(element.getAsString()));
 	}
 
 	@Override
@@ -78,6 +84,9 @@ public class EffectEquipmentFeature extends EquipmentFeature {
 	}
 
 	public MutableComponent getEffectTypeName() {
+		if(!this.effectPool.isEmpty()) {
+			return Component.translatable("equipment.feature.effect.random");
+		}
 		if("burning".equals(this.effectType)) {
 			return Component.translatable("effect.burning");
 		}
@@ -126,15 +135,20 @@ public class EffectEquipmentFeature extends EquipmentFeature {
 			effectTarget = attacker;
 		}
 
+		String effectType = this.effectType;
+		if(!this.effectPool.isEmpty()) {
+			effectType = this.effectPool.get(attacker.getRandom().nextInt(this.effectPool.size()));
+		}
+
 		// Burning:
-		if("burning".equalsIgnoreCase(this.effectType)) {
+		if("burning".equalsIgnoreCase(effectType)) {
 			effectTarget.igniteForSeconds(Math.round(((float)this.effectDuration) / 20));
 			return;
 		}
 
 		// Potion Effects:
 		// 1.21: registry holders, never Holder.direct (unregistered holders can't be saved - see PORT_PLAN 2026-09-27).
-		var effect = BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.parse(this.effectType));
+		var effect = BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.parse(effectType));
 		if(effect.isPresent() && this.effectStrength > 0) {
 			effectTarget.addEffect(new MobEffectInstance(effect.get(), this.effectDuration, this.effectStrength - 1));
 		}

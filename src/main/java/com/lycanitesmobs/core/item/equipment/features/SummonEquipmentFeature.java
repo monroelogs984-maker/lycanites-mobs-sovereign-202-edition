@@ -51,11 +51,22 @@ public class SummonEquipmentFeature extends EquipmentFeature {
      */
     protected double sizeScale = 1;
 
+    /** S202: "hit" (default) rolls on every hit; "kill" only rolls when the hit kills the target. **/
+    protected String summonTrigger = "hit";
+
+    public boolean isKillTrigger() {
+        return "kill".equalsIgnoreCase(this.summonTrigger);
+    }
+
     @Override
     public void loadFromJSON(JsonObject json) {
         super.loadFromJSON(json);
 
         this.summonMobId = json.get("summonMobId").getAsString();
+
+        if (json.has("summonTrigger")) {
+            this.summonTrigger = json.get("summonTrigger").getAsString();
+        }
 
         if (json.has("summonChance")) {
             this.summonChance = json.get("summonChance").getAsDouble();
@@ -106,7 +117,11 @@ public class SummonEquipmentFeature extends EquipmentFeature {
         if (!this.isActive(itemStack, level)) {
             return null;
         }
-        return Component.translatable("entity." + this.summonMobId);
+        MutableComponent summary = Component.translatable("entity." + this.summonMobId);
+        if (this.isKillTrigger()) {
+            summary.append(" ").append(Component.translatable("equipment.feature.summon.onkill"));
+        }
+        return summary;
     }
 
     /**

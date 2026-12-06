@@ -1,0 +1,6 @@
+size 128 128
+// tremorshard: geonachfist UV layout, remapped onto tremor's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #161e1e #364c4d #5b7c7f #8aa8af #badae3
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/geonachfist.png
+remap skin

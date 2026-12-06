@@ -1,0 +1,29 @@
+{
+  "itemName": "asmodeuseye",
+  "loadDefault": true,
+  "modelName": "naxiriseye",
+  "slotType": "jewel",
+  "dropMobId": "lycanitesmobs:asmodeus",
+  "dropChance": 1,
+  "levelMin": 3,
+  "levelMax": 3,
+  "elements": [
+    "nether",
+    "void"
+  ],
+  "features": [
+    {
+      "featureType": "projectile",
+      "levelMin": 3,
+      "projectileName": "devilstar",
+      "projectileTrigger": "secondary",
+      "projectilePattern": "spread",
+      "cooldown": 30,
+      "count": 5,
+      "spreadX": 10,
+      "spreadY": 1,
+      "bonusDamage": 4
+    }
+  ],
+  "imprintMode": "ability"
+}

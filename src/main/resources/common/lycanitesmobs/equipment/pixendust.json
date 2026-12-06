@@ -1,0 +1,69 @@
+{
+  "itemName": "pixendust",
+  "loadDefault": true,
+  "modelName": "gammasphere",
+  "slotType": "jewel",
+  "dropMobId": "lycanitesmobs:pixen",
+  "dropChance": 0.15,
+  "levelMin": 1,
+  "levelMax": 3,
+  "elements": [
+    "chaos"
+  ],
+  "features": [
+    {
+      "featureType": "effect",
+      "levelMin": 1,
+      "effectType": "random",
+      "effectTarget": "target",
+      "effectDuration": 40,
+      "effectStrength": 1,
+      "levelMax": 1,
+      "effectPool": [
+        "minecraft:weakness",
+        "minecraft:slowness",
+        "minecraft:blindness",
+        "minecraft:poison",
+        "lycanitesmobs:aphagia",
+        "lycanitesmobs:weight",
+        "lycanitesmobs:instability"
+      ]
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 2,
+      "effectType": "random",
+      "effectTarget": "target",
+      "effectDuration": 50,
+      "effectStrength": 1,
+      "levelMax": 2,
+      "effectPool": [
+        "minecraft:weakness",
+        "minecraft:slowness",
+        "minecraft:blindness",
+        "minecraft:poison",
+        "lycanitesmobs:aphagia",
+        "lycanitesmobs:weight",
+        "lycanitesmobs:instability"
+      ]
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "random",
+      "effectTarget": "target",
+      "effectDuration": 60,
+      "effectStrength": 2,
+      "levelMax": 3,
+      "effectPool": [
+        "minecraft:weakness",
+        "minecraft:slowness",
+        "minecraft:blindness",
+        "minecraft:poison",
+        "lycanitesmobs:aphagia",
+        "lycanitesmobs:weight",
+        "lycanitesmobs:instability"
+      ]
+    }
+  ]
+}

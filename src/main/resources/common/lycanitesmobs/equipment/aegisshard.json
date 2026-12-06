@@ -1,0 +1,52 @@
+{
+  "itemName": "aegisshard",
+  "loadDefault": true,
+  "modelName": "vapulacrystal",
+  "slotType": "axe",
+  "dropMobId": "lycanitesmobs:aegis",
+  "dropChance": 0.15,
+  "levelMin": 1,
+  "levelMax": 3,
+  "elements": [
+    "order",
+    "aether"
+  ],
+  "features": [
+    {
+      "featureType": "damage",
+      "levelMin": 2,
+      "damageAmount": 4,
+      "damageKnockback": 0,
+      "damageCooldown": 1,
+      "damageRange": 1,
+      "damageSweep": 45
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 1,
+      "effectType": "minecraft:absorption",
+      "effectTarget": "self",
+      "effectDuration": 100,
+      "effectStrength": 1,
+      "levelMax": 1
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 2,
+      "effectType": "minecraft:absorption",
+      "effectTarget": "self",
+      "effectDuration": 120,
+      "effectStrength": 1,
+      "levelMax": 2
+    },
+    {
+      "featureType": "effect",
+      "levelMin": 3,
+      "effectType": "minecraft:absorption",
+      "effectTarget": "self",
+      "effectDuration": 160,
+      "effectStrength": 2,
+      "levelMax": 3
+    }
+  ]
+}

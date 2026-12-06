@@ -1,0 +1,6 @@
+size 80 80
+// maugfang: wendigoantler UV layout, remapped onto maug's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #1c1b1a #484542 #77716d #a59e9a #d4d1d0
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/wendigoantler.png
+remap skin

@@ -1,0 +1,6 @@
+size 64 64
+// salamanderscale: sylphwing UV layout, remapped onto salamander's palette (stops = its texture's luminance percentiles)
+gradramp skin 10 #520403 #a52205 #d1560d #f29018 #fed25b
+layer base
+import /home/glenn/mc-modding/mod-dev/lycanites-1211/src/main/resources/assets/lycanitesmobs/textures/equipment/sylphwing.png
+remap skin
