@@ -46,15 +46,17 @@ public class CreatureArmorRenderer {
     enum Bone { HEAD, BODY, RIGHT_ARM, LEFT_ARM, RIGHT_LEG, LEFT_LEG }
 
     /** Where a group goes on a bone (bone space: blocks, y down) and how big it may be. **/
-    record Target(Vector3f center, Vector3f size) {}
+    record Target(Vector3f center, Vector3f size, float maxDepth) {}
 
-    static final Target HEAD = new Target(new Vector3f(0, -0.27F, 0), new Vector3f(0.62F, 0.62F, 0.8F));
-    static final Target TORSO = new Target(new Vector3f(0, 0.37F, 0), new Vector3f(0.62F, 0.82F, 0.45F));
-    static final Target RIGHT_ARM = new Target(new Vector3f(-0.06F, 0.25F, 0), new Vector3f(0.32F, 0.78F, 0.32F));
-    static final Target LEFT_ARM = new Target(new Vector3f(0.06F, 0.25F, 0), new Vector3f(0.32F, 0.78F, 0.32F));
-    static final Target LEG = new Target(new Vector3f(0, 0.34F, 0), new Vector3f(0.3F, 0.68F, 0.3F));
-    static final Target TASSET = new Target(new Vector3f(0, 0.78F, 0), new Vector3f(0.62F, 0.5F, 0.42F));
-    static final Target BOOT = new Target(new Vector3f(0, 0.62F, -0.02F), new Vector3f(0.34F, 0.3F, 0.42F));
+    // Shell boxes ~30% bigger than the player's cubes (head 0.5, torso 0.5x0.75x0.25, limbs 0.25x0.75x0.25) so the
+    // creature encloses the player. size.z is the minimum depth; maxDepth lets snouts, horns and wings stick out.
+    static final Target HEAD = new Target(new Vector3f(0, -0.25F, 0), new Vector3f(0.68F, 0.66F, 0.66F), 1.1F);
+    static final Target TORSO = new Target(new Vector3f(0, 0.375F, 0), new Vector3f(0.68F, 0.9F, 0.4F), 0.7F);
+    static final Target RIGHT_ARM = new Target(new Vector3f(-0.0625F, 0.25F, 0), new Vector3f(0.36F, 0.86F, 0.36F), 0.55F);
+    static final Target LEFT_ARM = new Target(new Vector3f(0.0625F, 0.25F, 0), new Vector3f(0.36F, 0.86F, 0.36F), 0.55F);
+    static final Target LEG = new Target(new Vector3f(0, 0.36F, 0), new Vector3f(0.36F, 0.8F, 0.36F), 0.55F);
+    static final Target TASSET = new Target(new Vector3f(0, 0.8F, 0), new Vector3f(0.68F, 0.5F, 0.4F), 0.7F);
+    static final Target BOOT = new Target(new Vector3f(0, 0.6F, -0.03F), new Vector3f(0.38F, 0.36F, 0.4F), 0.6F);
 
     /** A fitted group of parts on one bone. **/
     static class Placement {
@@ -82,10 +84,11 @@ public class CreatureArmorRenderer {
             // A long horizontal body (quadrupeds, dragons, worms) is stood upright to sit on the torso.
             this.standUp = bone == Bone.BODY && size.z > size.y * 1.4F;
             float w = size.x, h = this.standUp ? size.z : size.y, d = this.standUp ? size.y : size.z;
-            // Uniform fit, then each axis may stretch up to k times further so thin limbs still wrap the player's.
-            float uniform = Math.min(target.size().x / w, Math.min(target.size().y / h, target.size().z / d));
-            float k = target == HEAD ? 1.3F : target == TORSO || target == TASSET ? 2.6F : target == BOOT ? 2.0F : 2.5F;
-            this.scale = new Vector3f(Math.min(target.size().x / w, uniform * k), Math.min(target.size().y / h, uniform * k), Math.min(target.size().z / d, uniform * k));
+            // Fill the shell box side-to-side and top-to-bottom (so the creature covers the player), and give depth the
+            // average of those scales, clamped so it still covers the player but may stick out up to maxDepth.
+            float sx = target.size().x / w, sy = target.size().y / h;
+            float sz = Math.max(target.size().z / d, Math.min((sx + sy) / 2, target.maxDepth() / d));
+            this.scale = new Vector3f(sx, sy, sz);
             this.target = target;
         }
 

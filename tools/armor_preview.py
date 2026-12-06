@@ -12,10 +12,10 @@ ASSETS = os.path.join(os.path.dirname(os.path.abspath(__file__)), '..', 'src', '
 if '--assets' in sys.argv:
     i = sys.argv.index('--assets'); ASSETS = sys.argv[i + 1]; del sys.argv[i:i + 2]
 
-STRETCH = {'TASSET': 2.6, 'HEAD': 1.3, 'TORSO': 2.6, 'RARM': 2.5, 'LARM': 2.5, 'LEG': 2.5, 'BOOT': 2.0}
-TARGETS = {'TASSET': ((0, 0.78, 0), (0.62, 0.5, 0.42)), 'HEAD': ((0, -0.27, 0), (0.62, 0.62, 0.8)), 'TORSO': ((0, 0.37, 0), (0.62, 0.82, 0.45)),
-           'RARM': ((-0.06, 0.25, 0), (0.32, 0.78, 0.32)), 'LARM': ((0.06, 0.25, 0), (0.32, 0.78, 0.32)),
-           'LEG': ((0, 0.34, 0), (0.3, 0.68, 0.3)), 'BOOT': ((0, 0.62, -0.02), (0.34, 0.3, 0.42))}
+TARGETS = {'HEAD': ((0, -0.25, 0), (0.68, 0.66, 0.66), 1.1), 'TORSO': ((0, 0.375, 0), (0.68, 0.9, 0.4), 0.7),
+           'RARM': ((-0.0625, 0.25, 0), (0.36, 0.86, 0.36), 0.55), 'LARM': ((0.0625, 0.25, 0), (0.36, 0.86, 0.36), 0.55),
+           'LEG': ((0, 0.36, 0), (0.36, 0.8, 0.36), 0.55), 'TASSET': ((0, 0.8, 0), (0.68, 0.5, 0.4), 0.7),
+           'BOOT': ((0, 0.6, -0.03), (0.38, 0.36, 0.4), 0.6)}
 PIVOT = {'HEAD': (0, 0, 0), 'BODY': (0, 0, 0), 'RIGHT_ARM': (-5 / 16, 2 / 16, 0), 'LEFT_ARM': (5 / 16, 2 / 16, 0),
          'RIGHT_LEG': (-1.9 / 16, 12 / 16, 0), 'LEFT_LEG': (1.9 / 16, 12 / 16, 0)}
 # player cubes (bone-local, blocks): for the grey outline
@@ -90,10 +90,10 @@ def placements(vs, parts):
         c = [(mn[k] + mx[k]) / 2 for k in range(3)]; sz = [max(0.01, mx[k] - mn[k]) for k in range(3)]
         stand = bone == 'BODY' and sz[2] > sz[1] * 1.4
         w, h, d = sz[0], (sz[2] if stand else sz[1]), (sz[1] if stand else sz[2])
-        center, size = TARGETS[tgt]
-        s0 = min(size[0] / w, size[1] / h, size[2] / d)
-        k = STRETCH[tgt]
-        s = (min(size[0] / w, s0 * k), min(size[1] / h, s0 * k), min(size[2] / d, s0 * k))
+        center, size, maxd = TARGETS[tgt]
+        sx, sy = size[0] / w, size[1] / h
+        sz = max(size[2] / d, min((sx + sy) / 2, maxd / d))
+        s = (sx, sy, sz)
         res.append((bone, names, c, s, stand, center))
     return res
 
