@@ -12,9 +12,13 @@ public class ItemConfig {
 
     protected static boolean equipmentSpecialNames = false;
 
-    protected static int lowEquipmentRepairAmount = 50;
-    protected static int mediumEquipmentRepairAmount = 100;
-    protected static int highEquipmentRepairAmount = 500;
+    protected static int lowEquipmentRepairAmount = 25;
+    protected static int mediumEquipmentRepairAmount = 50;
+    protected static int highEquipmentRepairAmount = 200;
+    protected static int imprintPassiveManaCost = 5;
+    protected static int imprintAbilityManaCost = 20;
+    protected static double imprintEffectChance = 0.5D;
+    protected static int imprintLevelUpExperience = 1250;
 
     protected static List<? extends String> lowEquipmentSharpnessItems;
     protected static List<? extends String> mediumEquipmentSharpnessItems;
@@ -48,6 +52,22 @@ public class ItemConfig {
 
     public static int getMediumEquipmentRepairAmount() {
         return mediumEquipmentRepairAmount;
+    }
+
+    public static int getImprintPassiveManaCost() {
+        return imprintPassiveManaCost;
+    }
+
+    public static int getImprintAbilityManaCost() {
+        return imprintAbilityManaCost;
+    }
+
+    public static double getImprintEffectChance() {
+        return imprintEffectChance;
+    }
+
+    public static int getImprintLevelUpExperience() {
+        return imprintLevelUpExperience;
     }
 
     public static int getHighEquipmentRepairAmount() {
@@ -97,6 +117,10 @@ public class ItemConfig {
         lowEquipmentRepairAmount = ConfigItem.INSTANCE.lowEquipmentRepairAmount.get();
         mediumEquipmentRepairAmount = ConfigItem.INSTANCE.mediumEquipmentRepairAmount.get();
         highEquipmentRepairAmount = ConfigItem.INSTANCE.highEquipmentRepairAmount.get();
+        imprintPassiveManaCost = ConfigItem.INSTANCE.imprintPassiveManaCost.get();
+        imprintAbilityManaCost = ConfigItem.INSTANCE.imprintAbilityManaCost.get();
+        imprintEffectChance = ConfigItem.INSTANCE.imprintEffectChance.get();
+        imprintLevelUpExperience = ConfigItem.INSTANCE.imprintLevelUpExperience.get();
 
         lowEquipmentSharpnessItems = ConfigItem.INSTANCE.lowEquipmentSharpnessItems.get();
         mediumEquipmentSharpnessItems = ConfigItem.INSTANCE.mediumEquipmentSharpnessItems.get();

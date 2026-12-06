@@ -28,6 +28,10 @@ public class ConfigItem {
     public final ModConfigSpec.ConfigValue<List<? extends String>> mediumEquipmentManaItems;
     public final ModConfigSpec.ConfigValue<List<? extends String>> highEquipmentManaItems;
     public final ModConfigSpec.ConfigValue<List<? extends String>> maxEquipmentManaItems;
+    public final ModConfigSpec.ConfigValue<Integer> imprintPassiveManaCost;
+    public final ModConfigSpec.ConfigValue<Integer> imprintAbilityManaCost;
+    public final ModConfigSpec.ConfigValue<Double> imprintEffectChance;
+    public final ModConfigSpec.ConfigValue<Integer> imprintLevelUpExperience;
 
     public ConfigItem(ModConfigSpec.Builder builder) {
         builder.push("Items");
@@ -52,17 +56,17 @@ public class ConfigItem {
         this.lowEquipmentRepairAmount = builder
                 .comment("The amount of Sharpness or Mana Low tier Equipment repair items give.")
                 .translation(CoreConfig.CONFIG_PREFIX + "item.equipment.lowEquipmentRepairAmount")
-                .define("lowEquipmentRepairAmount", 50);
+                .define("lowEquipmentRepairAmount", 25);
 
         this.mediumEquipmentRepairAmount = builder
                 .comment("The amount of Sharpness or Mana Medium tier Equipment repair items give.")
                 .translation(CoreConfig.CONFIG_PREFIX + "item.equipment.mediumEquipmentRepairAmount")
-                .define("mediumEquipmentRepairAmount", 100);
+                .define("mediumEquipmentRepairAmount", 50);
 
         this.highEquipmentRepairAmount = builder
                 .comment("The amount of Sharpness or Mana High tier Equipment repair items give.")
                 .translation(CoreConfig.CONFIG_PREFIX + "item.equipment.highEquipmentRepairAmount")
-                .define("highEquipmentRepairAmount", 500);
+                .define("highEquipmentRepairAmount", 200);
 
         this.equipmentSpecialNames = builder
                 .comment("If true, assembled Equipment pieces will receive dynamic names based on their parts (e.g. 'Venomous Serpixian Hellscythe'). If false, they use the default translation key.")
@@ -140,6 +144,27 @@ public class ConfigItem {
                 .defineList("item.equipment.maxEquipmentManaItems", Lists.newArrayList(
                         "minecraft:nether_star"
                 ), o -> o instanceof String);
+
+        // Imprints (S202 socketing)
+        this.imprintPassiveManaCost = builder
+                .comment("Mana an imprinted passive part uses on each melee hit where it does something (bonus damage, an effect, a summon or a proc). Full mana is 1500.")
+                .translation(CoreConfig.CONFIG_PREFIX + "item.equipment.imprintPassiveManaCost")
+                .defineInRange("imprintPassiveManaCost", 5, 0, 1500);
+
+        this.imprintAbilityManaCost = builder
+                .comment("Mana an imprinted ability part uses each time its right-click ability fires. Full mana is 1500.")
+                .translation(CoreConfig.CONFIG_PREFIX + "item.equipment.imprintAbilityManaCost")
+                .defineInRange("imprintAbilityManaCost", 20, 0, 1500);
+
+        this.imprintEffectChance = builder
+                .comment("Chance (0-1) that each effect of an imprinted passive part triggers on a melee hit. Self buffs also don't refresh while more than a second of them is left.")
+                .translation(CoreConfig.CONFIG_PREFIX + "item.equipment.imprintEffectChance")
+                .defineInRange("imprintEffectChance", 0.5D, 0D, 1D);
+
+        this.imprintLevelUpExperience = builder
+                .comment("Experience an equipment part needs per level at the Equipment Infuser: level N to N+1 needs this times N. Each matching element of a charge gives 50.")
+                .translation(CoreConfig.CONFIG_PREFIX + "item.equipment.imprintLevelUpExperience")
+                .defineInRange("imprintLevelUpExperience", 1250, 1, 1000000);
 
         builder.pop();
     }

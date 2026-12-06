@@ -1,14 +1,26 @@
 {
-  "result": {
-    "id": "lycanitesmobs:equipmentforge_master"
-  },
+  "type": "minecraft:crafting_shapeless",
   "ingredients": [
     {
       "item": "lycanitesmobs:equipmentforge_greater"
     },
     {
-      "item": "minecraft:diamond_block"
+      "item": "minecraft:netherite_ingot"
+    },
+    {
+      "item": "lycanitesmobs:demoncrystal"
+    },
+    {
+      "item": "lycanitesmobs:demoncrystal"
+    },
+    {
+      "item": "lycanitesmobs:demoncrystal"
+    },
+    {
+      "item": "lycanitesmobs:demoncrystal"
     }
   ],
-  "type": "minecraft:crafting_shapeless"
+  "result": {
+    "id": "lycanitesmobs:equipmentforge_master"
+  }
 }

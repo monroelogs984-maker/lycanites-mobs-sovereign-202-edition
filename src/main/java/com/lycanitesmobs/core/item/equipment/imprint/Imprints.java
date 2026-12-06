@@ -43,7 +43,7 @@ import java.util.List;
  * S202 equipment rework: an equipment part imprinted onto any weapon or tool (anything with attack damage and attack
  * speed). The part lives inside the host item as a data component and keeps its own level, experience and mana. A
  * passive part applies its on-hit features; an ability part fires its projectiles on right-click. Every trigger costs
- * 1 mana and the imprint goes inactive at 0 mana. The host item itself is never changed visually.
+ * mana (config: 5 per passive hit, 20 per ability use) and the imprint goes inactive at 0 mana. The host item itself is never changed visually.
  */
 public class Imprints {
     public static final DeferredRegister<DataComponentType<?>> COMPONENTS = DeferredRegister.create(Registries.DATA_COMPONENT_TYPE, LycanitesMobs.MODID);
@@ -277,8 +277,15 @@ public class Imprints {
         LivingEntity target = event.getEntity();
         ItemStack part = getPart(host);
         boolean used = false;
+        // S202 balance: each effect has a chance to trigger (config, 50% default), and a self buff isn't refreshed
+        // while more than a second of it is left, so passives can't be kept up permanently.
+        double effectChance = ItemConfig.getImprintEffectChance();
         for (EquipmentFeature feature : partItem.getActiveFeaturesByType(part, "effect")) {
-            ((EffectEquipmentFeature) feature).onHitEntity(part, target, player);
+            EffectEquipmentFeature effectFeature = (EffectEquipmentFeature) feature;
+            if (effectFeature.isSelfEffectActive(player) || player.getRandom().nextDouble() >= effectChance) {
+                continue;
+            }
+            effectFeature.onHitEntity(part, target, player);
             used = true;
         }
         for (EquipmentFeature feature : partItem.getActiveFeaturesByType(part, "summon")) {
@@ -293,7 +300,7 @@ public class Imprints {
             used = true;
         }
         if (used) {
-            changeMana(host, -1);
+            changeMana(host, -ItemConfig.getImprintPassiveManaCost());
         }
     }
 
@@ -331,7 +338,7 @@ public class Imprints {
                 fired = true;
             }
             if (fired) {
-                changeMana(host, -1);
+                changeMana(host, -ItemConfig.getImprintAbilityManaCost());
             }
         }
         event.setCancellationResult(InteractionResult.SUCCESS);

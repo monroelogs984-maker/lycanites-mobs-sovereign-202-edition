@@ -104,7 +104,9 @@ public class EquipmentForgeContainer extends EquipmentWorkstationContainer {
         Action action = this.getAction();
         if (action == Action.IMPRINT) {
             ItemStack weapon = this.getFirstStack().copy();
-            if (!Imprints.imprint(weapon, this.getSecondStack())) {
+            ItemStack part = this.getSecondStack().copy();
+            ((ItemEquipmentPart) part.getItem()).setImprintCap(part, this.forgeLevel);
+            if (!Imprints.imprint(weapon, part)) {
                 return false;
             }
             this.workSlots.setItem(SECOND_SLOT, ItemStack.EMPTY);
@@ -113,6 +115,9 @@ public class EquipmentForgeContainer extends EquipmentWorkstationContainer {
         else if (action == Action.EXTRACT) {
             ItemStack weapon = this.getFirstStack().copy();
             ItemStack part = Imprints.extract(weapon);
+            if (part.getItem() instanceof ItemEquipmentPart partItem) {
+                partItem.setImprintCap(part, 0);
+            }
             this.workSlots.setItem(FIRST_SLOT, weapon);
             this.workSlots.setItem(SECOND_SLOT, part);
         }

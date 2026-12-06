@@ -35,7 +35,7 @@ public class ImprintTooltip {
                 .append(" ").append(Component.translatable("imprint.lycanitesmobs.level", level)).withStyle(ChatFormatting.GOLD));
         tooltip.add(Component.translatable("imprint.lycanitesmobs.mana", mana, ItemEquipment.MANA_MAX)
                 .withStyle(mana > 0 ? ChatFormatting.BLUE : ChatFormatting.DARK_GRAY));
-        tooltip.add(Component.translatable(partItem.isImprintAbility() ? "imprint.lycanitesmobs.ability" : "imprint.lycanitesmobs.passive")
+        tooltip.add(Component.translatable(partItem.isImprintAbility() ? "imprint.lycanitesmobs.ability" : "imprint.lycanitesmobs.passive", partItem.isImprintAbility() ? new Object[]{com.lycanitesmobs.core.data.info.item.ItemConfig.getImprintAbilityManaCost()} : new Object[]{Math.round(com.lycanitesmobs.core.data.info.item.ItemConfig.getImprintEffectChance() * 100), com.lycanitesmobs.core.data.info.item.ItemConfig.getImprintPassiveManaCost()})
                 .withStyle(ChatFormatting.GRAY));
         for (MutableComponent summary : Imprints.getFeatureSummaries(part)) {
             tooltip.add(Component.literal("  ").append(summary).withStyle(mana > 0 ? ChatFormatting.DARK_AQUA : ChatFormatting.DARK_GRAY));

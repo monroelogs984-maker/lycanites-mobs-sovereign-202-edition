@@ -249,6 +249,31 @@ public class ItemEquipmentPart extends BaseItem {
         return this.levelMax;
     }
 
+    /**
+     * S202: the level cap of the forge that imprinted this part (0 = none). An imprinted part can't be infused past it;
+     * extract it and imprint it at a better forge first.
+     **/
+    public int getImprintCap(ItemStack itemStack) {
+        CompoundTag nbt = this.getTagCompound(itemStack);
+        return nbt.contains("imprintForgeLevel") ? nbt.getInt("imprintForgeLevel") : 0;
+    }
+
+    public void setImprintCap(ItemStack itemStack, int cap) {
+        CompoundTag nbt = this.getTagCompound(itemStack);
+        if (cap > 0) {
+            nbt.putInt("imprintForgeLevel", cap);
+        } else {
+            nbt.remove("imprintForgeLevel");
+        }
+        this.setTagCompound(itemStack, nbt);
+    }
+
+    /** True if this imprinted part has reached the level cap of the forge that imprinted it. **/
+    public boolean isAtImprintCap(ItemStack itemStack) {
+        int cap = this.getImprintCap(itemStack);
+        return cap > 0 && this.getPartLevel(itemStack) >= cap;
+    }
+
     public boolean isAtMaxLevel(ItemStack itemStack) {
         return this.getPartLevel(itemStack) >= this.levelMax;
     }
@@ -408,11 +433,8 @@ public class ItemEquipmentPart extends BaseItem {
      * Sets up this equipment part, this is called when the provided stack is dropped and needs to have its level randomized, etc.
      **/
     public void randomizeLevel(Level world, ItemStack itemStack) {
-        int level = this.levelMax;
-        if (this.levelMin < this.levelMax) {
-            level = this.levelMin + world.random.nextInt(this.levelMax - this.levelMin + 1);
-        }
-        this.setLevel(itemStack, level);
+        // S202: parts always start at their lowest level; higher levels are earned at the Equipment Infuser.
+        this.setLevel(itemStack, this.levelMin);
     }
 
     /**
@@ -506,7 +528,8 @@ public class ItemEquipmentPart extends BaseItem {
      * @return Experience required for a level up.
      */
     public int getExperienceForNextLevel(ItemStack itemStack) {
-        return BASE_LEVELUP_EXPERIENCE + Math.round(BASE_LEVELUP_EXPERIENCE * (this.getPartLevel(itemStack) - 1) * 0.25F);
+        // S202: level N -> N+1 needs (config) x N, 1250 / 2500 by default (25 / 50 single-element charges).
+        return com.lycanitesmobs.core.data.info.item.ItemConfig.getImprintLevelUpExperience() * Math.max(1, this.getPartLevel(itemStack));
     }
 
     /**

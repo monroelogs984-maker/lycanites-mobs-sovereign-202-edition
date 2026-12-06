@@ -95,6 +95,27 @@ public class EffectEquipmentFeature extends EquipmentFeature {
 	 * @param target The target entity being hit.
 	 * @param attacker The entity using this item to hit.
 	 */
+	/** True if this effect buffs the attacker instead of the target. **/
+	public boolean isSelfEffect() {
+		return "self".equalsIgnoreCase(this.effectTarget);
+	}
+
+	/**
+	 * True if a self buff is still running with more than a second left, so imprints don't keep it up permanently.
+	 * Burning and unknown effects never count as active.
+	 */
+	public boolean isSelfEffectActive(LivingEntity attacker) {
+		if (!this.isSelfEffect() || "burning".equalsIgnoreCase(this.effectType)) {
+			return false;
+		}
+		var effect = BuiltInRegistries.MOB_EFFECT.getHolder(ResourceLocation.parse(this.effectType));
+		if (effect.isEmpty()) {
+			return false;
+		}
+		MobEffectInstance active = attacker.getEffect(effect.get());
+		return active != null && active.getDuration() > 20;
+	}
+
 	public void onHitEntity(ItemStack itemStack, LivingEntity target, LivingEntity attacker) {
 		if(target == null || attacker == null) {
 			return;

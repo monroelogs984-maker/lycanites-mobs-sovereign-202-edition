@@ -26,6 +26,8 @@ public class EquipmentInfuserScreen extends EquipmentWorkstationScreen<Equipment
         ItemStack charges = this.menu.getSecondStack();
         if (partItem.isAtMaxLevel(part)) {
             lines.add(status("max_level", ChatFormatting.GREEN));
+        } else if (partItem.isAtImprintCap(part)) {
+            lines.add(status("forge_cap", ChatFormatting.GOLD, partItem.getImprintCap(part)));
         } else if (!charges.isEmpty() && !partItem.isLevelingChargeItem(charges)) {
             lines.add(status("wrong_element", ChatFormatting.RED));
         } else {
@@ -33,7 +35,7 @@ public class EquipmentInfuserScreen extends EquipmentWorkstationScreen<Equipment
         }
         lines.add(InfoLine.text(Component.translatable("gui.lycanitesmobs.imprint.elements").append(" ").append(partItem.getElementNames())
                 .withStyle(ChatFormatting.LIGHT_PURPLE)));
-        if (!partItem.isAtMaxLevel(part)) {
+        if (!partItem.isAtMaxLevel(part) && !partItem.isAtImprintCap(part)) {
             int experience = partItem.getExperience(part);
             int needed = partItem.getExperienceForNextLevel(part);
             lines.add(InfoLine.bar(Component.translatable("gui.lycanitesmobs.imprint.experience", experience, needed), XP_COLOR, (float) experience / needed));

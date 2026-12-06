@@ -54,7 +54,7 @@ public class EquipmentInfuserContainer extends EquipmentWorkstationContainer {
         }
         int startLevel = partItem.getPartLevel(part);
         boolean infused = false;
-        while (!charges.isEmpty() && !partItem.isAtMaxLevel(part)) {
+        while (!charges.isEmpty() && !partItem.isAtMaxLevel(part) && !partItem.isAtImprintCap(part)) {
             partItem.addExperience(part, partItem.getExperienceFromChargeItem(charges));
             charges.shrink(1);
             infused = true;

@@ -1,14 +1,26 @@
 {
-  "result": {
-    "id": "lycanitesmobs:equipmentforge_greater"
-  },
+  "type": "minecraft:crafting_shapeless",
   "ingredients": [
     {
       "item": "lycanitesmobs:equipmentforge_lesser"
     },
     {
-      "item": "minecraft:iron_block"
+      "item": "minecraft:gold_block"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:diamond"
+    },
+    {
+      "item": "minecraft:blaze_rod"
+    },
+    {
+      "item": "minecraft:blaze_rod"
     }
   ],
-  "type": "minecraft:crafting_shapeless"
+  "result": {
+    "id": "lycanitesmobs:equipmentforge_greater"
+  }
 }

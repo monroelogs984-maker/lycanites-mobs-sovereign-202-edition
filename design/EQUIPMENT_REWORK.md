@@ -160,3 +160,23 @@ The block screens need a significant redesign so they explain the new system.
 **Part 2 done (2026-10-03, deployed to Lycannots):** Forge (imprint/extract, tier caps part level), Infuser (charges
 level a part or an imprinted weapon), Station (mana items recharge either), with the new screens. The imprint
 component is now `ItemContainerContents` (part-1 data still loads). Details are in PORT_PLAN "Equipment rework part 2".
+
+## Balance pass (2026-12-06, Glenn's picks)
+
+Measured first: parts were cheap (forges = crafting table + wooden axe / iron block / diamond block, 10-13 charges per
+level, 1 mana per trigger with 1500 max, charges refilling 500) and strong (effects on every hit, permanent self buffs,
+level-3 Gammasphere/Stryder Heart ~40-48 armour-ignoring dps). Changes:
+
+- **Parts start at level 1** (`randomizeLevel` = levelMin; the port's mob drops were already level 1).
+- **Levelling:** level N -> N+1 needs `imprintLevelUpExperience` x N (1250 / 2500 = 25 / 50 single-element charges).
+- **Forge recipes:** Lesser = crafting table + 3 iron ingots; Greater = Lesser + gold block + 2 diamonds + 2 blaze
+  rods; Master = Greater + netherite ingot + 4 demon crystals (Rahovart/Asmodeus drops or demonic dungeons).
+  CraftTweaker can override later.
+- **Forge cap on imprints:** the forge stores its level on the part when imprinting (`imprintForgeLevel`); the Infuser
+  won't level an imprinted part past it. Extract and re-imprint at a better forge. Loose parts level freely.
+- **Passives:** each effect triggers at `imprintEffectChance` (0.5); self buffs don't refresh while >1 s is left.
+  Bonus damage, summons (own 5%) and hit procs (own chance) unchanged.
+- **Mana:** `imprintPassiveManaCost` 5 per passive hit that does anything, `imprintAbilityManaCost` 20 per ability use.
+  Refills lowered: low 25, medium 50, high (charges, XP bottles) 200, nether star full. (Existing configs keep their
+  old refill values; edit `lowEquipmentRepairAmount` etc. by hand.)
+- **Ability damage NOT changed** (Glenn: no ability nerf); the mana cost is the brake.

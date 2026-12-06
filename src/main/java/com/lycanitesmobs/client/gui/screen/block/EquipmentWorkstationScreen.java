@@ -151,7 +151,7 @@ public abstract class EquipmentWorkstationScreen<T extends EquipmentWorkstationC
         // The part's name already includes its level.
         boolean tooHigh = levelCap > 0 && partItem.getPartLevel(part) > levelCap;
         lines.add(InfoLine.text(part.getHoverName().copy().withStyle(tooHigh ? ChatFormatting.RED : ChatFormatting.GOLD)));
-        lines.add(InfoLine.text(Component.translatable(partItem.isImprintAbility() ? "gui.lycanitesmobs.imprint.ability" : "gui.lycanitesmobs.imprint.passive")
+        lines.add(InfoLine.text(Component.translatable(partItem.isImprintAbility() ? "gui.lycanitesmobs.imprint.ability" : "gui.lycanitesmobs.imprint.passive", partItem.isImprintAbility() ? new Object[]{com.lycanitesmobs.core.data.info.item.ItemConfig.getImprintAbilityManaCost()} : new Object[]{Math.round(com.lycanitesmobs.core.data.info.item.ItemConfig.getImprintEffectChance() * 100), com.lycanitesmobs.core.data.info.item.ItemConfig.getImprintPassiveManaCost()})
                 .withStyle(ChatFormatting.GRAY)));
         for (MutableComponent summary : Imprints.getFeatureSummaries(part)) {
             lines.add(InfoLine.text(Component.literal(" ").append(summary).withStyle(ChatFormatting.AQUA)));
