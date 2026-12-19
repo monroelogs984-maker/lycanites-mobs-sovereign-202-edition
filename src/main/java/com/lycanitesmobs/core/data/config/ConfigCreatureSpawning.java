@@ -20,6 +20,10 @@ public class ConfigCreatureSpawning {
 	public final ModConfigSpec.ConfigValue<Integer> spawnBudgetBelowMax;
 	public final ModConfigSpec.ConfigValue<Double> spawnBudgetRange;
 	public final ModConfigSpec.ConfigValue<Integer> spawnBudgetInterval;
+	public final ModConfigSpec.ConfigValue<Boolean> spawnBudgetDifficultyScaling;
+	public final ModConfigSpec.ConfigValue<Double> spawnBudgetDifficultyStart;
+	public final ModConfigSpec.ConfigValue<Double> spawnBudgetDifficultyFull;
+	public final ModConfigSpec.ConfigValue<Double> spawnBudgetDifficultyTop;
 	public final ModConfigSpec.ConfigValue<Double> climateTemperatureWidth;
 	public final ModConfigSpec.ConfigValue<Double> climateDownfallWidth;
 	public final ModConfigSpec.ConfigValue<Boolean> ignoreWorldGenSpawning;
@@ -77,6 +81,18 @@ public class ConfigCreatureSpawning {
 		spawnBudgetInterval = builder.comment("S202 spawn budget: ticks between budget checks while an area is under budget (20 = 1 second). Each check adds at most one group.")
 				.translation(CoreConfig.CONFIG_PREFIX + "spawning.spawnBudgetInterval")
 				.defineInRange("spawnBudgetInterval", 86, 20, 72000);
+		spawnBudgetDifficultyScaling = builder.comment("S202 spawn budget: scale both budgets with Scaling Health's area difficulty (needs Scaling Health). The budget is multiplied by spawnBudgetDifficultyStart at difficulty 0, rises to 1 at spawnBudgetDifficultyFull, then on to spawnBudgetDifficultyTop at max difficulty. Each budget keeps at least 1.")
+				.translation(CoreConfig.CONFIG_PREFIX + "spawning.spawnBudgetDifficultyScaling")
+				.define("spawnBudgetDifficultyScaling", true);
+		spawnBudgetDifficultyStart = builder.comment("S202 spawn budget: budget multiplier at area difficulty 0.")
+				.translation(CoreConfig.CONFIG_PREFIX + "spawning.spawnBudgetDifficultyStart")
+				.defineInRange("spawnBudgetDifficultyStart", 0.5D, 0D, 10D);
+		spawnBudgetDifficultyFull = builder.comment("S202 spawn budget: area difficulty at which the budget reaches its configured size (multiplier 1).")
+				.translation(CoreConfig.CONFIG_PREFIX + "spawning.spawnBudgetDifficultyFull")
+				.defineInRange("spawnBudgetDifficultyFull", 60D, 1D, 100000D);
+		spawnBudgetDifficultyTop = builder.comment("S202 spawn budget: budget multiplier at Scaling Health's max difficulty.")
+				.translation(CoreConfig.CONFIG_PREFIX + "spawning.spawnBudgetDifficultyTop")
+				.defineInRange("spawnBudgetDifficultyTop", 1.25D, 0D, 10D);
 		climateTemperatureWidth = builder.comment("S202: every creature with a biome/climate restriction gets a temperature band of this width, centred on its original habitat, so no creature is far more widespread than another.")
 				.translation(CoreConfig.CONFIG_PREFIX + "spawning.climateTemperatureWidth")
 				.defineInRange("climateTemperatureWidth", 1.75D, 0.1D, 10D);

@@ -85,13 +85,19 @@ public class SpawnBudget {
         return ConfigCreatureSpawning.INSTANCE != null && ConfigCreatureSpawning.INSTANCE.spawnBudgetEnabled.get();
     }
 
-    public static int getMin(boolean surface) {
-        return surface ? ConfigCreatureSpawning.INSTANCE.spawnBudgetMin.get() : ConfigCreatureSpawning.INSTANCE.spawnBudgetBelowMin.get();
+    /** The configured budget, scaled by the area's Scaling Health difficulty (see DifficultyBudgetScale). **/
+    public static int getMin(Level world, BlockPos center, boolean surface) {
+        int min = surface ? ConfigCreatureSpawning.INSTANCE.spawnBudgetMin.get() : ConfigCreatureSpawning.INSTANCE.spawnBudgetBelowMin.get();
+        if (min <= 0) {
+            return 0;
+        }
+        return Math.max(1, (int) Math.round(min * DifficultyBudgetScale.factor(world, center)));
     }
 
-    public static int getMax(boolean surface) {
+    public static int getMax(Level world, BlockPos center, boolean surface) {
         int max = surface ? ConfigCreatureSpawning.INSTANCE.spawnBudgetMax.get() : ConfigCreatureSpawning.INSTANCE.spawnBudgetBelowMax.get();
-        return Math.max(getMin(surface), max);
+        int scaled = Math.max(1, (int) Math.round(max * DifficultyBudgetScale.factor(world, center)));
+        return Math.max(getMin(world, center, surface), scaled);
     }
 
     public static double getRange() {
@@ -131,7 +137,7 @@ public class SpawnBudget {
     }
 
     public static boolean hasRoom(Level world, BlockPos center) {
-        return getCount(world, center, true) < getMin(true) || getCount(world, center, false) < getMin(false);
+        return getCount(world, center, true) < getMin(world, center, true) || getCount(world, center, false) < getMin(world, center, false);
     }
 
     /** Called from the spawner world tick with one position per group of nearby players. **/
@@ -153,7 +159,7 @@ public class SpawnBudget {
         blockScansThisCheck = 0;
         for (boolean surface : new boolean[] {true, false}) {
             int count = getCount(world, center, surface);
-            if (count < getMin(surface) && attemptPool(world, center, surface, count, getMax(surface) - count)) {
+            if (count < getMin(world, center, surface) && attemptPool(world, center, surface, count, getMax(world, center, surface) - count)) {
                 return true;
             }
         }
